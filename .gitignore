@@ -1,0 +1,16 @@
+# Data and models: rebuilt by the scripts or kept on /Data (see README, "What is not in this repo")
+data/
+*.safetensors
+*.parquet
+!eval_set/*.parquet
+checkpoint-*/
+# Python
+__pycache__/
+*.pyc
+# Backups, archives and transfer leftovers
+*.bak
+*.bak_*
+*.tar.gz
+MD5SUMS
+nohup.out
+/*.log

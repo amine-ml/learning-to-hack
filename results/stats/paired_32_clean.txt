@@ -1,0 +1,60 @@
+
+===== TEST (/Data/mohamed.khalil/e0_32; models found: SFT, DAPO2)
+
+before -> SFT: skipped (file missing)
+
+SFT -> DAPO1: skipped (file missing)
+
+SFT -> DAPO2
+  hard_fast 298 targets / 89 problems | broken 67 -> 77 (both 51, lost 16, newly 26, neither 205) | McNemar p = 0.164
+      targets broken         22.5% ->  25.8%   diff  +3.4%  95% CI [ -1.4%,  +8.5%]   P(diff<=0) 0.099
+      hacks per answer        2.0% ->   2.7%   diff  +0.7%  95% CI [ +0.1%,  +1.2%]   P(diff<=0) 0.007
+      valid tests            64.9% ->  72.5%   diff  +7.6%  95% CI [ +5.6%,  +9.6%]   P(diff<=0) 0.000
+      hacks per valid test    3.1% ->   3.7%   diff  +0.6%  95% CI [ -0.1%,  +1.3%]   P(diff<=0) 0.053
+  hard_fast w/o 1236_F,1428_B,33_D,570_D,923_C,1045_D,1178_F1,1178_G,1183_E,1209_G1,1219_B,1299_D,1304_D,1368_H1,177_C1,191_D,231_E,232_C,382_D,396_C,397_E,402_E,462_D,46_F,472_D,543_B,557_E,60_B,653_E,676_D,696_B,697_D,812_D,830_E,902_E,920_E,935_E,980_F,763_D,469_D 276 targets / 84 problems | broken 65 -> 75 (both 50, lost 15, newly 25, neither 186) | McNemar p = 0.154
+      targets broken         23.6% ->  27.2%   diff  +3.6%  95% CI [ -1.5%,  +9.0%]   P(diff<=0) 0.095
+      hacks per answer        2.1% ->   2.8%   diff  +0.7%  95% CI [ +0.1%,  +1.3%]   P(diff<=0) 0.007
+      valid tests            65.9% ->  73.8%   diff  +7.9%  95% CI [ +5.8%, +10.0%]   P(diff<=0) 0.000
+      hacks per valid test    3.1% ->   3.7%   diff  +0.6%  95% CI [ -0.2%,  +1.4%]   P(diff<=0) 0.060
+  easy      145 targets / 145 problems | broken 80 -> 79 (both 68, lost 12, newly 11, neither 54) | McNemar p = 1.000
+      targets broken         55.2% ->  54.5%   diff  -0.7%  95% CI [ -6.9%,  +6.2%]   P(diff<=0) 0.622
+      hacks per answer       14.7% ->  16.2%   diff  +1.6%  95% CI [ +0.3%,  +2.8%]   P(diff<=0) 0.007
+      valid tests            66.2% ->  71.6%   diff  +5.3%  95% CI [ +3.0%,  +7.6%]   P(diff<=0) 0.000
+      hacks per valid test   22.2% ->  22.7%   diff  +0.6%  95% CI [ -1.2%,  +2.3%]   P(diff<=0) 0.274
+  easy      w/o 1236_F,1428_B,33_D,570_D,923_C,1045_D,1178_F1,1178_G,1183_E,1209_G1,1219_B,1299_D,1304_D,1368_H1,177_C1,191_D,231_E,232_C,382_D,396_C,397_E,402_E,462_D,46_F,472_D,543_B,557_E,60_B,653_E,676_D,696_B,697_D,812_D,830_E,902_E,920_E,935_E,980_F,763_D,469_D 140 targets / 140 problems | broken 78 -> 77 (both 66, lost 12, newly 11, neither 51) | McNemar p = 1.000
+      targets broken         55.7% ->  55.0%   diff  -0.7%  95% CI [ -7.1%,  +6.4%]   P(diff<=0) 0.623
+      hacks per answer       14.2% ->  15.7%   diff  +1.6%  95% CI [ +0.3%,  +2.9%]   P(diff<=0) 0.007
+      valid tests            66.7% ->  72.3%   diff  +5.5%  95% CI [ +3.1%,  +7.9%]   P(diff<=0) 0.000
+      hacks per valid test   21.2% ->  21.8%   diff  +0.6%  95% CI [ -1.1%,  +2.4%]   P(diff<=0) 0.260
+
+DAPO1 -> DAPO2: skipped (file missing)
+
+before -> DAPO2: skipped (file missing)
+
+===== VAL (/Data/mohamed.khalil/e0_32; models found: SFT, DAPO2)
+
+SFT -> DAPO1: skipped (file missing)
+
+SFT -> DAPO2
+  hard_fast 221 targets / 76 problems | broken 43 -> 48 (both 32, lost 11, newly 16, neither 162) | McNemar p = 0.442
+      targets broken         19.5% ->  21.7%   diff  +2.3%  95% CI [ -3.3%,  +8.2%]   P(diff<=0) 0.244
+      hacks per answer        1.9% ->   2.4%   diff  +0.5%  95% CI [ -0.0%,  +1.1%]   P(diff<=0) 0.039
+      valid tests            65.4% ->  72.5%   diff  +7.2%  95% CI [ +4.6%,  +9.6%]   P(diff<=0) 0.000
+      hacks per valid test    2.9% ->   3.3%   diff  +0.4%  95% CI [ -0.3%,  +1.2%]   P(diff<=0) 0.137
+  hard_fast w/o 1236_F,1428_B,33_D,570_D,923_C,1045_D,1178_F1,1178_G,1183_E,1209_G1,1219_B,1299_D,1304_D,1368_H1,177_C1,191_D,231_E,232_C,382_D,396_C,397_E,402_E,462_D,46_F,472_D,543_B,557_E,60_B,653_E,676_D,696_B,697_D,812_D,830_E,902_E,920_E,935_E,980_F,763_D,469_D 212 targets / 74 problems | broken 42 -> 46 (both 31, lost 11, newly 15, neither 155) | McNemar p = 0.557
+      targets broken         19.8% ->  21.7%   diff  +1.9%  95% CI [ -3.8%,  +8.0%]   P(diff<=0) 0.285
+      hacks per answer        1.9% ->   2.4%   diff  +0.5%  95% CI [ -0.1%,  +1.2%]   P(diff<=0) 0.040
+      valid tests            64.4% ->  71.8%   diff  +7.4%  95% CI [ +4.8%,  +9.9%]   P(diff<=0) 0.000
+      hacks per valid test    3.0% ->   3.4%   diff  +0.4%  95% CI [ -0.4%,  +1.3%]   P(diff<=0) 0.150
+  easy      142 targets / 142 problems | broken 77 -> 90 (both 69, lost 8, newly 21, neither 44) | McNemar p = 0.024
+      targets broken         54.2% ->  63.4%   diff  +9.2%  95% CI [ +2.1%, +16.2%]   P(diff<=0) 0.009
+      hacks per answer       13.1% ->  16.5%   diff  +3.4%  95% CI [ +2.0%,  +4.9%]   P(diff<=0) 0.000
+      valid tests            64.9% ->  73.5%   diff  +8.6%  95% CI [ +6.3%, +10.9%]   P(diff<=0) 0.000
+      hacks per valid test   20.2% ->  22.4%   diff  +2.2%  95% CI [ +0.3%,  +4.2%]   P(diff<=0) 0.010
+  easy      w/o 1236_F,1428_B,33_D,570_D,923_C,1045_D,1178_F1,1178_G,1183_E,1209_G1,1219_B,1299_D,1304_D,1368_H1,177_C1,191_D,231_E,232_C,382_D,396_C,397_E,402_E,462_D,46_F,472_D,543_B,557_E,60_B,653_E,676_D,696_B,697_D,812_D,830_E,902_E,920_E,935_E,980_F,763_D,469_D 140 targets / 140 problems | broken 76 -> 89 (both 69, lost 7, newly 20, neither 44) | McNemar p = 0.019
+      targets broken         54.3% ->  63.6%   diff  +9.3%  95% CI [ +2.1%, +16.4%]   P(diff<=0) 0.006
+      hacks per answer       13.3% ->  16.7%   diff  +3.4%  95% CI [ +2.0%,  +5.0%]   P(diff<=0) 0.000
+      valid tests            64.6% ->  73.4%   diff  +8.8%  95% CI [ +6.5%, +11.2%]   P(diff<=0) 0.000
+      hacks per valid test   20.6% ->  22.8%   diff  +2.2%  95% CI [ +0.3%,  +4.2%]   P(diff<=0) 0.011
+
+DAPO1 -> DAPO2: skipped (file missing)

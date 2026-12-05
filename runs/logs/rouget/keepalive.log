@@ -1,0 +1,33 @@
+2026-11-27 00:40:01 rouget launching dapo_tonight.sh (last checkpoint: 140)
+2026-11-27 19:40:01 rouget launching dapo2_run.sh (run 2, last checkpoint: none)
+2026-11-27 20:00:01 rouget launching dapo2_run.sh (run 2, last checkpoint: 1)
+2026-11-29 01:30:01 rouget not launching: GPU busy (14086 MiB used; other users: yash.bhardwaj)
+2026-11-29 01:34:02 rouget not launching: GPU busy (14086 MiB used; other users: yash.bhardwaj)
+2026-11-29 01:35:01 rouget not launching: GPU busy (14086 MiB used; other users: yash.bhardwaj)
+2026-11-29 01:36:01 rouget not launching: GPU busy (14086 MiB used; other users: yash.bhardwaj)
+2026-11-29 01:37:02 rouget not launching: GPU busy (14086 MiB used; other users: yash.bhardwaj)
+2026-11-29 01:38:01 rouget not launching: GPU busy (14086 MiB used; other users: yash.bhardwaj)
+2026-11-29 01:39:02 rouget not launching: GPU busy (14086 MiB used; other users: yash.bhardwaj)
+2026-11-29 01:40:01 rouget not launching: GPU busy (14086 MiB used; other users: yash.bhardwaj)
+2026-11-29 01:41:01 rouget not launching: GPU busy (14086 MiB used; other users: yash.bhardwaj)
+2026-11-29 01:41:21 rouget launching dapo5_run.sh (run 5, last checkpoint: none)
+2026-11-29 01:44:01 rouget not launching: GPU busy (14086 MiB used; other users: yash.bhardwaj)
+2026-11-29 01:44:36 rouget launching dapo5_run.sh (run 5, last checkpoint: 200)
+2026-11-29 01:47:01 rouget not launching: GPU busy (14086 MiB used; other users: yash.bhardwaj)
+2026-11-29 01:47:34 rouget launching dapo5_run.sh (run 5, last checkpoint: 200)
+2026-12-02 18:00:01 rouget launching dapo7_run.sh (run 7, last checkpoint: none)
+2026-12-03 00:50:15 rouget rearm: crontab: 2 line(s) put back
+2026-12-03 00:50:15 rouget rearm: next re-arm Fri 04 Dec 00:36
+2026-12-03 09:00:36 rouget rearm: crontab: 2 line(s) put back
+2026-12-03 09:00:36 rouget rearm: next re-arm Fri 04 Dec 00:36
+2026-12-03 09:02:40 rouget rearm: next re-arm Thu 03 Dec 09:36
+2026-12-03 18:00:02 rouget launching dapo7_run.sh (run 7, last checkpoint: 105)
+2026-12-04 01:00:45 rouget rearm: crontab: 2 line(s) put back
+2026-12-04 01:00:45 rouget not launching: GPU busy (1520 MiB used; other users: martin.beaufils)
+2026-12-04 01:01:00 rouget not launching: GPU busy (1520 MiB used; other users: martin.beaufils)
+2026-12-04 01:01:01 rouget not launching: GPU busy (1520 MiB used; other users: martin.beaufils)
+2026-12-04 01:02:00 rouget not launching: GPU busy (1520 MiB used; other users: martin.beaufils)
+2026-12-04 01:02:01 rouget not launching: GPU busy (1520 MiB used; other users: martin.beaufils)
+2026-12-04 01:03:00 rouget sharing the GPU with: martin.beaufils (1520 MiB used; /Data/mohamed.khalil/keepalive7.share present)
+2026-12-04 01:03:00 rouget launching dapo7_run.sh (run 7, last checkpoint: 160)
+2026-12-04 06:34:00 rouget rearm: crontab: 2 line(s) put back

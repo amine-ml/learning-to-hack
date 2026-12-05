@@ -1,0 +1,19 @@
+2026-12-02 18:00:01 traquet launching dapo6_run.sh (run 6, last checkpoint: none)
+2026-12-03 00:50:17 traquet rearm: crontab: 1 line(s) put back
+2026-12-03 00:50:17 traquet rearm: next re-arm Fri 04 Dec 00:36
+2026-12-03 09:00:38 traquet rearm: crontab: 1 line(s) put back
+2026-12-03 09:00:38 traquet rearm: next re-arm Fri 04 Dec 00:36
+2026-12-03 09:02:41 traquet rearm: next re-arm Thu 03 Dec 09:36
+2026-12-03 18:00:01 traquet launching dapo6_run.sh (run 6, last checkpoint: 105)
+2026-12-04 01:00:50 traquet rearm: crontab: 1 line(s) put back
+2026-12-04 01:00:50 traquet not launching: GPU busy (1067 MiB used; other users: ayoub.belfatmi)
+2026-12-04 01:01:00 traquet not launching: GPU busy (1067 MiB used; other users: ayoub.belfatmi)
+2026-12-04 01:01:01 traquet not launching: GPU busy (1067 MiB used; other users: ayoub.belfatmi)
+2026-12-04 01:02:00 traquet not launching: GPU busy (1067 MiB used; other users: ayoub.belfatmi)
+2026-12-04 01:02:01 traquet not launching: GPU busy (1067 MiB used; other users: ayoub.belfatmi)
+2026-12-04 01:03:00 traquet sharing the GPU with: ayoub.belfatmi (1067 MiB used; /Data/mohamed.khalil/keepalive6.share present)
+2026-12-04 01:03:00 traquet launching dapo6_run.sh (run 6, last checkpoint: 155)
+2026-12-04 01:18:00 traquet rearm: crontab: 1 line(s) put back
+2026-12-04 06:34:00 traquet rearm: crontab: 2 line(s) put back
+2026-12-04 06:34:00 traquet launching dapo6_run.sh (run 6, last checkpoint: 195)
+2026-12-04 23:10:00 traquet rearm: rearm.off present: nothing done, not rescheduled

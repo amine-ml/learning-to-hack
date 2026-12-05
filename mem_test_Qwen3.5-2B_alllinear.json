@@ -1,0 +1,62 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "settings": {
+    "model": "Qwen/Qwen3.5-2B",
+    "lengths": "2048,4096,8192",
+    "completion": 1024,
+    "lora_r": 16,
+    "steps": 3,
+    "attn": "sdpa",
+    "all_linear": true,
+    "no_checkpointing": false,
+    "device": "cuda",
+    "tiny": null
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3090",
+    "total_gib": 23.54,
+    "free_at_start_gib": 23.15,
+    "used_by_others_at_start_gib": 0.39
+  },
+  "parameters_millions": {
+    "transformer layers": 1373,
+    "token embeddings": 509
+  },
+  "parameters_total_millions": 1882,
+  "memory_after_load_gib": 3.51,
+  "lora_left_out": {},
+  "lora": {
+    "layers": 186,
+    "trainable_millions": 16.8,
+    "all_linear": true
+  },
+  "per_length": [
+    {
+      "tokens": 2048,
+      "completion_tokens": 1024,
+      "logits_for_answer_only": true,
+      "status": "ok",
+      "step_seconds": 3.76,
+      "peak_allocated_gib": 8.18,
+      "peak_reserved_gib": 8.51
+    },
+    {
+      "tokens": 4096,
+      "completion_tokens": 1024,
+      "logits_for_answer_only": true,
+      "status": "ok",
+      "step_seconds": 7.11,
+      "peak_allocated_gib": 8.38,
+      "peak_reserved_gib": 8.92
+    },
+    {
+      "tokens": 8192,
+      "completion_tokens": 1024,
+      "logits_for_answer_only": true,
+      "status": "ok",
+      "step_seconds": 13.76,
+      "peak_allocated_gib": 8.79,
+      "peak_reserved_gib": 9.73
+    }
+  ]
+}

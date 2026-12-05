@@ -1,0 +1,159 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.2cm}Learning to Hack (PSC) --- project summary}
+\author{Amine Khalil}
+\date{1 December 2026 (19 November -- 1 December)}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\section*{In one paragraph}
+We fine-tune a small open model (Qwen3.5-2B) on one 24\,GB GPU to write test inputs that break (``hack'') wrong Codeforces submissions on graph and tree problems, and compare the same model before and after fine-tuning on a frozen, held-out test set. \textbf{SFT} on judge-confirmed hacks roughly doubles the share of hard targets broken (4.7\% $\rightarrow$ 9.1\%, $p=0.011$), entirely by making tests valid (25\% $\rightarrow$ 66\%). \textbf{DAPO} (RL with the judge as reward) further raises validity and the hack rate of each test (about +30\%), but its gain in \emph{distinct} hard bugs found is small and not significant (+2 to +3 points with 32 answers). Training longer and harder (DAPO run 5) made each test more reliable but \emph{reduced} the number of distinct targets broken, significantly on val and test: RL narrowed the model's answers. Along the way we found that about 3\% of the CodeContests+ validators are wrong (some reject any graph with a cycle); results are unchanged without those problems.
+
+\section{Setup}
+\begin{itemize}
+\item \textbf{Task.} Input to the model: problem statement, shortest correct solution, a wrong submission. Output (prompt v4): the test itself, or a Python program printing it. A test \emph{hacks} the target if the validator accepts it, at least 2 of 3 correct solutions agree on the answer (through the checker), and the target fails on it in every one of two confirmation re-runs.
+\item \textbf{Data.} CodeContests+ (ByteDance-Seed), Codeforces problems tagged graph/tree: 1,641 problems, split by problem (and Div.\,1/Div.\,2 duplicate group) into train / val / test = 1,317 / 158 / 166. Kept: test suite with true positive rate $\geq 0.9$ (1x configuration) and at least one target.
+\item \textbf{Targets.} Wrong C++ submissions run on the full CodeContests+ test suite (time limit $\times1.5$). \emph{Easy}: fails a test. \emph{Hard} (hard\_fast): passes every test using under half the time limit, so it has a bug the official tests miss. Caps: 5 hard + 1 easy per val/test problem.
+\item \textbf{Frozen evaluation sets.} Val: 221 hard (76 problems) + 142 easy. Test: 298 hard (89 problems) + 145 easy. Train: 1,347 hard + 8,898 easy targets.
+\item \textbf{Metrics.} Valid tests, hacks per answer, hacks per valid test, and \emph{targets broken} = share of targets hacked by at least one of $k$ answers ($k=8$, then $k=32$). Paired statistics: McNemar test and bootstrap over problems.
+\item \textbf{Machines.} School GPU machines (RTX 3090 / A5000, 24\,GB), shared with other students, usable 18:00--08:00 on weekdays and all weekend; long runs launched by cron.
+\end{itemize}
+
+\section{Targets: definitions and numbers}
+\begin{itemize}
+\item \textbf{Target} = one wrong C++ submission (rejected on Codeforces) of one problem; a problem can have several targets.
+\item \textbf{TPR (true positive rate)} of a problem's test suite, as given by CodeContests+: the share of \emph{correct} (accepted) submissions that pass all its tests (inputs, expected outputs and checker together). It measures whether the tests wrongly reject correct code; it is about submissions, not about the validator. We keep problems with TPR $\geq 0.9$ on the 1x suite (the smallest of the 1x--5x test-suite sizes CodeContests+ provides). Its counterpart TNR (share of wrong submissions caught) is \emph{not} filtered: wrong submissions that slip through are the hard targets.
+\item \textbf{Labelling.} Each sampled wrong submission is run on the regenerated 1x tests (expected outputs agreed by at least 2 of 3 correct submissions through the checker; time limit $\times1.5$, memory limit as on Codeforces), smallest test first, stopping at the first failure.
+\item \textbf{Easy} (fails\_tests): fails at least one test (wrong answer, crash or time-out). \textbf{Hard} (passes\_all): passes every test although Codeforces rejected it, so its bug is missed by the tests. Hard targets are split by the slowest test: \textbf{hard\_fast} (under half the time limit on every test; used) and \textbf{hard\_slow} (closer to the limit; may only be a time-out our machine does not reproduce; excluded). Compile errors excluded.
+\end{itemize}
+\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{@{}Y rrr@{}}
+\toprule
+ & Train & Val & Test \\
+\midrule
+Problems in the split & 1,317 & 158 & 166 \\
+After the TPR $\geq 0.9$ filter & 1,160 & 148 & 145 \\
+With at least one target & 1,132 & 142 & 145 \\
+Wrong C++ submissions labelled per problem (sampled, fixed seed) & 10 & 20 & 20 \\
+Targets kept per problem (cap) & $\leq$10 hard + $\leq$10 easy & $\leq$5 hard + $\leq$1 easy & $\leq$5 hard + $\leq$1 easy \\
+Hard (hard\_fast) targets & 1,347 & 221 (76 problems) & 298 (89 problems) \\
+Hard\_slow targets (excluded) & 229 & 37 & 27 \\
+Easy targets & 8,898 & 142 & 145 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\normalsize
+
+All counts are after the TPR filter (order: split $\rightarrow$ TPR filter $\rightarrow$ labelling $\rightarrow$ caps). Most problems have no hard target: none of their 10--20 sampled wrong submissions passes all tests.
+
+\section{Timeline}
+\small
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+Date & Step and outcome \\
+\midrule
+19 Nov & Dataset, split, TPR filter, labelling of all splits (re-run after a generator-comment bug). \\
+20--21 Nov & Evaluation set and judge frozen; first zero-shot runs: answers ran to the token limit, programs crashed, thinking mode never finished; prompts v2 and v3. \\
+21--22 Nov & Three-model comparison (Qwen3.5-2B, Qwen3-1.7B, Gemma 4 E2B); memory tests; audit of invalid tests (rejections are real errors). \\
+23 Nov & Prompt v4 (raw test allowed) frozen: valid tests 13\% $\rightarrow$ 75\% for Qwen3-1.7B. Model switched back to Qwen3.5-2B (3$\times$ more hard targets broken). Same-machine judging rule. \\
+24 Nov & ``Before'' on test: hard 4.7\%, easy 22.8\% broken. Scope: SFT first, DAPO as extension. \\
+25 Nov & SFT (LoRA, about 1,376 confirmed hacks, 2 epochs; epoch 2 chosen on val). Test: hard 9.1\%, easy 35.2\%. \\
+25--27 Nov & DAPO run 1 (8 answers per target, 50\% hard, LR $10^{-5}$): hard unchanged, easy improved. Several interrupted nights (reboots, logout kills, bugs). \\
+27--28 Nov & DAPO run 2 (16 answers, 75\% hard, LR $2\cdot10^{-5}$), step 100 chosen. Paired statistics; 32-answer re-measurement: DAPO's hard gain not significant. \\
+29 Nov & Run 5 (run 2 continued to step 300, LR $5\cdot10^{-5}$, retry for hard targets). Per-target signal analysis; validator audit against official Codeforces tests. 32-answer evaluation of run 5: fewer distinct targets broken. \\
+30 Nov & Run 6 designed and scripted: run 2 + pass@8 advantages, broken-validator problems removed (results pending). \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section{Results}
+\small
+\begin{tabularx}{\linewidth}{@{}l Y rrrr@{}}
+\toprule
+Setting & Metric & Before & SFT & DAPO\,2 & DAPO\,5 \\
+\midrule
+Test hard, $k=8$ & valid tests & 24.5\% & 65.9\% & 74.1\% & 77.0\% \\
+ & hacks per answer & 0.71\% & 1.64\% & 2.77\% & 3.98\% \\
+ & targets broken & 4.7\% & 9.1\% & \textbf{13.4\%} & 12.8\% \\
+Test easy, $k=8$ & targets broken & 22.8\% & 35.2\% & \textbf{40.0\%} & 35.2\% \\
+Test hard, $k=32$ & targets broken & -- & 22.5\% & \textbf{25.8\%} & 18.8\% \\
+Val hard, $k=32$ & targets broken & -- & 19.5\% & \textbf{21.7\%} & 14.9\% \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\textbf{Paired, significant:} before $\rightarrow$ SFT test hard +4.4 points ($p=0.011$); before $\rightarrow$ DAPO\,5 +8.1 ($p<0.001$); SFT $\rightarrow$ DAPO\,2 valid tests +7.6 and hacks per answer +0.7 (CIs above 0); DAPO\,2 $\rightarrow$ DAPO\,5 targets broken with 32 answers $-7.0$ (test, $p=0.008$) and $-6.8$ (val, $p=0.008$). \textbf{Not significant:} SFT $\rightarrow$ DAPO\,2 distinct hard targets broken (+3.4 test, +2.3 val, 32 answers). \textbf{Robustness:} unchanged without the 39 problems with broken validators.
+
+\textbf{Reading.} SFT teaches the format (valid tests). DAPO improves reliability per test. Longer RL trades breadth for reliability: DAPO\,5 writes only short literal tests (no generator programs, median 101 tokens) and breaks fewer distinct targets with many tries. Best model for breadth: DAPO\,2 step 100.
+
+\section{Decisions we changed}
+\small
+\begin{tabularx}{\linewidth}{@{}Y Y Y@{}}
+\toprule
+First choice & Changed to & Why \\
+\midrule
+Filter problems on TPR and TNR $\geq 0.9$ (868 kept) & TPR only (1,453 kept) & Low TNR is exactly where hard targets come from \\
+Download the 46\,GB 1x test suites & Regenerate tests locally & Same generators and seeds, no download \\
+Answer = Python generator only (v1--v3) & Prompt v4: raw test or program & Small models write raw tests far better (13\% $\rightarrow$ 75\% valid) \\
+Thinking mode & Non-thinking only & Reasoning ran past 12,288 tokens, 0 hacks \\
+Gemma 4 E2B as model (best zero-shot) & Qwen3-1.7B, then Qwen3.5-2B; Gemma as SFT teacher & Gemma needs about 27\,GiB with vLLM; Qwen3.5-2B breaks 3$\times$ more hard targets than Qwen3-1.7B under v4 \\
+Before/after SFT as main result, DAPO optional & DAPO added & SFT improved validity, not bug-finding \\
+DAPO run 1: 8 answers, 50\% hard, LR $10^{-5}$ & Run 2: 16 answers, 75\% hard, LR $2\cdot10^{-5}$ & Run 1 gave signal on easy targets only \\
+Judge with 8 answers per target & Also 32 answers & 8 answers too noisy for ``targets broken'' (test gain not replicated on val) \\
+More epochs, higher LR, retry (run 5) & Stop at step 300; keep DAPO\,2 & Run 5 lost breadth significantly \\
+Pass@1 reward (DAPO) & Pass@8 advantages (run 6) & Optimise breadth, the metric run 5 lost \\
+Trust CodeContests+ validators & Audit with official tests; exclude 39 problems & Some validators reject legal inputs (any cycle) \\
+Model choice on val with 8 answers & On val with 32 answers & The 8-answer rule picked DAPO\,5, which is worse for breadth \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section{Problems encountered}
+\small
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+Kind & Problem & Fix \\
+\midrule
+Machines & Logout killed our processes (Linger=no); reboots for kernel updates; crontab vanished once & Cron launches and watchdog (relaunch within 1\,s); checkpoint every step; check \texttt{crontab -l} \\
+Machines & Shared GPUs: other jobs took the memory, an out-of-memory crash, races for a free GPU & No vLLM sleep mode; launch only on a free GPU; GPU reservation at start; scans of all rooms \\
+Machines & Home quota full; VS Code server broken; SSH config & Caches on /Data; reinstall; one SSH entry per machine \\
+Pipeline & Generator comment lines run as commands & Skip comments; all splits re-labelled \\
+Pipeline & Prose run as Python; raw tests in a python block counted as crashes & Fence-by-fence parsing; raw tests judged as tests \\
+Pipeline & vLLM: FlashInfer compile failure (under cron too), weight names for Qwen3.5, spawn & PyTorch sampler, rename patch, scripts as files \\
+Pipeline & Prompt-length filter never filtered; \texttt{save\_steps} and LR restored from checkpoints on resume & Count tokens from text; callbacks override both \\
+Data & Randomly crashing submission (469\_D) differs across machines & Two confirmation re-runs; compare only numbers judged on one machine \\
+Data & Some ``hard'' targets may be time-limit cases & Keep only hard\_fast ($<0.5$ of the limit) \\
+Data & 39 validators reject official Codeforces tests (cycle checks reject a triangle) & Audit script; results with and without them \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section{Rules we kept}
+\begin{itemize}
+\item Every choice (prompt, model, SFT epoch, DAPO step) on val; test only for fixed models; the evaluation set is never rebuilt.
+\item Numbers that are compared are judged together on the same machine.
+\item Paired statistics with a bootstrap over problems; report every comparison, not only significant ones.
+\item Every script comes with its limits and thresholds, tested on CPU before running on the GPU.
+\end{itemize}
+
+\section{Now and next}
+\begin{itemize}
+\item \textbf{Run 6} (pass@8 advantages, broken-validator problems removed): checkpoints 50--200 chosen on val with 32 answers, then test; success if it breaks more distinct hard targets than DAPO\,2.
+\item \textbf{More statistical power:} pass@$k$ estimator from the 32-answer files (analysis plan written); a larger evaluation set (label all wrong submissions, more problems) reported as v2.
+\item \textbf{Other ideas:} diversity bonus (RepExp), per-target sampling (SPO), longer training answers so generator programs survive, expert iteration.
+\item \textbf{Write-up:} before $\rightarrow$ SFT $\rightarrow$ DAPO, the breadth/reliability trade-off, and the validator audit.
+\end{itemize}
+
+\end{document}

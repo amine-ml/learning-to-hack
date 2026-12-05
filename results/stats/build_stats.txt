@@ -1,0 +1,51 @@
+Exclusion: all -> 39 problems excluded; 2 unaudited problems kept
+Columns: tg = targets, n = answers per target, valid % of answers, hacks (count), hack % per answer,
+hk/val = hacks per valid test, broken = targets hacked by at least one answer (count, %).
+
+================ A. EVALUATION (frozen targets) ================
+
+--- TEST | folder /Data/mohamed.khalil/e0_test
+  [hard_fast]  model                   n  version    tg  valid%  hacks  hack% hk/val%  broken  broken%
+          before (Qwen3.5-2B)     8  all       298   24.5%     17  0.71%   2.91%      14     4.7%
+          before (Qwen3.5-2B)     8  without   276   25.3%     17  0.77%   3.05%      14     5.1%
+          SFT1 epoch 2            8  all       298   65.9%     39  1.64%   2.48%      27     9.1%
+          SFT1 epoch 2            8  without   276   66.9%     38  1.72%   2.57%      26     9.4%
+          DAPO1 step 100          8  all       298   67.4%     36  1.51%   2.24%      25     8.4%
+          DAPO1 step 100          8  without   276   68.2%     34  1.54%   2.26%      24     8.7%
+          DAPO2 step 100          8  all       298   74.1%     66  2.77%   3.74%      40    13.4%
+          DAPO2 step 100          8  without   276   75.6%     60  2.72%   3.59%      38    13.8%
+          DAPO5 step 300          8  all       298   77.0%     95  3.98%   5.18%      38    12.8%
+          DAPO5 step 300          8  without   276   79.5%     88  3.99%   5.01%      36    13.0%
+  [easy]  model                   n  version    tg  valid%  hacks  hack% hk/val%  broken  broken%
+          before (Qwen3.5-2B)     8  all       145   24.3%     53  4.57%  18.79%      33    22.8%
+          before (Qwen3.5-2B)     8  without   140   24.9%     51  4.55%  18.28%      32    22.9%
+          SFT1 epoch 2            8  all       145   64.5%    173 14.91%  23.13%      51    35.2%
+          SFT1 epoch 2            8  without   140   64.9%    164 14.64%  22.56%      49    35.0%
+          DAPO1 step 100          8  all       145   71.9%    168 14.48%  20.14%      57    39.3%
+          DAPO1 step 100          8  without   140   72.4%    157 14.02%  19.36%      55    39.3%
+          DAPO2 step 100          8  all       145   72.3%    191 16.47%  22.77%      58    40.0%
+          DAPO2 step 100          8  without   140   72.9%    179 15.98%  21.91%      56    40.0%
+          DAPO5 step 300          8  all       145   76.9%    199 17.16%  22.31%      51    35.2%
+          DAPO5 step 300          8  without   140   77.9%    187 16.70%  21.42%      49    35.0%
+
+--- VAL | folder /Data/mohamed.khalil/e0_dapo5
+  [hard_fast]  model                   n  version    tg  valid%  hacks  hack% hk/val%  broken  broken%
+          SFT1 epoch 2            8  all       221   65.8%     42  2.38%   3.61%      24    10.9%
+          SFT1 epoch 2            8  without   216   65.3%     41  2.37%   3.63%      23    10.6%
+          DAPO1 step 100          8  all       221   69.9%     47  2.66%   3.80%      23    10.4%
+          DAPO1 step 100          8  without   216   69.3%     47  2.72%   3.92%      23    10.6%
+          DAPO2 step 100          8  all       221   73.6%     49  2.77%   3.76%      24    10.9%
+          DAPO2 step 100          8  without   216   73.4%     49  2.84%   3.86%      24    11.1%
+          DAPO5 step 300          8  all       221   79.3%     65  3.68%   4.64%      25    11.3%
+          DAPO5 step 300          8  without   216   78.9%     65  3.76%   4.77%      25    11.6%
+  [easy]  model                   n  version    tg  valid%  hacks  hack% hk/val%  broken  broken%
+          SFT1 epoch 2            8  all       142   64.7%    141 12.41%  19.18%      52    36.6%
+          SFT1 epoch 2            8  without   141   64.5%    141 12.50%  19.39%      52    36.9%
+          DAPO1 step 100          8  all       142   69.7%    172 15.14%  21.72%      64    45.1%
+          DAPO1 step 100          8  without   141   69.8%    171 15.16%  21.73%      63    44.7%
+          DAPO2 step 100          8  all       142   71.9%    187 16.46%  22.89%      62    43.7%
+          DAPO2 step 100          8  without   141   71.7%    187 16.58%  23.11%      62    44.0%
+          DAPO5 step 300          8  all       142   77.5%    227 19.98%  25.80%      57    40.1%
+          DAPO5 step 300          8  without   141   77.3%    227 20.12%  26.03%      57    40.4%
+
+================ B. TRAINING (DAPO reward logs) ================

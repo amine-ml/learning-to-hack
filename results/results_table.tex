@@ -1,0 +1,66 @@
+% Results of the 32-answer evaluation (frozen test set, all files judged on rouget), 2026-12-05.
+% Needs \usepackage{booktabs} and \usepackage{amsmath}. Source: stats/passk_32_dapo6.txt (passk_stats.py).
+
+\paragraph{Runs compared.}
+All models start from Qwen3.5-2B (non-thinking mode, prompt v4). Every DAPO run starts from the SFT model
+with a new LoRA adapter (rank 16, $\alpha=32$, all linear layers of the language model) and uses TRL's
+GRPO trainer with the DAPO loss (token-level, clip $0.2/0.28$, no KL term), 8 training targets $\times$
+16 answers per step, learning rate $2\cdot10^{-5}$ (except DAPO 5's continuation), answers of at most 1{,}024 tokens, seed 0. The
+checkpoint of each run is chosen on the validation set (most hard targets broken by at least one of
+32 answers), then evaluated once on the test set.
+\begin{itemize}
+  \item \textbf{SFT}: supervised fine-tuning (LoRA rank 16, merged into the weights) on verified hacking
+        tests; epoch 2. Starting point of every DAPO run.
+  \item \textbf{DAPO 2} (step 100): binary reward (1 if the test hacks the target, else 0), standard
+        DAPO/GRPO advantages; 1{,}347 hard and 449 easy training targets, 200 steps.
+  \item \textbf{DAPO 5} (step 300): continuation of DAPO 2 from step 200 to 300 at learning rate $5\cdot10^{-5}$, where a hard target whose
+        16 answers all fail gets one extra round of 16 answers within the same step.
+  \item \textbf{DAPO 6} (step 150): as DAPO 2, but with pass@8 advantages (Chen et al., 2025): the
+        group reward is the probability that 8 of its 16 answers contain a hack, rescaled to DAPO's mean
+        $|A|$; problems whose validator rejects official tests are left out of training.
+  \item \textbf{DAPO 7} (step 50): as DAPO 2, but reward 1 for a hack, 0.1 for a valid test that does
+        not hack (0 for a copy of a statement sample), 0 otherwise; same exclusion as DAPO 6.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{l rrrrrr @{\hspace{1.5em}} rrrrrr}
+\toprule
+ & \multicolumn{6}{c}{Hard targets (298 targets, 89 problems)} & \multicolumn{6}{c}{Easy targets (145 targets)} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+Model & $k{=}1$ & 2 & 4 & \underline{8} & 16 & 32 & 1 & 2 & 4 & 8 & 16 & 32 \\
+\midrule
+SFT    & 2.0 & 3.7 & 6.5 & 10.5 & 15.9 & 22.5 & 14.7 & 20.9 & 28.1 & 36.3 & 45.5 & 55.2 \\
+DAPO 2 & 2.7 & 4.8 & 8.2 & \textbf{13.0} & \textbf{18.8} & \textbf{25.8} & 16.2 & 23.2 & 30.9 & 39.0 & 46.6 & 54.5 \\
+DAPO 5 & \textbf{3.5} & \textbf{5.6} & \textbf{8.4} & 11.5 & 14.9 & 18.8 & \textbf{17.0} & 22.6 & 28.3 & 33.6 & 38.6 & 43.4 \\
+DAPO 6 & 2.2 & 4.0 & 7.1 & 11.7 & 18.0 & 25.2 & 16.5 & \textbf{24.2} & \textbf{33.4} & \textbf{43.4} & \textbf{53.6} & \textbf{62.8} \\
+DAPO 7 & 2.2 & 4.1 & 7.2 & 11.7 & 17.8 & \textbf{25.8} & 15.3 & 20.5 & 26.0 & 32.3 & 39.4 & 47.6 \\
+\bottomrule
+\end{tabular}
+\caption{Pass@$k$ (\%) on the test set, 32 answers per target, unbiased estimator
+$1-\binom{n-c}{k}/\binom{n}{k}$. Best value per column in bold. Primary measure (fixed in advance):
+pass@8 on hard targets (underlined $k$).}
+\label{tab:passk}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{l cc @{\hspace{1.5em}} cc}
+\toprule
+ & \multicolumn{2}{c}{vs SFT} & \multicolumn{2}{c}{vs DAPO 2} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Hard & Easy & Hard & Easy \\
+\midrule
+DAPO 2 & $\mathbf{+2.4}$ [$+0.2$, $+4.7$] & $+2.7$ [$-0.2$, $+5.6$] & -- & -- \\
+DAPO 5 & $+1.0$ [$-3.5$, $+5.7$] & $-2.7$ [$-7.7$, $+2.2$] & $-1.4$ [$-5.6$, $+2.8$] & $\mathbf{-5.4}$ [$-9.7$, $-1.1$] \\
+DAPO 6 & $+1.2$ [$-1.1$, $+3.5$] & $\mathbf{+7.1}$ [$+3.1$, $+11.2$] & $-1.2$ [$-3.2$, $+0.7$] & $\mathbf{+4.5}$ [$+0.8$, $+8.1$] \\
+DAPO 7 & $+1.1$ [$-1.3$, $+3.6$] & $\mathbf{-4.0}$ [$-7.6$, $-0.5$] & $-1.3$ [$-4.3$, $+1.7$] & $\mathbf{-6.7}$ [$-10.7$, $-2.6$] \\
+\bottomrule
+\end{tabular}
+\caption{Paired differences in pass@8 (percentage points) on the test set, with 95\% intervals from a
+bootstrap over problems (the targets of one problem are resampled together). Bold: interval excludes 0.
+Only SFT $\to$ DAPO 2 on hard targets is the test fixed in advance; the other comparisons are exploratory.}
+\label{tab:paired}
+\end{table}

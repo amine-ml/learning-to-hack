@@ -1,0 +1,22 @@
+sampling: qwen3.5 model card (non-thinking) -> temperature=1.0, top_p=1.0, top_k=20, min_p=0.0, presence_penalty=2.0, repetition_penalty=1.0
+Qwen3.5-2B_val_nothink_s0.jsonl: 20 targets (easy, hard_fast), 0 done, 20 to do, 4 samples each
+W1121 21:37:38.068000 583319 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1121 21:37:38.069000 583319 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1121 21:37:38.069000 583319 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+vLLM settings: {'model': 'Qwen/Qwen3.5-2B', 'max_model_len': 24576, 'seed': 0, 'gpu_memory_utilization': 0.85, 'enable_prefix_caching': True, 'enforce_eager': False, 'limit_mm_per_prompt': {'image': 0, 'video': 0}}
+(MainProcess pid=583319) INFO 11-21 21:37:43 [startup.py:96] non-default args: {'max_model_len': 24576, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'limit_mm_per_prompt': {'image': 0, 'video': 0}, 'model': 'Qwen/Qwen3.5-2B'}
+(MainProcess pid=583319) INFO 11-21 21:37:44 [model.py:761] Resolved architecture: Qwen3_5ForConditionalGeneration
+(MainProcess pid=583319) INFO 11-21 21:37:44 [model.py:2214] Using max model len 24576
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 3248.46it/s]
+(MainProcess pid=583319) INFO 11-21 21:37:46 [model.py:984] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=583319) INFO 11-21 21:37:46 [model.py:1041] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=583319) INFO 11-21 21:37:46 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=583319) INFO 11-21 21:37:46 [config.py:1097] Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+Parse safetensors files:   0%|          | 0/1 [00:00<?, ?it/s]Parse safetensors files: 100%|██████████| 1/1 [00:00<00:00,  7.54it/s]Parse safetensors files: 100%|██████████| 1/1 [00:00<00:00,  7.53it/s]
+(MainProcess pid=583319) INFO 11-21 21:37:47 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=583319) WARNING 11-21 21:37:49 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(MainProcess pid=583319) INFO 11-21 21:37:49 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1121 21:37:50.708000 583450 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1121 21:37:50.709000 583450 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1121 21:37:50.709000 583450 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead

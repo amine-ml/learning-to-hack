@@ -1,0 +1,21 @@
+{
+  "data": "/Data/mohamed.khalil/sft_data",
+  "out_dir": "/Data/mohamed.khalil/sft_run1",
+  "model": "Qwen/Qwen3.5-2B",
+  "epochs": 2,
+  "lr": 0.0001,
+  "batch": 16,
+  "warmup": 10,
+  "lora_r": 16,
+  "lora_dropout": 0.05,
+  "max_len": 8192,
+  "max_answer": 2048,
+  "save_every": 10,
+  "log_every": 2,
+  "seed": 0,
+  "attn": "sdpa",
+  "device": "cuda",
+  "tiny": null,
+  "tiny_tokenizer": null,
+  "tiny_vocab": 1024
+}

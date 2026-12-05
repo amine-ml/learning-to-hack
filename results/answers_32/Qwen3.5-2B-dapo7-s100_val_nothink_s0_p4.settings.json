@@ -1,0 +1,15 @@
+{
+  "model": "/Data/mohamed.khalil/dapo_run7/Qwen3.5-2B-dapo7-s100",
+  "split": "val",
+  "thinking": false,
+  "seed": 0,
+  "sampling": "qwen3.5 model card (non-thinking)",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 20,
+  "min_p": 0.0,
+  "presence_penalty": 2.0,
+  "repetition_penalty": 1.0,
+  "max_tokens": 8192,
+  "prompt_version": 4
+}

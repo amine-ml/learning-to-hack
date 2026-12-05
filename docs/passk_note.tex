@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\passk}{\mathrm{pass@}k}
+\newtheorem{prop}{Proposition}
+
+\title{Counting broken targets more precisely:\\ the unbiased \texorpdfstring{pass@$k$}{pass@k} estimator and per-target hack probabilities}
+\author{Learning to Hack (PSC) --- note for Amine}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{In one paragraph.} Today we decide whether a target is ``broken'' by looking at whether at least one of its $n$ tests hacked it. That number is very noisy when hack rates are a few percent, because one lucky hit decides the outcome. From the same $n$ answers we can compute, for each target, an \emph{unbiased estimate} of the probability that $k$ tests would break it ($\passk$, Chen et al.\ 2021). It answers the same question (how many targets does a model break with $k$ tries) with several times less sampling noise when $k<n$, at no extra GPU cost. It does not help at $k=n$; that needs more answers per target.
+
+\section{Setting and notation}
+\begin{itemize}
+\item Targets $t=1,\dots,T$ (wrong submissions); each belongs to a problem $g(t)$; there are $G$ problems ($G=89$ on test, $76$ on val, hard targets).
+\item For each target the model writes $n$ independent tests ($n=8$ or $n=32$). Let $c_t$ be the number that hack it (confirmed by the judge).
+\item Unknown truth: $p_t$ = probability that one test from this model hacks target $t$. Then $c_t \sim \mathrm{Binomial}(n, p_t)$.
+\end{itemize}
+The quantity we care about for ``how many different bugs does the model find with $k$ tries'' is
+\begin{equation}
+\pi_t(k) \;=\; \Pr(\text{at least one of $k$ tests hacks } t) \;=\; 1-(1-p_t)^k,
+\qquad
+\Pi(k)=\frac1T\sum_t \pi_t(k).
+\end{equation}
+$\Pi(1)=\frac1T\sum_t p_t$ is the mean hack rate per test (reliability); $\Pi(k)$ for large $k$ measures breadth (how many targets are reachable at all).
+
+\section{What we measure today}
+\begin{itemize}
+\item \textbf{Hacks per answer:} $\hat h=\frac{\sum_t c_t}{nT}=\frac1T\sum_t \frac{c_t}{n}$. Unbiased for $\Pi(1)$.
+\item \textbf{Targets broken (any of $n$):} $B_t=\mathbf 1[c_t\ge 1]$ and $\hat\Pi_{\mathrm{raw}}(n)=\frac1T\sum_t B_t$. Unbiased for $\Pi(n)$, but each $B_t$ is a single Bernoulli draw with variance $\pi_t(n)\,(1-\pi_t(n))$, close to its maximum $1/4$ when $\pi_t(n)\approx 1/2$.
+\end{itemize}
+Example: $p_t=0.03$, $n=8$: $\pi_t(8)=0.216$. Two models with the \emph{same} $p_t$ disagree on such a target with probability $2\cdot0.216\cdot0.784\approx 0.34$. With about 300 targets this produces dozens of ``lost'' and ``newly broken'' targets by chance alone, which is what we saw (SFT vs DAPO~2 on val with 8 answers: 12 newly, 12 lost).
+
+\section{The unbiased \texorpdfstring{pass@$k$}{pass@k} estimator}
+For $k\le n$, define for each target
+\begin{equation}
+\hat\pi_t(k) \;=\; 1-\frac{\binom{n-c_t}{k}}{\binom{n}{k}}
+\qquad(\text{with } \tbinom{a}{k}=0 \text{ if } a<k),
+\qquad
+\hat\Pi(k)=\frac1T\sum_t\hat\pi_t(k).
+\end{equation}
+\textbf{Meaning.} $\binom{n-c}{k}/\binom nk$ is the probability that a subset of $k$ tests chosen at random among the $n$ we have contains no hacking test. So $\hat\pi_t(k)$ is ``the share of all $\binom nk$ possible groups of $k$ tests that break the target''. It uses every answer instead of an arbitrary group of $k$.
+
+\begin{prop}
+If the $n$ tests are independent with hack probability $p_t$, then $\mathbb E[\hat\pi_t(k)]=1-(1-p_t)^k=\pi_t(k)$, and its variance is never larger than that of $\mathbf 1[\text{at least one hack among $k$ given tests}]$.
+\end{prop}
+\begin{proof}[Sketch]
+For a fixed group $S$ of $k$ tests, $X_S=\mathbf 1[\text{a hack in } S]$ has mean $\pi_t(k)$. The estimator is the average of $X_S$ over all $\binom nk$ groups, so it has the same mean (a U-statistic). It is also $\mathbb E[X_S\mid c_t]$, so by the Rao--Blackwell theorem its variance is at most $\mathrm{Var}(X_S)$.
+\end{proof}
+
+\noindent\textbf{Special cases.} $k=1$: $\hat\pi_t(1)=c_t/n$, the per-target hack rate (so $\hat\Pi(1)=\hat h$, nothing new). $k=n$: $\hat\pi_t(n)=\mathbf 1[c_t\ge1]=B_t$, the raw count (nothing gained). The gain is for $1<k<n$, e.g.\ $\passk$ at $k=8$ or $16$ from $n=32$ answers.
+
+\noindent\textbf{How much less noise} (one target, exact computation):
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$p_t$ & $k$ & $\pi_t(k)$ & sd of raw any-of-$k$ ($k$ tests) & sd of $\hat\pi_t(k)$ from $n=32$ \\
+\midrule
+0.01 & 8 & 0.077 & 0.267 & 0.132 \\
+0.03 & 8 & 0.216 & 0.412 & 0.197 \\
+0.05 & 8 & 0.337 & 0.473 & 0.220 \\
+0.10 & 8 & 0.570 & 0.495 & 0.212 \\
+0.03 & 16 & 0.386 & 0.487 & 0.323 \\
+0.05 & 16 & 0.560 & 0.496 & 0.315 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k=8$ the sampling variance per target is 4 to 5 times smaller; for $k=16$, 2 to 3 times. The confidence interval of a \emph{difference between models} shrinks less than that, because part of its width comes from which targets and problems are in the set (Section~6).
+
+\section{Reliability versus breadth: the whole curve}
+Plotting $\hat\Pi(k)$ for $k=1,\dots,n$ for each model shows both effects at once. A model that only becomes more reliable on targets it could already reach has a curve that starts higher at $k=1$ and is overtaken at large $k$. This is what we found for DAPO~5 against DAPO~2 (hacks per answer $3.5\%$ vs $2.7\%$ on test, but $18.8\%$ vs $25.8\%$ of hard targets broken with 32 answers), and it is the pattern reported for RL with verifiable rewards on math and code by Yue et al.\ (2025): RL models win at small $k$, base models at large $k$.
+
+\section{Toy example}
+100 targets, $n=8$ tests each.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & Model A & Model B \\
+\midrule
+targets with hacks & 10 targets, 4 hacks each & 20 targets, 1 hack each \\
+hacks per answer $\hat\Pi(1)$ & $40/800=5\%$ & $20/800=2.5\%$ \\
+$\hat\Pi(2)$ & $0.10\,(1-\binom42/\binom82)=7.9\%$ & $0.20\,(1-\binom72/\binom82)=5.0\%$ \\
+targets broken $\hat\Pi(8)$ & $10\%$ & $20\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+A is the more reliable model, B finds twice as many different bugs; the curve $\hat\Pi(k)$ crosses between $k=2$ and $k=8$.
+
+\section{Comparing two models: paired, clustered inference}
+Both models answer the same targets, so we compare per target: $d_t=\hat\pi^{B}_t(k)-\hat\pi^{A}_t(k)$ and $\hat\Delta(k)=\frac1T\sum_t d_t$.
+\begin{itemize}
+\item \textbf{Clustered (problem-level) bootstrap.} Targets of one problem are not independent (several wrong submissions often share a bug). Resample the $G$ problems with replacement, keep all targets of a drawn problem and both models' values together, recompute $\hat\Delta(k)$; repeat 10{,}000 times; the 2.5th and 97.5th percentiles give a 95\% interval (Efron and Tibshirani 1993; Field and Welsh 2007). This is what \texttt{paired\_stats.py} already does for the raw counts.
+\item \textbf{McNemar's test} (McNemar 1947) is for binary outcomes only; for $\hat\pi_t(k)$ we use the bootstrap above or a paired permutation test (randomly swap A and B within each problem).
+\item \textbf{Two sources of width.}
+\[
+\mathrm{Var}(\hat\Delta)\;\approx\;\underbrace{\frac1{T^2}\sum_t \mathrm{Var}(d_t\mid p^A_t,p^B_t)}_{\text{sampling noise of the tests}}\;+\;\underbrace{\mathrm{Var}\Big(\frac1T\sum_t \Delta_t\Big)}_{\text{which targets and problems are in the set}}
+\]
+where $\Delta_t=\pi^B_t(k)-\pi^A_t(k)$ is the true per-target gain (the second term is computed over problems, since gains are correlated within a problem). The estimator reduces only the first term. More answers per target reduce it further; only more problems reduce the second.
+\end{itemize}
+
+\section{Plan, fixed before looking at the results}
+To avoid choosing whichever statistic gives the smallest p-value, the analysis is written down first and run once:
+\begin{enumerate}
+\item Data: the existing 32-answer files in \texttt{e0\_32} (SFT epoch 2, DAPO~2 step 100, DAPO~5 step 300), judged on rouget.
+\item Primary: $\hat\Delta(8)$ for hard targets on \textbf{test}, SFT $\to$ DAPO~2, clustered bootstrap, 10{,}000 draws, two-sided 95\% interval. Secondary (reported whatever they show): $k=1,4,16,32$; val; easy targets; DAPO~2 $\to$ DAPO~5; without the problems whose validator rejects official tests.
+\item Report the full curve $\hat\Pi(k)$, $k=1\dots32$, per model, with bootstrap bands.
+\item No pooling of val and test; no one-sided tests; the 8-answer files are not added to the 32-answer ones (same seed, so not independent samples).
+\end{enumerate}
+
+\section*{References}
+\begin{itemize}[leftmargin=*]
+\item S.~Kulal et al., \emph{SPoC: Search-based Pseudocode to Code}, NeurIPS 2019 (pass@$k$ as a metric).
+\item M.~Chen et al., \emph{Evaluating Large Language Models Trained on Code}, arXiv:2107.03374, 2021 (the unbiased estimator, Section~2.1).
+\item B.~Brown et al., \emph{Large Language Monkeys: Scaling Inference Compute with Repeated Sampling}, arXiv:2407.21787, 2024.
+\item Y.~Yue et al., \emph{Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?}, arXiv:2504.13837, 2025 (NeurIPS 2025).
+\item B.~Efron and R.~Tibshirani, \emph{An Introduction to the Bootstrap}, Chapman \& Hall, 1993.
+\item C.~A.~Field and A.~H.~Welsh, \emph{Bootstrapping clustered data}, J.\ R.\ Statist.\ Soc.\ B 69(3), 2007.
+\item Q.~McNemar, \emph{Note on the sampling error of the difference between correlated proportions or percentages}, Psychometrika 12, 1947.
+\end{itemize}
+\end{document}

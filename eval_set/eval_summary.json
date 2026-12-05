@@ -1,0 +1,82 @@
+{
+  "settings": {
+    "step1_dir": "data/step1",
+    "step2_dir": "/Data/mohamed.khalil/step2",
+    "out_dir": "/Data/mohamed.khalil/eval",
+    "splits": "test,val",
+    "max_per_problem": 5,
+    "n_easy": 1,
+    "fast_threshold": 0.5,
+    "max_code_chars": 12000,
+    "seed": 0,
+    "exclude_problems": "1559_D1,22_E"
+  },
+  "test": {
+    "excluded_problems": [],
+    "targets": {
+      "hard_fast": 298,
+      "hard_slow": 27,
+      "easy": 145
+    },
+    "problems_per_category": {
+      "hard_fast": 89,
+      "hard_slow": 19,
+      "easy": 145
+    },
+    "available_before_cap": {
+      "easy": 2293,
+      "hard_fast": 387,
+      "hard_slow": 27
+    },
+    "dropped_code_too_long": {
+      "hard_slow": 1,
+      "easy": 6
+    },
+    "dropped_no_short_reference": [],
+    "hard_fast_by_rating": {
+      "800": 1,
+      "1200": 18,
+      "1600": 76,
+      "2000": 112,
+      "2400": 57,
+      "2800": 27,
+      "3200": 7
+    }
+  },
+  "val": {
+    "excluded_problems": [
+      "1559_D1",
+      "22_E"
+    ],
+    "targets": {
+      "hard_fast": 221,
+      "hard_slow": 37,
+      "easy": 142
+    },
+    "problems_per_category": {
+      "hard_fast": 76,
+      "hard_slow": 19,
+      "easy": 142
+    },
+    "available_before_cap": {
+      "easy": 2289,
+      "hard_fast": 300,
+      "hard_slow": 38
+    },
+    "dropped_code_too_long": {
+      "easy": 18,
+      "hard_slow": 1,
+      "hard_fast": 1
+    },
+    "dropped_no_short_reference": [],
+    "hard_fast_by_rating": {
+      "800": 1,
+      "1200": 13,
+      "1600": 44,
+      "2000": 66,
+      "2400": 50,
+      "2800": 28,
+      "3200": 19
+    }
+  }
+}
