@@ -1,0 +1,14 @@
+2026-12-05 14:11:20 loriol sharing the GPU with: martin.beaufils (1550 MiB used; /Data/mohamed.khalil/keepalive9.share present)
+2026-12-05 14:11:20 loriol launching dapo9_run.sh (run 9, last checkpoint: none)
+2026-12-06 11:22:00 loriol rearm: rearm.off present: nothing done, not rescheduled
+2026-12-07 18:00:00 loriol launching dapo12_run.sh (run 12, last checkpoint: none)
+2026-12-08 00:34:00 loriol rearm: crontab: 1 line(s) put back
+2026-12-08 00:34:00 loriol launching dapo12_run.sh (run 12, last checkpoint: 65)
+2026-12-08 06:34:00 loriol rearm: crontab: 1 line(s) put back
+2026-12-08 06:34:00 loriol launching dapo12_run.sh (run 12, last checkpoint: 120)
+2026-12-08 18:00:00 loriol launching dapo12_run.sh (run 12, last checkpoint: 130)
+2026-12-09 00:34:00 loriol rearm: crontab: 2 line(s) put back
+2026-12-09 00:34:00 loriol launching dapo12_run.sh (run 12, last checkpoint: 190)
+2026-12-09 06:34:00 loriol rearm: crontab: 2 line(s) put back
+2026-12-10 00:34:00 loriol rearm: crontab: 3 line(s) put back
+2026-12-10 06:34:00 loriol rearm: crontab: 3 line(s) put back

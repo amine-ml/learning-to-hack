@@ -17,3 +17,7 @@
 2026-12-04 06:34:00 traquet rearm: crontab: 2 line(s) put back
 2026-12-04 06:34:00 traquet launching dapo6_run.sh (run 6, last checkpoint: 195)
 2026-12-04 23:10:00 traquet rearm: rearm.off present: nothing done, not rescheduled
+2026-12-09 23:32:39 traquet rearm: rearm.off present: nothing done, not rescheduled
+2026-12-09 23:35:06 traquet rearm: crontab: 2 line(s) put back
+2026-12-10 00:34:00 traquet rearm: crontab: 3 line(s) put back
+2026-12-10 06:34:00 traquet rearm: crontab: 3 line(s) put back

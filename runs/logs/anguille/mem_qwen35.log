@@ -1,0 +1,14 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU NVIDIA GeForce RTX 3090: 23.54 GiB total, 23.15 GiB free at start
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<01:13,  4.33it/s]Loading weights:  13%|█▎        | 42/320 [00:00<00:01, 157.38it/s]Loading weights:  29%|██▉       | 93/320 [00:00<00:00, 280.10it/s]Loading weights:  42%|████▏     | 133/320 [00:00<00:00, 319.97it/s]Loading weights:  57%|█████▋    | 181/320 [00:00<00:00, 371.50it/s]Loading weights:  70%|███████   | 225/320 [00:00<00:00, 392.75it/s]Loading weights:  85%|████████▍ | 271/320 [00:00<00:00, 409.40it/s]Loading weights:  98%|█████████▊| 314/320 [00:00<00:00, 414.35it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 338.55it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+loaded in 2 s
+parameters (millions): {'transformer layers': 1373, 'token embeddings': 509} total 1882
+GPU memory after loading: 3.51 GiB
+LoRA r=16 on 96 layers: 10.9M trainable parameters
+    2048 tokens: ok   peak 8.42 GiB reserved (8.11 allocated), 5.59 s/step
+    4096 tokens: ok   peak 8.89 GiB reserved (8.31 allocated), 11.8 s/step
+    8192 tokens: ok   peak 9.8 GiB reserved (8.72 allocated), 27.27 s/step
+
+saved to mem_test_Qwen3.5-2B.json

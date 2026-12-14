@@ -1,4 +1,0 @@
-nohup: ignoring input
-== START Thu Nov 26 06:00:14 PM CET 2026
-== smoke test OK with vllm generation Thu Nov 26 06:00:19 PM CET 2026
-== 3. DAPO run (vllm): up to 200 steps, 8 targets x 8 answers per step Thu Nov 26 06:00:19 PM CET 2026

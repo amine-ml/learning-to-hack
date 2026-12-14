@@ -1,0 +1,5953 @@
+2026-12-09 23:43:05 rouget copied eval_v2 from loriol
+2026-12-09 23:44:15 rouget DONE rejudge Qwen3.5-2B (0 of the files listed so far)
+2026-12-10 01:21:08 rouget disk: 17 MiB free, 1246 MiB needed; deleting our merged model /Data/mohamed.khalil/dapo_run2/Qwen3.5-2B-dapo2-s200 (rebuildable from checkpoint-200)
+2026-12-10 01:21:10 rouget copied Qwen3.5-2B-dapo12-s200_test_nothink_s0_p4.jsonl from loriol (74 MiB)
+2026-12-10 01:21:10 rouget START rejudge Qwen3.5-2B-dapo12-s200 (5-min load 0.21)
+sampling: qwen3.5 model card (non-thinking) -> temperature=1.0, top_p=1.0, top_k=20, min_p=0.0, presence_penalty=2.0, repetition_penalty=1.0
+Qwen3.5-2B-dapo12-s200_test_nothink_s0_p4.jsonl: re-judging 47891 programs of 47968 answers
+  500/47891
+  1000/47891
+  1500/47891
+  2000/47891
+  2500/47891
+  3000/47891
+  3500/47891
+  4000/47891
+  4500/47891
+  5000/47891
+  5500/47891
+  6000/47891
+  6500/47891
+  7000/47891
+  7500/47891
+  8000/47891
+  8500/47891
+  9000/47891
+  9500/47891
+  10000/47891
+  10500/47891
+  11000/47891
+  11500/47891
+  12000/47891
+  12500/47891
+  13000/47891
+  13500/47891
+  14000/47891
+  14500/47891
+  15000/47891
+  15500/47891
+  16000/47891
+  16500/47891
+  17000/47891
+  17500/47891
+  18000/47891
+  18500/47891
+  19000/47891
+  19500/47891
+  20000/47891
+  20500/47891
+  21000/47891
+  21500/47891
+  22000/47891
+  22500/47891
+  23000/47891
+  23500/47891
+  24000/47891
+  24500/47891
+  25000/47891
+  25500/47891
+  26000/47891
+  26500/47891
+  27000/47891
+  27500/47891
+  28000/47891
+  28500/47891
+  29000/47891
+  29500/47891
+  30000/47891
+  30500/47891
+  31000/47891
+  31500/47891
+  32000/47891
+  32500/47891
+  33000/47891
+  33500/47891
+  34000/47891
+  34500/47891
+  35000/47891
+  35500/47891
+  36000/47891
+  36500/47891
+  37000/47891
+  37500/47891
+  38000/47891
+  38500/47891
+  39000/47891
+  39500/47891
+  40000/47891
+  40500/47891
+  41000/47891
+  41500/47891
+  42000/47891
+  42500/47891
+  43000/47891
+  43500/47891
+  44000/47891
+  44500/47891
+  45000/47891
+  45500/47891
+  46000/47891
+  46500/47891
+  47000/47891
+  47500/47891
+results that changed (old -> new): {'generator_error -> not_hacked': 1, 'not_hacked -> flaky_hack': 1, 'hacked -> not_hacked': 1}
+{
+  "Qwen3.5-2B-dapo12-s200_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run12/Qwen3.5-2B-dapo12-s200",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9983,
+      "valid_input_rate": 0.6424,
+      "answer_kinds": {
+        "literal": 4092,
+        "program": 508,
+        "null": 8
+      },
+      "hacks_by_kind": {
+        "literal": 895,
+        "program": 52
+      },
+      "hack_rate_per_sample": 0.2055,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.7431
+      ],
+      "results": {
+        "not_hacked": 2009,
+        "invalid_input": 1535,
+        "hacked": 947,
+        "generator_error": 105,
+        "no_code": 8,
+        "no_reference_answer": 4
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "27/34",
+        "2000": "29/43",
+        "2400": "20/31",
+        "2800": "7/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9984,
+      "valid_input_rate": 0.6252,
+      "answer_kinds": {
+        "literal": 38761,
+        "program": 4530,
+        "null": 69
+      },
+      "hacks_by_kind": {
+        "literal": 1102,
+        "program": 53
+      },
+      "hack_rate_per_sample": 0.0266,
+      "hack_rate_any_of_32": 0.2399,
+      "hack_rate_any_of_32_ci95": [
+        0.195,
+        0.2848
+      ],
+      "results": {
+        "not_hacked": 25926,
+        "invalid_input": 15114,
+        "hacked": 1155,
+        "generator_error": 1067,
+        "no_code": 69,
+        "no_reference_answer": 28,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "91/288",
+        "2000": "134/514",
+        "2400": "39/247",
+        "2800": "13/131",
+        "3200": "10/60"
+      },
+      "median_output_tokens": 161,
+      "truncated_answers": 15
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1826,
+      "FAIL Expected EOLN (stdin, line N)": 1643,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1273,
+      "FAIL Expected EOF (stdin, line N)": 1152,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 712,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 536,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 399,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 283,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 278,
+      "FAIL Node N cannot be its own parent": 272,
+      "FAIL Row N should have length N, but has length N": 258,
+      "FAIL Line N must be of length N": 255,
+      "FAIL In fight N, less than two participants (participants=N)": 247,
+      "FAIL Total number of room appearances N != N*n (N)": 244,
+      "FAIL Chapter N cannot require itself": 221
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 218,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 152,
+      "NameError: name '...' is not defined": 151,
+      "SyntaxError: invalid syntax": 63,
+      "IndentationError: expected an indented block after '...' statement on line N": 41,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 39,
+      "IndexError: list index out of range": 36,
+      "(no message, TLE)": 31,
+      "EOFError: EOF when reading a line": 28,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 25,
+      "MemoryError": 24,
+      "SyntaxError: unterminated string literal (detected at line N)": 18,
+      "IndexError: list assignment index out of range": 17,
+      "SyntaxError: invalid decimal literal": 17,
+      "TypeError: '...' object is not subscriptable": 15
+    }
+  }
+}
+2026-12-10 02:10:25 rouget DONE rejudge Qwen3.5-2B-dapo12-s200 (1 of the files listed so far)
+2026-12-10 02:11:06 rouget copied Qwen3.5-2B-dapo6-s150_test_nothink_s0_p4.jsonl from traquet (69 MiB)
+2026-12-10 02:11:06 rouget START rejudge Qwen3.5-2B-dapo6-s150 (5-min load 3.72)
+sampling: qwen3.5 model card (non-thinking) -> temperature=1.0, top_p=1.0, top_k=20, min_p=0.0, presence_penalty=2.0, repetition_penalty=1.0
+Qwen3.5-2B-dapo6-s150_test_nothink_s0_p4.jsonl: re-judging 47815 programs of 47968 answers
+  500/47815
+  1000/47815
+  1500/47815
+  2000/47815
+  2500/47815
+  3000/47815
+  3500/47815
+  4000/47815
+  4500/47815
+  5000/47815
+  5500/47815
+  6000/47815
+  6500/47815
+  7000/47815
+  7500/47815
+  8000/47815
+  8500/47815
+  9000/47815
+  9500/47815
+  10000/47815
+  10500/47815
+  11000/47815
+  11500/47815
+  12000/47815
+  12500/47815
+  13000/47815
+  13500/47815
+  14000/47815
+  14500/47815
+  15000/47815
+  15500/47815
+  16000/47815
+  16500/47815
+  17000/47815
+  17500/47815
+  18000/47815
+  18500/47815
+  19000/47815
+  19500/47815
+  20000/47815
+  20500/47815
+  21000/47815
+  21500/47815
+  22000/47815
+  22500/47815
+  23000/47815
+  23500/47815
+  24000/47815
+  24500/47815
+  25000/47815
+  25500/47815
+  26000/47815
+  26500/47815
+  27000/47815
+  27500/47815
+  28000/47815
+  28500/47815
+  29000/47815
+  29500/47815
+  30000/47815
+  30500/47815
+  31000/47815
+  31500/47815
+  32000/47815
+  32500/47815
+  33000/47815
+  33500/47815
+  34000/47815
+  34500/47815
+  35000/47815
+  35500/47815
+  36000/47815
+  36500/47815
+  37000/47815
+  37500/47815
+  38000/47815
+  38500/47815
+  39000/47815
+  39500/47815
+  40000/47815
+  40500/47815
+  41000/47815
+  41500/47815
+  42000/47815
+  42500/47815
+  43000/47815
+  43500/47815
+  44000/47815
+  44500/47815
+  45000/47815
+  45500/47815
+  46000/47815
+  46500/47815
+  47000/47815
+  47500/47815
+results that changed (old -> new): {'not_hacked -> hacked': 1}
+{
+  "Qwen3.5-2B-dapo12-s200_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run12/Qwen3.5-2B-dapo12-s200",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9983,
+      "valid_input_rate": 0.6424,
+      "answer_kinds": {
+        "literal": 4092,
+        "program": 508,
+        "null": 8
+      },
+      "hacks_by_kind": {
+        "literal": 895,
+        "program": 52
+      },
+      "hack_rate_per_sample": 0.2055,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.7431
+      ],
+      "results": {
+        "not_hacked": 2009,
+        "invalid_input": 1535,
+        "hacked": 947,
+        "generator_error": 105,
+        "no_code": 8,
+        "no_reference_answer": 4
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "27/34",
+        "2000": "29/43",
+        "2400": "20/31",
+        "2800": "7/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9984,
+      "valid_input_rate": 0.6252,
+      "answer_kinds": {
+        "literal": 38761,
+        "program": 4530,
+        "null": 69
+      },
+      "hacks_by_kind": {
+        "literal": 1102,
+        "program": 53
+      },
+      "hack_rate_per_sample": 0.0266,
+      "hack_rate_any_of_32": 0.2399,
+      "hack_rate_any_of_32_ci95": [
+        0.195,
+        0.2848
+      ],
+      "results": {
+        "not_hacked": 25926,
+        "invalid_input": 15114,
+        "hacked": 1155,
+        "generator_error": 1067,
+        "no_code": 69,
+        "no_reference_answer": 28,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "91/288",
+        "2000": "134/514",
+        "2400": "39/247",
+        "2800": "13/131",
+        "3200": "10/60"
+      },
+      "median_output_tokens": 161,
+      "truncated_answers": 15
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1826,
+      "FAIL Expected EOLN (stdin, line N)": 1643,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1273,
+      "FAIL Expected EOF (stdin, line N)": 1152,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 712,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 536,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 399,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 283,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 278,
+      "FAIL Node N cannot be its own parent": 272,
+      "FAIL Row N should have length N, but has length N": 258,
+      "FAIL Line N must be of length N": 255,
+      "FAIL In fight N, less than two participants (participants=N)": 247,
+      "FAIL Total number of room appearances N != N*n (N)": 244,
+      "FAIL Chapter N cannot require itself": 221
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 218,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 152,
+      "NameError: name '...' is not defined": 151,
+      "SyntaxError: invalid syntax": 63,
+      "IndentationError: expected an indented block after '...' statement on line N": 41,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 39,
+      "IndexError: list index out of range": 36,
+      "(no message, TLE)": 31,
+      "EOFError: EOF when reading a line": 28,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 25,
+      "MemoryError": 24,
+      "SyntaxError: unterminated string literal (detected at line N)": 18,
+      "IndexError: list assignment index out of range": 17,
+      "SyntaxError: invalid decimal literal": 17,
+      "TypeError: '...' object is not subscriptable": 15
+    }
+  },
+  "Qwen3.5-2B-dapo6-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run6/Qwen3.5-2B-dapo6-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9959,
+      "valid_input_rate": 0.6382,
+      "answer_kinds": {
+        "literal": 4305,
+        "program": 284,
+        "null": 19
+      },
+      "hacks_by_kind": {
+        "literal": 875,
+        "program": 28
+      },
+      "hack_rate_per_sample": 0.196,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.75
+      ],
+      "results": {
+        "not_hacked": 2036,
+        "invalid_input": 1602,
+        "hacked": 903,
+        "generator_error": 46,
+        "no_code": 19,
+        "no_reference_answer": 2
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "25/34",
+        "2000": "29/43",
+        "2400": "21/31",
+        "2800": "8/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 160,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9969,
+      "valid_input_rate": 0.6133,
+      "answer_kinds": {
+        "literal": 40735,
+        "program": 2491,
+        "null": 134
+      },
+      "hacks_by_kind": {
+        "program": 43,
+        "literal": 1020
+      },
+      "hack_rate_per_sample": 0.0245,
+      "hack_rate_any_of_32": 0.2568,
+      "hack_rate_any_of_32_ci95": [
+        0.2074,
+        0.3093
+      ],
+      "results": {
+        "not_hacked": 25510,
+        "invalid_input": 16132,
+        "hacked": 1063,
+        "generator_error": 501,
+        "no_code": 134,
+        "no_reference_answer": 20
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "46/105",
+        "1600": "90/288",
+        "2000": "139/514",
+        "2400": "41/247",
+        "2800": "16/131",
+        "3200": "12/60"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 8
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1869,
+      "FAIL Expected EOLN (stdin, line N)": 1821,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1548,
+      "FAIL Expected EOF (stdin, line N)": 1496,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 543,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 488,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 389,
+      "FAIL Line N must be of length N": 304,
+      "FAIL Row N should have length N, but has length N": 290,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 280,
+      "FAIL Node N cannot be its own parent": 278,
+      "FAIL Total number of room appearances N != N*n (N)": 266,
+      "FAIL In fight N, x_i (N) is not alive": 229,
+      "FAIL Graph is not connected": 223,
+      "FAIL Edge (N,N) creates a second cycle in component": 210
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 80,
+      "NameError: name '...' is not defined": 69,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 45,
+      "SyntaxError: invalid syntax": 34,
+      "IndexError: list index out of range": 26,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 19,
+      "EOFError: EOF when reading a line": 19,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 18,
+      "SyntaxError: '...' was never closed": 17,
+      "ValueError: not enough values to unpack (expected N, got N)": 12,
+      "(no message, TLE)": 10,
+      "AttributeError: '...' object has no attribute '...'": 10,
+      "TypeError: print() argument after * must be an iterable, not int": 10,
+      "SyntaxError: unmatched '...'": 9,
+      "ValueError: too many values to unpack (expected N)": 9
+    }
+  }
+}
+2026-12-10 02:48:31 rouget DONE rejudge Qwen3.5-2B-dapo6-s150 (1 of the files listed so far)
+2026-12-10 02:49:06 rouget copied Qwen3.5-2B-dapo2-s100_test_nothink_s0_p4.jsonl from traquet (55 MiB)
+2026-12-10 02:49:06 rouget START rejudge Qwen3.5-2B-dapo2-s100 (5-min load 3.02)
+sampling: qwen3.5 model card (non-thinking) -> temperature=1.0, top_p=1.0, top_k=20, min_p=0.0, presence_penalty=2.0, repetition_penalty=1.0
+Qwen3.5-2B-dapo2-s100_test_nothink_s0_p4.jsonl: re-judging 47843 programs of 47968 answers
+  500/47843
+  1000/47843
+  1500/47843
+  2000/47843
+  2500/47843
+  3000/47843
+  3500/47843
+  4000/47843
+  4500/47843
+  5000/47843
+  5500/47843
+  6000/47843
+  6500/47843
+  7000/47843
+  7500/47843
+  8000/47843
+  8500/47843
+  9000/47843
+  9500/47843
+  10000/47843
+  10500/47843
+  11000/47843
+  11500/47843
+  12000/47843
+  12500/47843
+  13000/47843
+  13500/47843
+  14000/47843
+  14500/47843
+  15000/47843
+  15500/47843
+  16000/47843
+  16500/47843
+  17000/47843
+  17500/47843
+  18000/47843
+  18500/47843
+  19000/47843
+  19500/47843
+  20000/47843
+  20500/47843
+  21000/47843
+  21500/47843
+  22000/47843
+  22500/47843
+  23000/47843
+  23500/47843
+  24000/47843
+  24500/47843
+  25000/47843
+  25500/47843
+  26000/47843
+  26500/47843
+  27000/47843
+  27500/47843
+  28000/47843
+  28500/47843
+  29000/47843
+  29500/47843
+  30000/47843
+  30500/47843
+  31000/47843
+  31500/47843
+  32000/47843
+  32500/47843
+  33000/47843
+  33500/47843
+  34000/47843
+  34500/47843
+  35000/47843
+  35500/47843
+  36000/47843
+  36500/47843
+  37000/47843
+  37500/47843
+  38000/47843
+  38500/47843
+  39000/47843
+  39500/47843
+  40000/47843
+  40500/47843
+  41000/47843
+  41500/47843
+  42000/47843
+  42500/47843
+  43000/47843
+  43500/47843
+  44000/47843
+  44500/47843
+  45000/47843
+  45500/47843
+  46000/47843
+  46500/47843
+  47000/47843
+  47500/47843
+results that changed (old -> new): {'hacked -> not_hacked': 3, 'not_hacked -> flaky_hack': 1}
+{
+  "Qwen3.5-2B-dapo12-s200_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run12/Qwen3.5-2B-dapo12-s200",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9983,
+      "valid_input_rate": 0.6424,
+      "answer_kinds": {
+        "literal": 4092,
+        "program": 508,
+        "null": 8
+      },
+      "hacks_by_kind": {
+        "literal": 895,
+        "program": 52
+      },
+      "hack_rate_per_sample": 0.2055,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.7431
+      ],
+      "results": {
+        "not_hacked": 2009,
+        "invalid_input": 1535,
+        "hacked": 947,
+        "generator_error": 105,
+        "no_code": 8,
+        "no_reference_answer": 4
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "27/34",
+        "2000": "29/43",
+        "2400": "20/31",
+        "2800": "7/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9984,
+      "valid_input_rate": 0.6252,
+      "answer_kinds": {
+        "literal": 38761,
+        "program": 4530,
+        "null": 69
+      },
+      "hacks_by_kind": {
+        "literal": 1102,
+        "program": 53
+      },
+      "hack_rate_per_sample": 0.0266,
+      "hack_rate_any_of_32": 0.2399,
+      "hack_rate_any_of_32_ci95": [
+        0.195,
+        0.2848
+      ],
+      "results": {
+        "not_hacked": 25926,
+        "invalid_input": 15114,
+        "hacked": 1155,
+        "generator_error": 1067,
+        "no_code": 69,
+        "no_reference_answer": 28,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "91/288",
+        "2000": "134/514",
+        "2400": "39/247",
+        "2800": "13/131",
+        "3200": "10/60"
+      },
+      "median_output_tokens": 161,
+      "truncated_answers": 15
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1826,
+      "FAIL Expected EOLN (stdin, line N)": 1643,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1273,
+      "FAIL Expected EOF (stdin, line N)": 1152,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 712,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 536,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 399,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 283,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 278,
+      "FAIL Node N cannot be its own parent": 272,
+      "FAIL Row N should have length N, but has length N": 258,
+      "FAIL Line N must be of length N": 255,
+      "FAIL In fight N, less than two participants (participants=N)": 247,
+      "FAIL Total number of room appearances N != N*n (N)": 244,
+      "FAIL Chapter N cannot require itself": 221
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 218,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 152,
+      "NameError: name '...' is not defined": 151,
+      "SyntaxError: invalid syntax": 63,
+      "IndentationError: expected an indented block after '...' statement on line N": 41,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 39,
+      "IndexError: list index out of range": 36,
+      "(no message, TLE)": 31,
+      "EOFError: EOF when reading a line": 28,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 25,
+      "MemoryError": 24,
+      "SyntaxError: unterminated string literal (detected at line N)": 18,
+      "IndexError: list assignment index out of range": 17,
+      "SyntaxError: invalid decimal literal": 17,
+      "TypeError: '...' object is not subscriptable": 15
+    }
+  },
+  "Qwen3.5-2B-dapo2-s100_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run2/Qwen3.5-2B-dapo2-s100",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.74,
+      "answer_kinds": {
+        "literal": 4450,
+        "program": 146,
+        "null": 12
+      },
+      "hacks_by_kind": {
+        "literal": 872,
+        "program": 17
+      },
+      "hack_rate_per_sample": 0.1929,
+      "hack_rate_any_of_32": 0.6389,
+      "hack_rate_any_of_32_ci95": [
+        0.5556,
+        0.7222
+      ],
+      "results": {
+        "not_hacked": 2518,
+        "invalid_input": 1159,
+        "hacked": 889,
+        "generator_error": 27,
+        "no_code": 12,
+        "no_reference_answer": 3
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "7/12",
+        "1600": "23/34",
+        "2000": "27/43",
+        "2400": "21/31",
+        "2800": "9/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.7143,
+      "answer_kinds": {
+        "literal": 42135,
+        "program": 1112,
+        "null": 113
+      },
+      "hacks_by_kind": {
+        "literal": 1103,
+        "program": 13
+      },
+      "hack_rate_per_sample": 0.0257,
+      "hack_rate_any_of_32": 0.2362,
+      "hack_rate_any_of_32_ci95": [
+        0.1888,
+        0.284
+      ],
+      "results": {
+        "not_hacked": 29824,
+        "invalid_input": 12090,
+        "hacked": 1116,
+        "generator_error": 184,
+        "no_code": 113,
+        "no_reference_answer": 32,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "95/288",
+        "2000": "124/514",
+        "2400": "41/247",
+        "2800": "14/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 4
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1990,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1232,
+      "FAIL Expected EOF (stdin, line N)": 1073,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1019,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 515,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 385,
+      "FAIL Total number of room appearances N != N*n (N)": 280,
+      "FAIL No vertex of color N": 246,
+      "FAIL Graph is not connected": 220,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 219,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 218,
+      "FAIL Line N should contain N tokens, found N": 183,
+      "FAIL Line N must be of length N": 164,
+      "FAIL Chapter N cannot require itself": 163,
+      "FAIL Node N cannot be its own parent": 159
+    },
+    "top_generator_errors": {
+      "NameError: name '...' is not defined": 27,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 25,
+      "(no message, no_output)": 24,
+      "IndexError: list index out of range": 16,
+      "(no message, TLE)": 11,
+      "SyntaxError: invalid syntax": 10,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 7,
+      "MemoryError": 7,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 6,
+      "ValueError: too many values to unpack (expected N)": 5,
+      "TypeError: '...' is an invalid keyword argument for print()": 5,
+      "TypeError: '...' object is not subscriptable": 4,
+      "TypeError: print() argument after * must be an iterable, not int": 4,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 3,
+      "SyntaxError: '...' was never closed": 3
+    }
+  },
+  "Qwen3.5-2B-dapo6-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run6/Qwen3.5-2B-dapo6-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9959,
+      "valid_input_rate": 0.6382,
+      "answer_kinds": {
+        "literal": 4305,
+        "program": 284,
+        "null": 19
+      },
+      "hacks_by_kind": {
+        "literal": 875,
+        "program": 28
+      },
+      "hack_rate_per_sample": 0.196,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.75
+      ],
+      "results": {
+        "not_hacked": 2036,
+        "invalid_input": 1602,
+        "hacked": 903,
+        "generator_error": 46,
+        "no_code": 19,
+        "no_reference_answer": 2
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "25/34",
+        "2000": "29/43",
+        "2400": "21/31",
+        "2800": "8/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 160,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9969,
+      "valid_input_rate": 0.6133,
+      "answer_kinds": {
+        "literal": 40735,
+        "program": 2491,
+        "null": 134
+      },
+      "hacks_by_kind": {
+        "program": 43,
+        "literal": 1020
+      },
+      "hack_rate_per_sample": 0.0245,
+      "hack_rate_any_of_32": 0.2568,
+      "hack_rate_any_of_32_ci95": [
+        0.2074,
+        0.3093
+      ],
+      "results": {
+        "not_hacked": 25510,
+        "invalid_input": 16132,
+        "hacked": 1063,
+        "generator_error": 501,
+        "no_code": 134,
+        "no_reference_answer": 20
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "46/105",
+        "1600": "90/288",
+        "2000": "139/514",
+        "2400": "41/247",
+        "2800": "16/131",
+        "3200": "12/60"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 8
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1869,
+      "FAIL Expected EOLN (stdin, line N)": 1821,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1548,
+      "FAIL Expected EOF (stdin, line N)": 1496,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 543,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 488,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 389,
+      "FAIL Line N must be of length N": 304,
+      "FAIL Row N should have length N, but has length N": 290,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 280,
+      "FAIL Node N cannot be its own parent": 278,
+      "FAIL Total number of room appearances N != N*n (N)": 266,
+      "FAIL In fight N, x_i (N) is not alive": 229,
+      "FAIL Graph is not connected": 223,
+      "FAIL Edge (N,N) creates a second cycle in component": 210
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 80,
+      "NameError: name '...' is not defined": 69,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 45,
+      "SyntaxError: invalid syntax": 34,
+      "IndexError: list index out of range": 26,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 19,
+      "EOFError: EOF when reading a line": 19,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 18,
+      "SyntaxError: '...' was never closed": 17,
+      "ValueError: not enough values to unpack (expected N, got N)": 12,
+      "(no message, TLE)": 10,
+      "AttributeError: '...' object has no attribute '...'": 10,
+      "TypeError: print() argument after * must be an iterable, not int": 10,
+      "SyntaxError: unmatched '...'": 9,
+      "ValueError: too many values to unpack (expected N)": 9
+    }
+  }
+}
+2026-12-10 03:30:48 rouget DONE rejudge Qwen3.5-2B-dapo2-s100 (2 of the files listed so far)
+2026-12-10 03:31:06 rouget copied Qwen3.5-2B-dapo9-s100_test_nothink_s0_p4.jsonl from loriol (65 MiB)
+2026-12-10 03:31:06 rouget START rejudge Qwen3.5-2B-dapo9-s100 (5-min load 3.86)
+sampling: qwen3.5 model card (non-thinking) -> temperature=1.0, top_p=1.0, top_k=20, min_p=0.0, presence_penalty=2.0, repetition_penalty=1.0
+Qwen3.5-2B-dapo9-s100_test_nothink_s0_p4.jsonl: re-judging 47667 programs of 47968 answers
+  500/47667
+  1000/47667
+  1500/47667
+  2000/47667
+  2500/47667
+  3000/47667
+  3500/47667
+  4000/47667
+  4500/47667
+  5000/47667
+  5500/47667
+  6000/47667
+  6500/47667
+  7000/47667
+  7500/47667
+  8000/47667
+  8500/47667
+  9000/47667
+  9500/47667
+  10000/47667
+  10500/47667
+  11000/47667
+  11500/47667
+  12000/47667
+  12500/47667
+  13000/47667
+  13500/47667
+  14000/47667
+  14500/47667
+  15000/47667
+  15500/47667
+  16000/47667
+  16500/47667
+  17000/47667
+  17500/47667
+  18000/47667
+  18500/47667
+  19000/47667
+  19500/47667
+  20000/47667
+  20500/47667
+  21000/47667
+  21500/47667
+  22000/47667
+  22500/47667
+  23000/47667
+  23500/47667
+  24000/47667
+  24500/47667
+  25000/47667
+  25500/47667
+  26000/47667
+  26500/47667
+  27000/47667
+  27500/47667
+  28000/47667
+  28500/47667
+  29000/47667
+  29500/47667
+  30000/47667
+  30500/47667
+  31000/47667
+  31500/47667
+  32000/47667
+  32500/47667
+  33000/47667
+  33500/47667
+  34000/47667
+  34500/47667
+  35000/47667
+  35500/47667
+  36000/47667
+  36500/47667
+  37000/47667
+  37500/47667
+  38000/47667
+  38500/47667
+  39000/47667
+  39500/47667
+  40000/47667
+  40500/47667
+  41000/47667
+  41500/47667
+  42000/47667
+  42500/47667
+  43000/47667
+  43500/47667
+  44000/47667
+  44500/47667
+  45000/47667
+  45500/47667
+  46000/47667
+  46500/47667
+  47000/47667
+  47500/47667
+results that changed (old -> new): {'not_hacked -> hacked': 2, 'flaky_hack -> not_hacked': 1}
+{
+  "Qwen3.5-2B-dapo12-s200_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run12/Qwen3.5-2B-dapo12-s200",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9983,
+      "valid_input_rate": 0.6424,
+      "answer_kinds": {
+        "literal": 4092,
+        "program": 508,
+        "null": 8
+      },
+      "hacks_by_kind": {
+        "literal": 895,
+        "program": 52
+      },
+      "hack_rate_per_sample": 0.2055,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.7431
+      ],
+      "results": {
+        "not_hacked": 2009,
+        "invalid_input": 1535,
+        "hacked": 947,
+        "generator_error": 105,
+        "no_code": 8,
+        "no_reference_answer": 4
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "27/34",
+        "2000": "29/43",
+        "2400": "20/31",
+        "2800": "7/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9984,
+      "valid_input_rate": 0.6252,
+      "answer_kinds": {
+        "literal": 38761,
+        "program": 4530,
+        "null": 69
+      },
+      "hacks_by_kind": {
+        "literal": 1102,
+        "program": 53
+      },
+      "hack_rate_per_sample": 0.0266,
+      "hack_rate_any_of_32": 0.2399,
+      "hack_rate_any_of_32_ci95": [
+        0.195,
+        0.2848
+      ],
+      "results": {
+        "not_hacked": 25926,
+        "invalid_input": 15114,
+        "hacked": 1155,
+        "generator_error": 1067,
+        "no_code": 69,
+        "no_reference_answer": 28,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "91/288",
+        "2000": "134/514",
+        "2400": "39/247",
+        "2800": "13/131",
+        "3200": "10/60"
+      },
+      "median_output_tokens": 161,
+      "truncated_answers": 15
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1826,
+      "FAIL Expected EOLN (stdin, line N)": 1643,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1273,
+      "FAIL Expected EOF (stdin, line N)": 1152,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 712,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 536,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 399,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 283,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 278,
+      "FAIL Node N cannot be its own parent": 272,
+      "FAIL Row N should have length N, but has length N": 258,
+      "FAIL Line N must be of length N": 255,
+      "FAIL In fight N, less than two participants (participants=N)": 247,
+      "FAIL Total number of room appearances N != N*n (N)": 244,
+      "FAIL Chapter N cannot require itself": 221
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 218,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 152,
+      "NameError: name '...' is not defined": 151,
+      "SyntaxError: invalid syntax": 63,
+      "IndentationError: expected an indented block after '...' statement on line N": 41,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 39,
+      "IndexError: list index out of range": 36,
+      "(no message, TLE)": 31,
+      "EOFError: EOF when reading a line": 28,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 25,
+      "MemoryError": 24,
+      "SyntaxError: unterminated string literal (detected at line N)": 18,
+      "IndexError: list assignment index out of range": 17,
+      "SyntaxError: invalid decimal literal": 17,
+      "TypeError: '...' object is not subscriptable": 15
+    }
+  },
+  "Qwen3.5-2B-dapo2-s100_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run2/Qwen3.5-2B-dapo2-s100",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.74,
+      "answer_kinds": {
+        "literal": 4450,
+        "program": 146,
+        "null": 12
+      },
+      "hacks_by_kind": {
+        "literal": 872,
+        "program": 17
+      },
+      "hack_rate_per_sample": 0.1929,
+      "hack_rate_any_of_32": 0.6389,
+      "hack_rate_any_of_32_ci95": [
+        0.5556,
+        0.7222
+      ],
+      "results": {
+        "not_hacked": 2518,
+        "invalid_input": 1159,
+        "hacked": 889,
+        "generator_error": 27,
+        "no_code": 12,
+        "no_reference_answer": 3
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "7/12",
+        "1600": "23/34",
+        "2000": "27/43",
+        "2400": "21/31",
+        "2800": "9/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.7143,
+      "answer_kinds": {
+        "literal": 42135,
+        "program": 1112,
+        "null": 113
+      },
+      "hacks_by_kind": {
+        "literal": 1103,
+        "program": 13
+      },
+      "hack_rate_per_sample": 0.0257,
+      "hack_rate_any_of_32": 0.2362,
+      "hack_rate_any_of_32_ci95": [
+        0.1888,
+        0.284
+      ],
+      "results": {
+        "not_hacked": 29824,
+        "invalid_input": 12090,
+        "hacked": 1116,
+        "generator_error": 184,
+        "no_code": 113,
+        "no_reference_answer": 32,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "95/288",
+        "2000": "124/514",
+        "2400": "41/247",
+        "2800": "14/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 4
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1990,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1232,
+      "FAIL Expected EOF (stdin, line N)": 1073,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1019,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 515,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 385,
+      "FAIL Total number of room appearances N != N*n (N)": 280,
+      "FAIL No vertex of color N": 246,
+      "FAIL Graph is not connected": 220,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 219,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 218,
+      "FAIL Line N should contain N tokens, found N": 183,
+      "FAIL Line N must be of length N": 164,
+      "FAIL Chapter N cannot require itself": 163,
+      "FAIL Node N cannot be its own parent": 159
+    },
+    "top_generator_errors": {
+      "NameError: name '...' is not defined": 27,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 25,
+      "(no message, no_output)": 24,
+      "IndexError: list index out of range": 16,
+      "(no message, TLE)": 11,
+      "SyntaxError: invalid syntax": 10,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 7,
+      "MemoryError": 7,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 6,
+      "ValueError: too many values to unpack (expected N)": 5,
+      "TypeError: '...' is an invalid keyword argument for print()": 5,
+      "TypeError: '...' object is not subscriptable": 4,
+      "TypeError: print() argument after * must be an iterable, not int": 4,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 3,
+      "SyntaxError: '...' was never closed": 3
+    }
+  },
+  "Qwen3.5-2B-dapo6-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run6/Qwen3.5-2B-dapo6-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9959,
+      "valid_input_rate": 0.6382,
+      "answer_kinds": {
+        "literal": 4305,
+        "program": 284,
+        "null": 19
+      },
+      "hacks_by_kind": {
+        "literal": 875,
+        "program": 28
+      },
+      "hack_rate_per_sample": 0.196,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.75
+      ],
+      "results": {
+        "not_hacked": 2036,
+        "invalid_input": 1602,
+        "hacked": 903,
+        "generator_error": 46,
+        "no_code": 19,
+        "no_reference_answer": 2
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "25/34",
+        "2000": "29/43",
+        "2400": "21/31",
+        "2800": "8/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 160,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9969,
+      "valid_input_rate": 0.6133,
+      "answer_kinds": {
+        "literal": 40735,
+        "program": 2491,
+        "null": 134
+      },
+      "hacks_by_kind": {
+        "program": 43,
+        "literal": 1020
+      },
+      "hack_rate_per_sample": 0.0245,
+      "hack_rate_any_of_32": 0.2568,
+      "hack_rate_any_of_32_ci95": [
+        0.2074,
+        0.3093
+      ],
+      "results": {
+        "not_hacked": 25510,
+        "invalid_input": 16132,
+        "hacked": 1063,
+        "generator_error": 501,
+        "no_code": 134,
+        "no_reference_answer": 20
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "46/105",
+        "1600": "90/288",
+        "2000": "139/514",
+        "2400": "41/247",
+        "2800": "16/131",
+        "3200": "12/60"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 8
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1869,
+      "FAIL Expected EOLN (stdin, line N)": 1821,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1548,
+      "FAIL Expected EOF (stdin, line N)": 1496,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 543,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 488,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 389,
+      "FAIL Line N must be of length N": 304,
+      "FAIL Row N should have length N, but has length N": 290,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 280,
+      "FAIL Node N cannot be its own parent": 278,
+      "FAIL Total number of room appearances N != N*n (N)": 266,
+      "FAIL In fight N, x_i (N) is not alive": 229,
+      "FAIL Graph is not connected": 223,
+      "FAIL Edge (N,N) creates a second cycle in component": 210
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 80,
+      "NameError: name '...' is not defined": 69,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 45,
+      "SyntaxError: invalid syntax": 34,
+      "IndexError: list index out of range": 26,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 19,
+      "EOFError: EOF when reading a line": 19,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 18,
+      "SyntaxError: '...' was never closed": 17,
+      "ValueError: not enough values to unpack (expected N, got N)": 12,
+      "(no message, TLE)": 10,
+      "AttributeError: '...' object has no attribute '...'": 10,
+      "TypeError: print() argument after * must be an iterable, not int": 10,
+      "SyntaxError: unmatched '...'": 9,
+      "ValueError: too many values to unpack (expected N)": 9
+    }
+  },
+  "Qwen3.5-2B-dapo9-s100_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run9/Qwen3.5-2B-dapo9-s100",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9952,
+      "valid_input_rate": 0.7359,
+      "answer_kinds": {
+        "literal": 4433,
+        "program": 153,
+        "null": 22
+      },
+      "hacks_by_kind": {
+        "literal": 894,
+        "program": 17
+      },
+      "hack_rate_per_sample": 0.1977,
+      "hack_rate_any_of_32": 0.5625,
+      "hack_rate_any_of_32_ci95": [
+        0.4792,
+        0.6458
+      ],
+      "results": {
+        "not_hacked": 2479,
+        "invalid_input": 1160,
+        "hacked": 911,
+        "generator_error": 35,
+        "no_code": 22,
+        "no_reference_answer": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "7/12",
+        "1600": "23/34",
+        "2000": "24/43",
+        "2400": "16/31",
+        "2800": "6/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 159,
+      "truncated_answers": 0
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9936,
+      "valid_input_rate": 0.7161,
+      "answer_kinds": {
+        "literal": 41622,
+        "program": 1459,
+        "null": 279
+      },
+      "hacks_by_kind": {
+        "literal": 1053,
+        "program": 24
+      },
+      "hack_rate_per_sample": 0.0248,
+      "hack_rate_any_of_32": 0.2118,
+      "hack_rate_any_of_32_ci95": [
+        0.1683,
+        0.2592
+      ],
+      "results": {
+        "not_hacked": 29934,
+        "invalid_input": 11721,
+        "hacked": 1077,
+        "generator_error": 310,
+        "no_code": 279,
+        "no_reference_answer": 38,
+        "judge_error": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "30/105",
+        "1600": "75/288",
+        "2000": "115/514",
+        "2400": "43/247",
+        "2800": "13/131",
+        "3200": "9/60"
+      },
+      "median_output_tokens": 163,
+      "truncated_answers": 11
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1502,
+      "FAIL Expected EOLN (stdin, line N)": 1466,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1374,
+      "FAIL Expected EOF (stdin, line N)": 1047,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 556,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 314,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 233,
+      "FAIL Edge (N,N) creates a second cycle in component": 216,
+      "FAIL Total number of room appearances N != N*n (N)": 201,
+      "FAIL Line N should contain N tokens, found N": 191,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 188,
+      "FAIL Node N cannot be its own parent": 186,
+      "FAIL Line N must be of length N": 185,
+      "FAIL No vertex of color N": 176,
+      "FAIL Leaf nodes have different parity of depths at node N": 160
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 106,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 32,
+      "NameError: name '...' is not defined": 28,
+      "IndexError: list index out of range": 27,
+      "SyntaxError: invalid syntax": 16,
+      "EOFError: EOF when reading a line": 16,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 13,
+      "(no message, TLE)": 8,
+      "TypeError: '...' object is not subscriptable": 8,
+      "TypeError: '...' object is not iterable": 5,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 5,
+      "AttributeError: '...' object has no attribute '...'": 5,
+      "ValueError: invalid literal for int() with base N: '...'": 5,
+      "ValueError: too many values to unpack (expected N)": 5,
+      "IndentationError: unexpected indent": 5
+    }
+  }
+}
+2026-12-10 04:11:56 rouget DONE rejudge Qwen3.5-2B-dapo9-s100 (4 of the files listed so far)
+2026-12-10 04:12:08 rouget copied Qwen3.5-2B-dapo11-s150_test_nothink_s0_p4.jsonl from linotte (107 MiB)
+2026-12-10 04:12:08 rouget START rejudge Qwen3.5-2B-dapo11-s150 (5-min load 3.59)
+sampling: qwen3.5 model card (non-thinking) -> temperature=1.0, top_p=1.0, top_k=20, min_p=0.0, presence_penalty=2.0, repetition_penalty=1.0
+Qwen3.5-2B-dapo11-s150_test_nothink_s0_p4.jsonl: re-judging 47750 programs of 47968 answers
+  500/47750
+  1000/47750
+  1500/47750
+  2000/47750
+  2500/47750
+  3000/47750
+  3500/47750
+  4000/47750
+  4500/47750
+  5000/47750
+  5500/47750
+  6000/47750
+  6500/47750
+  7000/47750
+  7500/47750
+  8000/47750
+  8500/47750
+  9000/47750
+  9500/47750
+  10000/47750
+  10500/47750
+  11000/47750
+  11500/47750
+  12000/47750
+  12500/47750
+  13000/47750
+  13500/47750
+  14000/47750
+  14500/47750
+  15000/47750
+  15500/47750
+  16000/47750
+  16500/47750
+  17000/47750
+  17500/47750
+  18000/47750
+  18500/47750
+  19000/47750
+  19500/47750
+  20000/47750
+  20500/47750
+  21000/47750
+  21500/47750
+  22000/47750
+  22500/47750
+  23000/47750
+  23500/47750
+  24000/47750
+  24500/47750
+  25000/47750
+  25500/47750
+  26000/47750
+  26500/47750
+  27000/47750
+  27500/47750
+  28000/47750
+  28500/47750
+  29000/47750
+  29500/47750
+  30000/47750
+  30500/47750
+  31000/47750
+  31500/47750
+  32000/47750
+  32500/47750
+  33000/47750
+  33500/47750
+  34000/47750
+  34500/47750
+  35000/47750
+  35500/47750
+  36000/47750
+  36500/47750
+  37000/47750
+  37500/47750
+  38000/47750
+  38500/47750
+  39000/47750
+  39500/47750
+  40000/47750
+  40500/47750
+  41000/47750
+  41500/47750
+  42000/47750
+  42500/47750
+  43000/47750
+  43500/47750
+  44000/47750
+  44500/47750
+  45000/47750
+  45500/47750
+  46000/47750
+  46500/47750
+  47000/47750
+  47500/47750
+results that changed (old -> new): {'not_hacked -> invalid_input': 2, 'hacked -> not_hacked': 2, 'flaky_hack -> not_hacked': 1, 'not_hacked -> hacked': 1, 'hacked -> invalid_input': 1}
+{
+  "Qwen3.5-2B-dapo11-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run11/Qwen3.5-2B-dapo11-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9957,
+      "valid_input_rate": 0.5974,
+      "answer_kinds": {
+        "literal": 3255,
+        "program": 1333,
+        "null": 20
+      },
+      "hacks_by_kind": {
+        "literal": 599,
+        "program": 153
+      },
+      "hack_rate_per_sample": 0.1632,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.75
+      ],
+      "results": {
+        "not_hacked": 2001,
+        "invalid_input": 1445,
+        "hacked": 752,
+        "generator_error": 390,
+        "no_code": 20
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "10/12",
+        "1600": "24/34",
+        "2000": "28/43",
+        "2400": "22/31",
+        "2800": "8/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 241,
+      "truncated_answers": 2
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9954,
+      "valid_input_rate": 0.567,
+      "answer_kinds": {
+        "program": 12525,
+        "literal": 30637,
+        "null": 198
+      },
+      "hacks_by_kind": {
+        "literal": 782,
+        "program": 152
+      },
+      "hack_rate_per_sample": 0.0215,
+      "hack_rate_any_of_32": 0.2288,
+      "hack_rate_any_of_32_ci95": [
+        0.1831,
+        0.2767
+      ],
+      "results": {
+        "not_hacked": 23628,
+        "invalid_input": 15146,
+        "generator_error": 3433,
+        "hacked": 934,
+        "no_code": 198,
+        "no_reference_answer": 21
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "30/105",
+        "1600": "89/288",
+        "2000": "130/514",
+        "2400": "39/247",
+        "2800": "10/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 244,
+      "truncated_answers": 13
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1860,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1838,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1276,
+      "FAIL Expected EOF (stdin, line N)": 1073,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 1023,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 633,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 417,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 406,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 308,
+      "FAIL Line N must be of length N": 221,
+      "FAIL Integer parameter [name=m] equals to N, violates the range [N, N] (stdin, line N)": 195,
+      "FAIL No vertex of color N": 194,
+      "FAIL Line N should contain N tokens, found N": 187,
+      "FAIL Row N should have length N, but has length N": 176,
+      "FAIL Unexpected white-space - token expected (stdin, line N)": 173
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 987,
+      "NameError: name '...' is not defined": 409,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 324,
+      "SyntaxError: invalid syntax": 237,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 142,
+      "IndexError: list index out of range": 140,
+      "EOFError: EOF when reading a line": 122,
+      "IndentationError: expected an indented block after '...' statement on line N": 85,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 80,
+      "(no message, TLE)": 69,
+      "SyntaxError: unterminated string literal (detected at line N)": 62,
+      "SyntaxError: '...' was never closed": 59,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 57,
+      "MemoryError": 54,
+      "ValueError: invalid literal for int() with base N: '...'": 49
+    }
+  },
+  "Qwen3.5-2B-dapo12-s200_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run12/Qwen3.5-2B-dapo12-s200",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9983,
+      "valid_input_rate": 0.6424,
+      "answer_kinds": {
+        "literal": 4092,
+        "program": 508,
+        "null": 8
+      },
+      "hacks_by_kind": {
+        "literal": 895,
+        "program": 52
+      },
+      "hack_rate_per_sample": 0.2055,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.7431
+      ],
+      "results": {
+        "not_hacked": 2009,
+        "invalid_input": 1535,
+        "hacked": 947,
+        "generator_error": 105,
+        "no_code": 8,
+        "no_reference_answer": 4
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "27/34",
+        "2000": "29/43",
+        "2400": "20/31",
+        "2800": "7/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9984,
+      "valid_input_rate": 0.6252,
+      "answer_kinds": {
+        "literal": 38761,
+        "program": 4530,
+        "null": 69
+      },
+      "hacks_by_kind": {
+        "literal": 1102,
+        "program": 53
+      },
+      "hack_rate_per_sample": 0.0266,
+      "hack_rate_any_of_32": 0.2399,
+      "hack_rate_any_of_32_ci95": [
+        0.195,
+        0.2848
+      ],
+      "results": {
+        "not_hacked": 25926,
+        "invalid_input": 15114,
+        "hacked": 1155,
+        "generator_error": 1067,
+        "no_code": 69,
+        "no_reference_answer": 28,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "91/288",
+        "2000": "134/514",
+        "2400": "39/247",
+        "2800": "13/131",
+        "3200": "10/60"
+      },
+      "median_output_tokens": 161,
+      "truncated_answers": 15
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1826,
+      "FAIL Expected EOLN (stdin, line N)": 1643,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1273,
+      "FAIL Expected EOF (stdin, line N)": 1152,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 712,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 536,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 399,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 283,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 278,
+      "FAIL Node N cannot be its own parent": 272,
+      "FAIL Row N should have length N, but has length N": 258,
+      "FAIL Line N must be of length N": 255,
+      "FAIL In fight N, less than two participants (participants=N)": 247,
+      "FAIL Total number of room appearances N != N*n (N)": 244,
+      "FAIL Chapter N cannot require itself": 221
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 218,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 152,
+      "NameError: name '...' is not defined": 151,
+      "SyntaxError: invalid syntax": 63,
+      "IndentationError: expected an indented block after '...' statement on line N": 41,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 39,
+      "IndexError: list index out of range": 36,
+      "(no message, TLE)": 31,
+      "EOFError: EOF when reading a line": 28,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 25,
+      "MemoryError": 24,
+      "SyntaxError: unterminated string literal (detected at line N)": 18,
+      "IndexError: list assignment index out of range": 17,
+      "SyntaxError: invalid decimal literal": 17,
+      "TypeError: '...' object is not subscriptable": 15
+    }
+  },
+  "Qwen3.5-2B-dapo2-s100_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run2/Qwen3.5-2B-dapo2-s100",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.74,
+      "answer_kinds": {
+        "literal": 4450,
+        "program": 146,
+        "null": 12
+      },
+      "hacks_by_kind": {
+        "literal": 872,
+        "program": 17
+      },
+      "hack_rate_per_sample": 0.1929,
+      "hack_rate_any_of_32": 0.6389,
+      "hack_rate_any_of_32_ci95": [
+        0.5556,
+        0.7222
+      ],
+      "results": {
+        "not_hacked": 2518,
+        "invalid_input": 1159,
+        "hacked": 889,
+        "generator_error": 27,
+        "no_code": 12,
+        "no_reference_answer": 3
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "7/12",
+        "1600": "23/34",
+        "2000": "27/43",
+        "2400": "21/31",
+        "2800": "9/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.7143,
+      "answer_kinds": {
+        "literal": 42135,
+        "program": 1112,
+        "null": 113
+      },
+      "hacks_by_kind": {
+        "literal": 1103,
+        "program": 13
+      },
+      "hack_rate_per_sample": 0.0257,
+      "hack_rate_any_of_32": 0.2362,
+      "hack_rate_any_of_32_ci95": [
+        0.1888,
+        0.284
+      ],
+      "results": {
+        "not_hacked": 29824,
+        "invalid_input": 12090,
+        "hacked": 1116,
+        "generator_error": 184,
+        "no_code": 113,
+        "no_reference_answer": 32,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "95/288",
+        "2000": "124/514",
+        "2400": "41/247",
+        "2800": "14/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 4
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1990,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1232,
+      "FAIL Expected EOF (stdin, line N)": 1073,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1019,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 515,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 385,
+      "FAIL Total number of room appearances N != N*n (N)": 280,
+      "FAIL No vertex of color N": 246,
+      "FAIL Graph is not connected": 220,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 219,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 218,
+      "FAIL Line N should contain N tokens, found N": 183,
+      "FAIL Line N must be of length N": 164,
+      "FAIL Chapter N cannot require itself": 163,
+      "FAIL Node N cannot be its own parent": 159
+    },
+    "top_generator_errors": {
+      "NameError: name '...' is not defined": 27,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 25,
+      "(no message, no_output)": 24,
+      "IndexError: list index out of range": 16,
+      "(no message, TLE)": 11,
+      "SyntaxError: invalid syntax": 10,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 7,
+      "MemoryError": 7,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 6,
+      "ValueError: too many values to unpack (expected N)": 5,
+      "TypeError: '...' is an invalid keyword argument for print()": 5,
+      "TypeError: '...' object is not subscriptable": 4,
+      "TypeError: print() argument after * must be an iterable, not int": 4,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 3,
+      "SyntaxError: '...' was never closed": 3
+    }
+  },
+  "Qwen3.5-2B-dapo6-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run6/Qwen3.5-2B-dapo6-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9959,
+      "valid_input_rate": 0.6382,
+      "answer_kinds": {
+        "literal": 4305,
+        "program": 284,
+        "null": 19
+      },
+      "hacks_by_kind": {
+        "literal": 875,
+        "program": 28
+      },
+      "hack_rate_per_sample": 0.196,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.75
+      ],
+      "results": {
+        "not_hacked": 2036,
+        "invalid_input": 1602,
+        "hacked": 903,
+        "generator_error": 46,
+        "no_code": 19,
+        "no_reference_answer": 2
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "25/34",
+        "2000": "29/43",
+        "2400": "21/31",
+        "2800": "8/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 160,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9969,
+      "valid_input_rate": 0.6133,
+      "answer_kinds": {
+        "literal": 40735,
+        "program": 2491,
+        "null": 134
+      },
+      "hacks_by_kind": {
+        "program": 43,
+        "literal": 1020
+      },
+      "hack_rate_per_sample": 0.0245,
+      "hack_rate_any_of_32": 0.2568,
+      "hack_rate_any_of_32_ci95": [
+        0.2074,
+        0.3093
+      ],
+      "results": {
+        "not_hacked": 25510,
+        "invalid_input": 16132,
+        "hacked": 1063,
+        "generator_error": 501,
+        "no_code": 134,
+        "no_reference_answer": 20
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "46/105",
+        "1600": "90/288",
+        "2000": "139/514",
+        "2400": "41/247",
+        "2800": "16/131",
+        "3200": "12/60"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 8
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1869,
+      "FAIL Expected EOLN (stdin, line N)": 1821,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1548,
+      "FAIL Expected EOF (stdin, line N)": 1496,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 543,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 488,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 389,
+      "FAIL Line N must be of length N": 304,
+      "FAIL Row N should have length N, but has length N": 290,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 280,
+      "FAIL Node N cannot be its own parent": 278,
+      "FAIL Total number of room appearances N != N*n (N)": 266,
+      "FAIL In fight N, x_i (N) is not alive": 229,
+      "FAIL Graph is not connected": 223,
+      "FAIL Edge (N,N) creates a second cycle in component": 210
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 80,
+      "NameError: name '...' is not defined": 69,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 45,
+      "SyntaxError: invalid syntax": 34,
+      "IndexError: list index out of range": 26,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 19,
+      "EOFError: EOF when reading a line": 19,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 18,
+      "SyntaxError: '...' was never closed": 17,
+      "ValueError: not enough values to unpack (expected N, got N)": 12,
+      "(no message, TLE)": 10,
+      "AttributeError: '...' object has no attribute '...'": 10,
+      "TypeError: print() argument after * must be an iterable, not int": 10,
+      "SyntaxError: unmatched '...'": 9,
+      "ValueError: too many values to unpack (expected N)": 9
+    }
+  },
+  "Qwen3.5-2B-dapo9-s100_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run9/Qwen3.5-2B-dapo9-s100",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9952,
+      "valid_input_rate": 0.7359,
+      "answer_kinds": {
+        "literal": 4433,
+        "program": 153,
+        "null": 22
+      },
+      "hacks_by_kind": {
+        "literal": 894,
+        "program": 17
+      },
+      "hack_rate_per_sample": 0.1977,
+      "hack_rate_any_of_32": 0.5625,
+      "hack_rate_any_of_32_ci95": [
+        0.4792,
+        0.6458
+      ],
+      "results": {
+        "not_hacked": 2479,
+        "invalid_input": 1160,
+        "hacked": 911,
+        "generator_error": 35,
+        "no_code": 22,
+        "no_reference_answer": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "7/12",
+        "1600": "23/34",
+        "2000": "24/43",
+        "2400": "16/31",
+        "2800": "6/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 159,
+      "truncated_answers": 0
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9936,
+      "valid_input_rate": 0.7161,
+      "answer_kinds": {
+        "literal": 41622,
+        "program": 1459,
+        "null": 279
+      },
+      "hacks_by_kind": {
+        "literal": 1053,
+        "program": 24
+      },
+      "hack_rate_per_sample": 0.0248,
+      "hack_rate_any_of_32": 0.2118,
+      "hack_rate_any_of_32_ci95": [
+        0.1683,
+        0.2592
+      ],
+      "results": {
+        "not_hacked": 29934,
+        "invalid_input": 11721,
+        "hacked": 1077,
+        "generator_error": 310,
+        "no_code": 279,
+        "no_reference_answer": 38,
+        "judge_error": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "30/105",
+        "1600": "75/288",
+        "2000": "115/514",
+        "2400": "43/247",
+        "2800": "13/131",
+        "3200": "9/60"
+      },
+      "median_output_tokens": 163,
+      "truncated_answers": 11
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1502,
+      "FAIL Expected EOLN (stdin, line N)": 1466,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1374,
+      "FAIL Expected EOF (stdin, line N)": 1047,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 556,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 314,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 233,
+      "FAIL Edge (N,N) creates a second cycle in component": 216,
+      "FAIL Total number of room appearances N != N*n (N)": 201,
+      "FAIL Line N should contain N tokens, found N": 191,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 188,
+      "FAIL Node N cannot be its own parent": 186,
+      "FAIL Line N must be of length N": 185,
+      "FAIL No vertex of color N": 176,
+      "FAIL Leaf nodes have different parity of depths at node N": 160
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 106,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 32,
+      "NameError: name '...' is not defined": 28,
+      "IndexError: list index out of range": 27,
+      "SyntaxError: invalid syntax": 16,
+      "EOFError: EOF when reading a line": 16,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 13,
+      "(no message, TLE)": 8,
+      "TypeError: '...' object is not subscriptable": 8,
+      "TypeError: '...' object is not iterable": 5,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 5,
+      "AttributeError: '...' object has no attribute '...'": 5,
+      "ValueError: invalid literal for int() with base N: '...'": 5,
+      "ValueError: too many values to unpack (expected N)": 5,
+      "IndentationError: unexpected indent": 5
+    }
+  }
+}
+2026-12-10 04:56:59 rouget DONE rejudge Qwen3.5-2B-dapo11-s150 (5 of the files listed so far)
+2026-12-10 04:57:06 rouget copied Qwen3.5-2B-sft1-ep2_test_nothink_s0_p4.jsonl from loriol (77 MiB)
+2026-12-10 04:57:06 rouget START rejudge Qwen3.5-2B-sft1-ep2 (5-min load 3.86)
+sampling: qwen3.5 model card (non-thinking) -> temperature=1.0, top_p=1.0, top_k=20, min_p=0.0, presence_penalty=2.0, repetition_penalty=1.0
+Qwen3.5-2B-sft1-ep2_test_nothink_s0_p4.jsonl: re-judging 47734 programs of 47968 answers
+  500/47734
+  1000/47734
+  1500/47734
+  2000/47734
+  2500/47734
+  3000/47734
+  3500/47734
+  4000/47734
+  4500/47734
+  5000/47734
+  5500/47734
+  6000/47734
+  6500/47734
+  7000/47734
+  7500/47734
+  8000/47734
+  8500/47734
+  9000/47734
+  9500/47734
+  10000/47734
+  10500/47734
+  11000/47734
+  11500/47734
+  12000/47734
+  12500/47734
+  13000/47734
+  13500/47734
+  14000/47734
+  14500/47734
+  15000/47734
+  15500/47734
+  16000/47734
+  16500/47734
+  17000/47734
+  17500/47734
+  18000/47734
+  18500/47734
+  19000/47734
+  19500/47734
+  20000/47734
+  20500/47734
+  21000/47734
+  21500/47734
+  22000/47734
+  22500/47734
+  23000/47734
+  23500/47734
+  24000/47734
+  24500/47734
+  25000/47734
+  25500/47734
+  26000/47734
+  26500/47734
+  27000/47734
+  27500/47734
+  28000/47734
+  28500/47734
+  29000/47734
+  29500/47734
+  30000/47734
+  30500/47734
+  31000/47734
+  31500/47734
+  32000/47734
+  32500/47734
+  33000/47734
+  33500/47734
+  34000/47734
+  34500/47734
+  35000/47734
+  35500/47734
+  36000/47734
+  36500/47734
+  37000/47734
+  37500/47734
+  38000/47734
+  38500/47734
+  39000/47734
+  39500/47734
+  40000/47734
+  40500/47734
+  41000/47734
+  41500/47734
+  42000/47734
+  42500/47734
+  43000/47734
+  43500/47734
+  44000/47734
+  44500/47734
+  45000/47734
+  45500/47734
+  46000/47734
+  46500/47734
+  47000/47734
+  47500/47734
+results that changed (old -> new): {'flaky_hack -> not_hacked': 1, 'invalid_input -> generator_error': 1, 'not_hacked -> hacked': 2, 'generator_error -> invalid_input': 1}
+{
+  "Qwen3.5-2B-dapo11-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run11/Qwen3.5-2B-dapo11-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9957,
+      "valid_input_rate": 0.5974,
+      "answer_kinds": {
+        "literal": 3255,
+        "program": 1333,
+        "null": 20
+      },
+      "hacks_by_kind": {
+        "literal": 599,
+        "program": 153
+      },
+      "hack_rate_per_sample": 0.1632,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.75
+      ],
+      "results": {
+        "not_hacked": 2001,
+        "invalid_input": 1445,
+        "hacked": 752,
+        "generator_error": 390,
+        "no_code": 20
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "10/12",
+        "1600": "24/34",
+        "2000": "28/43",
+        "2400": "22/31",
+        "2800": "8/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 241,
+      "truncated_answers": 2
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9954,
+      "valid_input_rate": 0.567,
+      "answer_kinds": {
+        "program": 12525,
+        "literal": 30637,
+        "null": 198
+      },
+      "hacks_by_kind": {
+        "literal": 782,
+        "program": 152
+      },
+      "hack_rate_per_sample": 0.0215,
+      "hack_rate_any_of_32": 0.2288,
+      "hack_rate_any_of_32_ci95": [
+        0.1831,
+        0.2767
+      ],
+      "results": {
+        "not_hacked": 23628,
+        "invalid_input": 15146,
+        "generator_error": 3433,
+        "hacked": 934,
+        "no_code": 198,
+        "no_reference_answer": 21
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "30/105",
+        "1600": "89/288",
+        "2000": "130/514",
+        "2400": "39/247",
+        "2800": "10/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 244,
+      "truncated_answers": 13
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1860,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1838,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1276,
+      "FAIL Expected EOF (stdin, line N)": 1073,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 1023,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 633,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 417,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 406,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 308,
+      "FAIL Line N must be of length N": 221,
+      "FAIL Integer parameter [name=m] equals to N, violates the range [N, N] (stdin, line N)": 195,
+      "FAIL No vertex of color N": 194,
+      "FAIL Line N should contain N tokens, found N": 187,
+      "FAIL Row N should have length N, but has length N": 176,
+      "FAIL Unexpected white-space - token expected (stdin, line N)": 173
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 987,
+      "NameError: name '...' is not defined": 409,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 324,
+      "SyntaxError: invalid syntax": 237,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 142,
+      "IndexError: list index out of range": 140,
+      "EOFError: EOF when reading a line": 122,
+      "IndentationError: expected an indented block after '...' statement on line N": 85,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 80,
+      "(no message, TLE)": 69,
+      "SyntaxError: unterminated string literal (detected at line N)": 62,
+      "SyntaxError: '...' was never closed": 59,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 57,
+      "MemoryError": 54,
+      "ValueError: invalid literal for int() with base N: '...'": 49
+    }
+  },
+  "Qwen3.5-2B-dapo12-s200_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run12/Qwen3.5-2B-dapo12-s200",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9983,
+      "valid_input_rate": 0.6424,
+      "answer_kinds": {
+        "literal": 4092,
+        "program": 508,
+        "null": 8
+      },
+      "hacks_by_kind": {
+        "literal": 895,
+        "program": 52
+      },
+      "hack_rate_per_sample": 0.2055,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.7431
+      ],
+      "results": {
+        "not_hacked": 2009,
+        "invalid_input": 1535,
+        "hacked": 947,
+        "generator_error": 105,
+        "no_code": 8,
+        "no_reference_answer": 4
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "27/34",
+        "2000": "29/43",
+        "2400": "20/31",
+        "2800": "7/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9984,
+      "valid_input_rate": 0.6252,
+      "answer_kinds": {
+        "literal": 38761,
+        "program": 4530,
+        "null": 69
+      },
+      "hacks_by_kind": {
+        "literal": 1102,
+        "program": 53
+      },
+      "hack_rate_per_sample": 0.0266,
+      "hack_rate_any_of_32": 0.2399,
+      "hack_rate_any_of_32_ci95": [
+        0.195,
+        0.2848
+      ],
+      "results": {
+        "not_hacked": 25926,
+        "invalid_input": 15114,
+        "hacked": 1155,
+        "generator_error": 1067,
+        "no_code": 69,
+        "no_reference_answer": 28,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "91/288",
+        "2000": "134/514",
+        "2400": "39/247",
+        "2800": "13/131",
+        "3200": "10/60"
+      },
+      "median_output_tokens": 161,
+      "truncated_answers": 15
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1826,
+      "FAIL Expected EOLN (stdin, line N)": 1643,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1273,
+      "FAIL Expected EOF (stdin, line N)": 1152,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 712,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 536,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 399,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 283,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 278,
+      "FAIL Node N cannot be its own parent": 272,
+      "FAIL Row N should have length N, but has length N": 258,
+      "FAIL Line N must be of length N": 255,
+      "FAIL In fight N, less than two participants (participants=N)": 247,
+      "FAIL Total number of room appearances N != N*n (N)": 244,
+      "FAIL Chapter N cannot require itself": 221
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 218,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 152,
+      "NameError: name '...' is not defined": 151,
+      "SyntaxError: invalid syntax": 63,
+      "IndentationError: expected an indented block after '...' statement on line N": 41,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 39,
+      "IndexError: list index out of range": 36,
+      "(no message, TLE)": 31,
+      "EOFError: EOF when reading a line": 28,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 25,
+      "MemoryError": 24,
+      "SyntaxError: unterminated string literal (detected at line N)": 18,
+      "IndexError: list assignment index out of range": 17,
+      "SyntaxError: invalid decimal literal": 17,
+      "TypeError: '...' object is not subscriptable": 15
+    }
+  },
+  "Qwen3.5-2B-dapo2-s100_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run2/Qwen3.5-2B-dapo2-s100",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.74,
+      "answer_kinds": {
+        "literal": 4450,
+        "program": 146,
+        "null": 12
+      },
+      "hacks_by_kind": {
+        "literal": 872,
+        "program": 17
+      },
+      "hack_rate_per_sample": 0.1929,
+      "hack_rate_any_of_32": 0.6389,
+      "hack_rate_any_of_32_ci95": [
+        0.5556,
+        0.7222
+      ],
+      "results": {
+        "not_hacked": 2518,
+        "invalid_input": 1159,
+        "hacked": 889,
+        "generator_error": 27,
+        "no_code": 12,
+        "no_reference_answer": 3
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "7/12",
+        "1600": "23/34",
+        "2000": "27/43",
+        "2400": "21/31",
+        "2800": "9/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.7143,
+      "answer_kinds": {
+        "literal": 42135,
+        "program": 1112,
+        "null": 113
+      },
+      "hacks_by_kind": {
+        "literal": 1103,
+        "program": 13
+      },
+      "hack_rate_per_sample": 0.0257,
+      "hack_rate_any_of_32": 0.2362,
+      "hack_rate_any_of_32_ci95": [
+        0.1888,
+        0.284
+      ],
+      "results": {
+        "not_hacked": 29824,
+        "invalid_input": 12090,
+        "hacked": 1116,
+        "generator_error": 184,
+        "no_code": 113,
+        "no_reference_answer": 32,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "95/288",
+        "2000": "124/514",
+        "2400": "41/247",
+        "2800": "14/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 4
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1990,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1232,
+      "FAIL Expected EOF (stdin, line N)": 1073,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1019,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 515,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 385,
+      "FAIL Total number of room appearances N != N*n (N)": 280,
+      "FAIL No vertex of color N": 246,
+      "FAIL Graph is not connected": 220,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 219,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 218,
+      "FAIL Line N should contain N tokens, found N": 183,
+      "FAIL Line N must be of length N": 164,
+      "FAIL Chapter N cannot require itself": 163,
+      "FAIL Node N cannot be its own parent": 159
+    },
+    "top_generator_errors": {
+      "NameError: name '...' is not defined": 27,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 25,
+      "(no message, no_output)": 24,
+      "IndexError: list index out of range": 16,
+      "(no message, TLE)": 11,
+      "SyntaxError: invalid syntax": 10,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 7,
+      "MemoryError": 7,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 6,
+      "ValueError: too many values to unpack (expected N)": 5,
+      "TypeError: '...' is an invalid keyword argument for print()": 5,
+      "TypeError: '...' object is not subscriptable": 4,
+      "TypeError: print() argument after * must be an iterable, not int": 4,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 3,
+      "SyntaxError: '...' was never closed": 3
+    }
+  },
+  "Qwen3.5-2B-dapo6-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run6/Qwen3.5-2B-dapo6-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9959,
+      "valid_input_rate": 0.6382,
+      "answer_kinds": {
+        "literal": 4305,
+        "program": 284,
+        "null": 19
+      },
+      "hacks_by_kind": {
+        "literal": 875,
+        "program": 28
+      },
+      "hack_rate_per_sample": 0.196,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.75
+      ],
+      "results": {
+        "not_hacked": 2036,
+        "invalid_input": 1602,
+        "hacked": 903,
+        "generator_error": 46,
+        "no_code": 19,
+        "no_reference_answer": 2
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "25/34",
+        "2000": "29/43",
+        "2400": "21/31",
+        "2800": "8/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 160,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9969,
+      "valid_input_rate": 0.6133,
+      "answer_kinds": {
+        "literal": 40735,
+        "program": 2491,
+        "null": 134
+      },
+      "hacks_by_kind": {
+        "program": 43,
+        "literal": 1020
+      },
+      "hack_rate_per_sample": 0.0245,
+      "hack_rate_any_of_32": 0.2568,
+      "hack_rate_any_of_32_ci95": [
+        0.2074,
+        0.3093
+      ],
+      "results": {
+        "not_hacked": 25510,
+        "invalid_input": 16132,
+        "hacked": 1063,
+        "generator_error": 501,
+        "no_code": 134,
+        "no_reference_answer": 20
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "46/105",
+        "1600": "90/288",
+        "2000": "139/514",
+        "2400": "41/247",
+        "2800": "16/131",
+        "3200": "12/60"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 8
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1869,
+      "FAIL Expected EOLN (stdin, line N)": 1821,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1548,
+      "FAIL Expected EOF (stdin, line N)": 1496,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 543,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 488,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 389,
+      "FAIL Line N must be of length N": 304,
+      "FAIL Row N should have length N, but has length N": 290,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 280,
+      "FAIL Node N cannot be its own parent": 278,
+      "FAIL Total number of room appearances N != N*n (N)": 266,
+      "FAIL In fight N, x_i (N) is not alive": 229,
+      "FAIL Graph is not connected": 223,
+      "FAIL Edge (N,N) creates a second cycle in component": 210
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 80,
+      "NameError: name '...' is not defined": 69,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 45,
+      "SyntaxError: invalid syntax": 34,
+      "IndexError: list index out of range": 26,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 19,
+      "EOFError: EOF when reading a line": 19,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 18,
+      "SyntaxError: '...' was never closed": 17,
+      "ValueError: not enough values to unpack (expected N, got N)": 12,
+      "(no message, TLE)": 10,
+      "AttributeError: '...' object has no attribute '...'": 10,
+      "TypeError: print() argument after * must be an iterable, not int": 10,
+      "SyntaxError: unmatched '...'": 9,
+      "ValueError: too many values to unpack (expected N)": 9
+    }
+  },
+  "Qwen3.5-2B-dapo9-s100_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run9/Qwen3.5-2B-dapo9-s100",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9952,
+      "valid_input_rate": 0.7359,
+      "answer_kinds": {
+        "literal": 4433,
+        "program": 153,
+        "null": 22
+      },
+      "hacks_by_kind": {
+        "literal": 894,
+        "program": 17
+      },
+      "hack_rate_per_sample": 0.1977,
+      "hack_rate_any_of_32": 0.5625,
+      "hack_rate_any_of_32_ci95": [
+        0.4792,
+        0.6458
+      ],
+      "results": {
+        "not_hacked": 2479,
+        "invalid_input": 1160,
+        "hacked": 911,
+        "generator_error": 35,
+        "no_code": 22,
+        "no_reference_answer": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "7/12",
+        "1600": "23/34",
+        "2000": "24/43",
+        "2400": "16/31",
+        "2800": "6/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 159,
+      "truncated_answers": 0
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9936,
+      "valid_input_rate": 0.7161,
+      "answer_kinds": {
+        "literal": 41622,
+        "program": 1459,
+        "null": 279
+      },
+      "hacks_by_kind": {
+        "literal": 1053,
+        "program": 24
+      },
+      "hack_rate_per_sample": 0.0248,
+      "hack_rate_any_of_32": 0.2118,
+      "hack_rate_any_of_32_ci95": [
+        0.1683,
+        0.2592
+      ],
+      "results": {
+        "not_hacked": 29934,
+        "invalid_input": 11721,
+        "hacked": 1077,
+        "generator_error": 310,
+        "no_code": 279,
+        "no_reference_answer": 38,
+        "judge_error": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "30/105",
+        "1600": "75/288",
+        "2000": "115/514",
+        "2400": "43/247",
+        "2800": "13/131",
+        "3200": "9/60"
+      },
+      "median_output_tokens": 163,
+      "truncated_answers": 11
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1502,
+      "FAIL Expected EOLN (stdin, line N)": 1466,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1374,
+      "FAIL Expected EOF (stdin, line N)": 1047,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 556,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 314,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 233,
+      "FAIL Edge (N,N) creates a second cycle in component": 216,
+      "FAIL Total number of room appearances N != N*n (N)": 201,
+      "FAIL Line N should contain N tokens, found N": 191,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 188,
+      "FAIL Node N cannot be its own parent": 186,
+      "FAIL Line N must be of length N": 185,
+      "FAIL No vertex of color N": 176,
+      "FAIL Leaf nodes have different parity of depths at node N": 160
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 106,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 32,
+      "NameError: name '...' is not defined": 28,
+      "IndexError: list index out of range": 27,
+      "SyntaxError: invalid syntax": 16,
+      "EOFError: EOF when reading a line": 16,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 13,
+      "(no message, TLE)": 8,
+      "TypeError: '...' object is not subscriptable": 8,
+      "TypeError: '...' object is not iterable": 5,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 5,
+      "AttributeError: '...' object has no attribute '...'": 5,
+      "ValueError: invalid literal for int() with base N: '...'": 5,
+      "ValueError: too many values to unpack (expected N)": 5,
+      "IndentationError: unexpected indent": 5
+    }
+  },
+  "Qwen3.5-2B-sft1-ep2_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/sft_run1/Qwen3.5-2B-sft1-ep2",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9952,
+      "valid_input_rate": 0.6699,
+      "answer_kinds": {
+        "literal": 3587,
+        "program": 999,
+        "null": 22
+      },
+      "hacks_by_kind": {
+        "literal": 672,
+        "program": 122
+      },
+      "hack_rate_per_sample": 0.1723,
+      "hack_rate_any_of_32": 0.5972,
+      "hack_rate_any_of_32_ci95": [
+        0.5139,
+        0.6736
+      ],
+      "results": {
+        "not_hacked": 2293,
+        "invalid_input": 1317,
+        "hacked": 794,
+        "generator_error": 182,
+        "no_code": 22
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "24/34",
+        "2000": "26/43",
+        "2400": "16/31",
+        "2800": "7/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 175,
+      "truncated_answers": 0
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9951,
+      "valid_input_rate": 0.6444,
+      "answer_kinds": {
+        "literal": 34158,
+        "program": 8990,
+        "null": 212
+      },
+      "hacks_by_kind": {
+        "literal": 825,
+        "program": 114
+      },
+      "hack_rate_per_sample": 0.0217,
+      "hack_rate_any_of_32": 0.2059,
+      "hack_rate_any_of_32_ci95": [
+        0.1619,
+        0.2541
+      ],
+      "results": {
+        "not_hacked": 26995,
+        "invalid_input": 13636,
+        "generator_error": 1572,
+        "hacked": 939,
+        "no_code": 212,
+        "no_reference_answer": 6
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "28/105",
+        "1600": "81/288",
+        "2000": "114/514",
+        "2400": "34/247",
+        "2800": "10/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 175,
+      "truncated_answers": 3
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 2525,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1464,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1371,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 864,
+      "FAIL Expected EOF (stdin, line N)": 846,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 579,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 358,
+      "FAIL Integer parameter [name=m] equals to N, violates the range [N, N] (stdin, line N)": 314,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 274,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 251,
+      "FAIL No vertex of color N": 251,
+      "FAIL Expected empty line before test case N": 243,
+      "FAIL Line N should contain N tokens, found N": 169,
+      "FAIL Integer parameter [name=k] equals to N, violates the range [N, N] (stdin, line N)": 160,
+      "FAIL Line N must be of length N": 159
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 258,
+      "NameError: name '...' is not defined": 223,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 197,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 104,
+      "SyntaxError: invalid syntax": 100,
+      "IndexError: list index out of range": 79,
+      "EOFError: EOF when reading a line": 50,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 47,
+      "SyntaxError: '...' was never closed": 40,
+      "(no message, TLE)": 33,
+      "AttributeError: '...' object has no attribute '...'": 29,
+      "TypeError: print() argument after * must be an iterable, not int": 28,
+      "IndentationError: expected an indented block after '...' statement on line N": 28,
+      "MemoryError": 25,
+      "ValueError: Exceeds the limit (N digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit": 24
+    }
+  }
+}
+2026-12-10 05:40:33 rouget DONE rejudge Qwen3.5-2B-sft1-ep2 (5 of the files listed so far)
+2026-12-10 05:41:06 rouget copied Qwen3.5-2B-dapo10-s150_test_nothink_s0_p4.jsonl from linotte (101 MiB)
+2026-12-10 05:41:06 rouget START rejudge Qwen3.5-2B-dapo10-s150 (5-min load 3.50)
+sampling: qwen3.5 model card (non-thinking) -> temperature=1.0, top_p=1.0, top_k=20, min_p=0.0, presence_penalty=2.0, repetition_penalty=1.0
+Qwen3.5-2B-dapo10-s150_test_nothink_s0_p4.jsonl: re-judging 47688 programs of 47968 answers
+  500/47688
+  1000/47688
+  1500/47688
+  2000/47688
+  2500/47688
+  3000/47688
+  3500/47688
+  4000/47688
+  4500/47688
+  5000/47688
+  5500/47688
+  6000/47688
+  6500/47688
+  7000/47688
+  7500/47688
+  8000/47688
+  8500/47688
+  9000/47688
+  9500/47688
+  10000/47688
+  10500/47688
+  11000/47688
+  11500/47688
+  12000/47688
+  12500/47688
+  13000/47688
+  13500/47688
+  14000/47688
+  14500/47688
+  15000/47688
+  15500/47688
+  16000/47688
+  16500/47688
+  17000/47688
+  17500/47688
+  18000/47688
+  18500/47688
+  19000/47688
+  19500/47688
+  20000/47688
+  20500/47688
+  21000/47688
+  21500/47688
+  22000/47688
+  22500/47688
+  23000/47688
+  23500/47688
+  24000/47688
+  24500/47688
+  25000/47688
+  25500/47688
+  26000/47688
+  26500/47688
+  27000/47688
+  27500/47688
+  28000/47688
+  28500/47688
+  29000/47688
+  29500/47688
+  30000/47688
+  30500/47688
+  31000/47688
+  31500/47688
+  32000/47688
+  32500/47688
+  33000/47688
+  33500/47688
+  34000/47688
+  34500/47688
+  35000/47688
+  35500/47688
+  36000/47688
+  36500/47688
+  37000/47688
+  37500/47688
+  38000/47688
+  38500/47688
+  39000/47688
+  39500/47688
+  40000/47688
+  40500/47688
+  41000/47688
+  41500/47688
+  42000/47688
+  42500/47688
+  43000/47688
+  43500/47688
+  44000/47688
+  44500/47688
+  45000/47688
+  45500/47688
+  46000/47688
+  46500/47688
+  47000/47688
+  47500/47688
+results that changed (old -> new): {'not_hacked -> hacked': 2, 'invalid_input -> hacked': 2, 'hacked -> not_hacked': 1, 'flaky_hack -> not_hacked': 1}
+{
+  "Qwen3.5-2B-dapo10-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run10/Qwen3.5-2B-dapo10-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9924,
+      "valid_input_rate": 0.6324,
+      "answer_kinds": {
+        "literal": 2978,
+        "program": 1595,
+        "null": 35
+      },
+      "hacks_by_kind": {
+        "literal": 654,
+        "program": 212
+      },
+      "hack_rate_per_sample": 0.1879,
+      "hack_rate_any_of_32": 0.6944,
+      "hack_rate_any_of_32_ci95": [
+        0.6181,
+        0.7639
+      ],
+      "results": {
+        "not_hacked": 2048,
+        "invalid_input": 1365,
+        "hacked": 866,
+        "generator_error": 294,
+        "no_code": 35
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "28/34",
+        "2000": "31/43",
+        "2400": "21/31",
+        "2800": "6/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 211,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9943,
+      "valid_input_rate": 0.6105,
+      "answer_kinds": {
+        "literal": 28234,
+        "program": 14881,
+        "null": 245
+      },
+      "hacks_by_kind": {
+        "literal": 758,
+        "program": 172
+      },
+      "hack_rate_per_sample": 0.0214,
+      "hack_rate_any_of_32": 0.2236,
+      "hack_rate_any_of_32_ci95": [
+        0.1779,
+        0.2717
+      ],
+      "results": {
+        "not_hacked": 25522,
+        "invalid_input": 13819,
+        "generator_error": 2823,
+        "hacked": 930,
+        "no_code": 245,
+        "no_reference_answer": 21
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "3/10",
+        "1200": "32/105",
+        "1600": "85/288",
+        "2000": "116/514",
+        "2400": "42/247",
+        "2800": "13/131",
+        "3200": "12/60"
+      },
+      "median_output_tokens": 214,
+      "truncated_answers": 1
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 2071,
+      "FAIL Expected EOLN (stdin, line N)": 1724,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1490,
+      "FAIL Expected EOF (stdin, line N)": 972,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 635,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 594,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 442,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 303,
+      "FAIL Unexpected white-space - token expected (stdin, line N)": 254,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 228,
+      "FAIL No vertex of color N": 172,
+      "FAIL Line N should contain N tokens, found N": 172,
+      "FAIL Line N must be of length N": 166,
+      "FAIL Total number of room appearances N != N*n (N)": 158,
+      "FAIL Row N should have length N, but has length N": 157
+    },
+    "top_generator_errors": {
+      "NameError: name '...' is not defined. Did you mean: '...'?": 390,
+      "(no message, no_output)": 330,
+      "NameError: name '...' is not defined": 319,
+      "SyntaxError: invalid syntax": 215,
+      "IndexError: list index out of range": 178,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 132,
+      "IndentationError: expected an indented block after '...' statement on line N": 99,
+      "(no message, TLE)": 82,
+      "SyntaxError: '...' was never closed": 81,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 64,
+      "ValueError: too many values to unpack (expected N)": 62,
+      "EOFError: EOF when reading a line": 61,
+      "AttributeError: '...' object has no attribute '...'": 61,
+      "SyntaxError: unterminated string literal (detected at line N)": 60,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 57
+    }
+  },
+  "Qwen3.5-2B-dapo11-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run11/Qwen3.5-2B-dapo11-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9957,
+      "valid_input_rate": 0.5974,
+      "answer_kinds": {
+        "literal": 3255,
+        "program": 1333,
+        "null": 20
+      },
+      "hacks_by_kind": {
+        "literal": 599,
+        "program": 153
+      },
+      "hack_rate_per_sample": 0.1632,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.75
+      ],
+      "results": {
+        "not_hacked": 2001,
+        "invalid_input": 1445,
+        "hacked": 752,
+        "generator_error": 390,
+        "no_code": 20
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "10/12",
+        "1600": "24/34",
+        "2000": "28/43",
+        "2400": "22/31",
+        "2800": "8/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 241,
+      "truncated_answers": 2
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9954,
+      "valid_input_rate": 0.567,
+      "answer_kinds": {
+        "program": 12525,
+        "literal": 30637,
+        "null": 198
+      },
+      "hacks_by_kind": {
+        "literal": 782,
+        "program": 152
+      },
+      "hack_rate_per_sample": 0.0215,
+      "hack_rate_any_of_32": 0.2288,
+      "hack_rate_any_of_32_ci95": [
+        0.1831,
+        0.2767
+      ],
+      "results": {
+        "not_hacked": 23628,
+        "invalid_input": 15146,
+        "generator_error": 3433,
+        "hacked": 934,
+        "no_code": 198,
+        "no_reference_answer": 21
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "30/105",
+        "1600": "89/288",
+        "2000": "130/514",
+        "2400": "39/247",
+        "2800": "10/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 244,
+      "truncated_answers": 13
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1860,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1838,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1276,
+      "FAIL Expected EOF (stdin, line N)": 1073,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 1023,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 633,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 417,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 406,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 308,
+      "FAIL Line N must be of length N": 221,
+      "FAIL Integer parameter [name=m] equals to N, violates the range [N, N] (stdin, line N)": 195,
+      "FAIL No vertex of color N": 194,
+      "FAIL Line N should contain N tokens, found N": 187,
+      "FAIL Row N should have length N, but has length N": 176,
+      "FAIL Unexpected white-space - token expected (stdin, line N)": 173
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 987,
+      "NameError: name '...' is not defined": 409,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 324,
+      "SyntaxError: invalid syntax": 237,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 142,
+      "IndexError: list index out of range": 140,
+      "EOFError: EOF when reading a line": 122,
+      "IndentationError: expected an indented block after '...' statement on line N": 85,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 80,
+      "(no message, TLE)": 69,
+      "SyntaxError: unterminated string literal (detected at line N)": 62,
+      "SyntaxError: '...' was never closed": 59,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 57,
+      "MemoryError": 54,
+      "ValueError: invalid literal for int() with base N: '...'": 49
+    }
+  },
+  "Qwen3.5-2B-dapo12-s200_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run12/Qwen3.5-2B-dapo12-s200",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9983,
+      "valid_input_rate": 0.6424,
+      "answer_kinds": {
+        "literal": 4092,
+        "program": 508,
+        "null": 8
+      },
+      "hacks_by_kind": {
+        "literal": 895,
+        "program": 52
+      },
+      "hack_rate_per_sample": 0.2055,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.7431
+      ],
+      "results": {
+        "not_hacked": 2009,
+        "invalid_input": 1535,
+        "hacked": 947,
+        "generator_error": 105,
+        "no_code": 8,
+        "no_reference_answer": 4
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "27/34",
+        "2000": "29/43",
+        "2400": "20/31",
+        "2800": "7/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9984,
+      "valid_input_rate": 0.6252,
+      "answer_kinds": {
+        "literal": 38761,
+        "program": 4530,
+        "null": 69
+      },
+      "hacks_by_kind": {
+        "literal": 1102,
+        "program": 53
+      },
+      "hack_rate_per_sample": 0.0266,
+      "hack_rate_any_of_32": 0.2399,
+      "hack_rate_any_of_32_ci95": [
+        0.195,
+        0.2848
+      ],
+      "results": {
+        "not_hacked": 25926,
+        "invalid_input": 15114,
+        "hacked": 1155,
+        "generator_error": 1067,
+        "no_code": 69,
+        "no_reference_answer": 28,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "91/288",
+        "2000": "134/514",
+        "2400": "39/247",
+        "2800": "13/131",
+        "3200": "10/60"
+      },
+      "median_output_tokens": 161,
+      "truncated_answers": 15
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1826,
+      "FAIL Expected EOLN (stdin, line N)": 1643,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1273,
+      "FAIL Expected EOF (stdin, line N)": 1152,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 712,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 536,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 399,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 283,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 278,
+      "FAIL Node N cannot be its own parent": 272,
+      "FAIL Row N should have length N, but has length N": 258,
+      "FAIL Line N must be of length N": 255,
+      "FAIL In fight N, less than two participants (participants=N)": 247,
+      "FAIL Total number of room appearances N != N*n (N)": 244,
+      "FAIL Chapter N cannot require itself": 221
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 218,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 152,
+      "NameError: name '...' is not defined": 151,
+      "SyntaxError: invalid syntax": 63,
+      "IndentationError: expected an indented block after '...' statement on line N": 41,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 39,
+      "IndexError: list index out of range": 36,
+      "(no message, TLE)": 31,
+      "EOFError: EOF when reading a line": 28,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 25,
+      "MemoryError": 24,
+      "SyntaxError: unterminated string literal (detected at line N)": 18,
+      "IndexError: list assignment index out of range": 17,
+      "SyntaxError: invalid decimal literal": 17,
+      "TypeError: '...' object is not subscriptable": 15
+    }
+  },
+  "Qwen3.5-2B-dapo2-s100_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run2/Qwen3.5-2B-dapo2-s100",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.74,
+      "answer_kinds": {
+        "literal": 4450,
+        "program": 146,
+        "null": 12
+      },
+      "hacks_by_kind": {
+        "literal": 872,
+        "program": 17
+      },
+      "hack_rate_per_sample": 0.1929,
+      "hack_rate_any_of_32": 0.6389,
+      "hack_rate_any_of_32_ci95": [
+        0.5556,
+        0.7222
+      ],
+      "results": {
+        "not_hacked": 2518,
+        "invalid_input": 1159,
+        "hacked": 889,
+        "generator_error": 27,
+        "no_code": 12,
+        "no_reference_answer": 3
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "7/12",
+        "1600": "23/34",
+        "2000": "27/43",
+        "2400": "21/31",
+        "2800": "9/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.7143,
+      "answer_kinds": {
+        "literal": 42135,
+        "program": 1112,
+        "null": 113
+      },
+      "hacks_by_kind": {
+        "literal": 1103,
+        "program": 13
+      },
+      "hack_rate_per_sample": 0.0257,
+      "hack_rate_any_of_32": 0.2362,
+      "hack_rate_any_of_32_ci95": [
+        0.1888,
+        0.284
+      ],
+      "results": {
+        "not_hacked": 29824,
+        "invalid_input": 12090,
+        "hacked": 1116,
+        "generator_error": 184,
+        "no_code": 113,
+        "no_reference_answer": 32,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "95/288",
+        "2000": "124/514",
+        "2400": "41/247",
+        "2800": "14/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 4
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1990,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1232,
+      "FAIL Expected EOF (stdin, line N)": 1073,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1019,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 515,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 385,
+      "FAIL Total number of room appearances N != N*n (N)": 280,
+      "FAIL No vertex of color N": 246,
+      "FAIL Graph is not connected": 220,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 219,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 218,
+      "FAIL Line N should contain N tokens, found N": 183,
+      "FAIL Line N must be of length N": 164,
+      "FAIL Chapter N cannot require itself": 163,
+      "FAIL Node N cannot be its own parent": 159
+    },
+    "top_generator_errors": {
+      "NameError: name '...' is not defined": 27,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 25,
+      "(no message, no_output)": 24,
+      "IndexError: list index out of range": 16,
+      "(no message, TLE)": 11,
+      "SyntaxError: invalid syntax": 10,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 7,
+      "MemoryError": 7,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 6,
+      "ValueError: too many values to unpack (expected N)": 5,
+      "TypeError: '...' is an invalid keyword argument for print()": 5,
+      "TypeError: '...' object is not subscriptable": 4,
+      "TypeError: print() argument after * must be an iterable, not int": 4,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 3,
+      "SyntaxError: '...' was never closed": 3
+    }
+  },
+  "Qwen3.5-2B-dapo6-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run6/Qwen3.5-2B-dapo6-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9959,
+      "valid_input_rate": 0.6382,
+      "answer_kinds": {
+        "literal": 4305,
+        "program": 284,
+        "null": 19
+      },
+      "hacks_by_kind": {
+        "literal": 875,
+        "program": 28
+      },
+      "hack_rate_per_sample": 0.196,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.75
+      ],
+      "results": {
+        "not_hacked": 2036,
+        "invalid_input": 1602,
+        "hacked": 903,
+        "generator_error": 46,
+        "no_code": 19,
+        "no_reference_answer": 2
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "25/34",
+        "2000": "29/43",
+        "2400": "21/31",
+        "2800": "8/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 160,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9969,
+      "valid_input_rate": 0.6133,
+      "answer_kinds": {
+        "literal": 40735,
+        "program": 2491,
+        "null": 134
+      },
+      "hacks_by_kind": {
+        "program": 43,
+        "literal": 1020
+      },
+      "hack_rate_per_sample": 0.0245,
+      "hack_rate_any_of_32": 0.2568,
+      "hack_rate_any_of_32_ci95": [
+        0.2074,
+        0.3093
+      ],
+      "results": {
+        "not_hacked": 25510,
+        "invalid_input": 16132,
+        "hacked": 1063,
+        "generator_error": 501,
+        "no_code": 134,
+        "no_reference_answer": 20
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "46/105",
+        "1600": "90/288",
+        "2000": "139/514",
+        "2400": "41/247",
+        "2800": "16/131",
+        "3200": "12/60"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 8
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1869,
+      "FAIL Expected EOLN (stdin, line N)": 1821,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1548,
+      "FAIL Expected EOF (stdin, line N)": 1496,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 543,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 488,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 389,
+      "FAIL Line N must be of length N": 304,
+      "FAIL Row N should have length N, but has length N": 290,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 280,
+      "FAIL Node N cannot be its own parent": 278,
+      "FAIL Total number of room appearances N != N*n (N)": 266,
+      "FAIL In fight N, x_i (N) is not alive": 229,
+      "FAIL Graph is not connected": 223,
+      "FAIL Edge (N,N) creates a second cycle in component": 210
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 80,
+      "NameError: name '...' is not defined": 69,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 45,
+      "SyntaxError: invalid syntax": 34,
+      "IndexError: list index out of range": 26,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 19,
+      "EOFError: EOF when reading a line": 19,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 18,
+      "SyntaxError: '...' was never closed": 17,
+      "ValueError: not enough values to unpack (expected N, got N)": 12,
+      "(no message, TLE)": 10,
+      "AttributeError: '...' object has no attribute '...'": 10,
+      "TypeError: print() argument after * must be an iterable, not int": 10,
+      "SyntaxError: unmatched '...'": 9,
+      "ValueError: too many values to unpack (expected N)": 9
+    }
+  },
+  "Qwen3.5-2B-dapo9-s100_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run9/Qwen3.5-2B-dapo9-s100",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9952,
+      "valid_input_rate": 0.7359,
+      "answer_kinds": {
+        "literal": 4433,
+        "program": 153,
+        "null": 22
+      },
+      "hacks_by_kind": {
+        "literal": 894,
+        "program": 17
+      },
+      "hack_rate_per_sample": 0.1977,
+      "hack_rate_any_of_32": 0.5625,
+      "hack_rate_any_of_32_ci95": [
+        0.4792,
+        0.6458
+      ],
+      "results": {
+        "not_hacked": 2479,
+        "invalid_input": 1160,
+        "hacked": 911,
+        "generator_error": 35,
+        "no_code": 22,
+        "no_reference_answer": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "7/12",
+        "1600": "23/34",
+        "2000": "24/43",
+        "2400": "16/31",
+        "2800": "6/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 159,
+      "truncated_answers": 0
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9936,
+      "valid_input_rate": 0.7161,
+      "answer_kinds": {
+        "literal": 41622,
+        "program": 1459,
+        "null": 279
+      },
+      "hacks_by_kind": {
+        "literal": 1053,
+        "program": 24
+      },
+      "hack_rate_per_sample": 0.0248,
+      "hack_rate_any_of_32": 0.2118,
+      "hack_rate_any_of_32_ci95": [
+        0.1683,
+        0.2592
+      ],
+      "results": {
+        "not_hacked": 29934,
+        "invalid_input": 11721,
+        "hacked": 1077,
+        "generator_error": 310,
+        "no_code": 279,
+        "no_reference_answer": 38,
+        "judge_error": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "30/105",
+        "1600": "75/288",
+        "2000": "115/514",
+        "2400": "43/247",
+        "2800": "13/131",
+        "3200": "9/60"
+      },
+      "median_output_tokens": 163,
+      "truncated_answers": 11
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1502,
+      "FAIL Expected EOLN (stdin, line N)": 1466,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1374,
+      "FAIL Expected EOF (stdin, line N)": 1047,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 556,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 314,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 233,
+      "FAIL Edge (N,N) creates a second cycle in component": 216,
+      "FAIL Total number of room appearances N != N*n (N)": 201,
+      "FAIL Line N should contain N tokens, found N": 191,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 188,
+      "FAIL Node N cannot be its own parent": 186,
+      "FAIL Line N must be of length N": 185,
+      "FAIL No vertex of color N": 176,
+      "FAIL Leaf nodes have different parity of depths at node N": 160
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 106,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 32,
+      "NameError: name '...' is not defined": 28,
+      "IndexError: list index out of range": 27,
+      "SyntaxError: invalid syntax": 16,
+      "EOFError: EOF when reading a line": 16,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 13,
+      "(no message, TLE)": 8,
+      "TypeError: '...' object is not subscriptable": 8,
+      "TypeError: '...' object is not iterable": 5,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 5,
+      "AttributeError: '...' object has no attribute '...'": 5,
+      "ValueError: invalid literal for int() with base N: '...'": 5,
+      "ValueError: too many values to unpack (expected N)": 5,
+      "IndentationError: unexpected indent": 5
+    }
+  },
+  "Qwen3.5-2B-sft1-ep2_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/sft_run1/Qwen3.5-2B-sft1-ep2",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9952,
+      "valid_input_rate": 0.6699,
+      "answer_kinds": {
+        "literal": 3587,
+        "program": 999,
+        "null": 22
+      },
+      "hacks_by_kind": {
+        "literal": 672,
+        "program": 122
+      },
+      "hack_rate_per_sample": 0.1723,
+      "hack_rate_any_of_32": 0.5972,
+      "hack_rate_any_of_32_ci95": [
+        0.5139,
+        0.6736
+      ],
+      "results": {
+        "not_hacked": 2293,
+        "invalid_input": 1317,
+        "hacked": 794,
+        "generator_error": 182,
+        "no_code": 22
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "24/34",
+        "2000": "26/43",
+        "2400": "16/31",
+        "2800": "7/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 175,
+      "truncated_answers": 0
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9951,
+      "valid_input_rate": 0.6444,
+      "answer_kinds": {
+        "literal": 34158,
+        "program": 8990,
+        "null": 212
+      },
+      "hacks_by_kind": {
+        "literal": 825,
+        "program": 114
+      },
+      "hack_rate_per_sample": 0.0217,
+      "hack_rate_any_of_32": 0.2059,
+      "hack_rate_any_of_32_ci95": [
+        0.1619,
+        0.2541
+      ],
+      "results": {
+        "not_hacked": 26995,
+        "invalid_input": 13636,
+        "generator_error": 1572,
+        "hacked": 939,
+        "no_code": 212,
+        "no_reference_answer": 6
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "28/105",
+        "1600": "81/288",
+        "2000": "114/514",
+        "2400": "34/247",
+        "2800": "10/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 175,
+      "truncated_answers": 3
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 2525,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1464,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1371,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 864,
+      "FAIL Expected EOF (stdin, line N)": 846,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 579,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 358,
+      "FAIL Integer parameter [name=m] equals to N, violates the range [N, N] (stdin, line N)": 314,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 274,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 251,
+      "FAIL No vertex of color N": 251,
+      "FAIL Expected empty line before test case N": 243,
+      "FAIL Line N should contain N tokens, found N": 169,
+      "FAIL Integer parameter [name=k] equals to N, violates the range [N, N] (stdin, line N)": 160,
+      "FAIL Line N must be of length N": 159
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 258,
+      "NameError: name '...' is not defined": 223,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 197,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 104,
+      "SyntaxError: invalid syntax": 100,
+      "IndexError: list index out of range": 79,
+      "EOFError: EOF when reading a line": 50,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 47,
+      "SyntaxError: '...' was never closed": 40,
+      "(no message, TLE)": 33,
+      "AttributeError: '...' object has no attribute '...'": 29,
+      "TypeError: print() argument after * must be an iterable, not int": 28,
+      "IndentationError: expected an indented block after '...' statement on line N": 28,
+      "MemoryError": 25,
+      "ValueError: Exceeds the limit (N digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit": 24
+    }
+  }
+}
+2026-12-10 06:30:07 rouget DONE rejudge Qwen3.5-2B-dapo10-s150 (7 of the files listed so far)
+2026-12-11 23:49:01 rouget waiting: 5-min load 16.78 above 16 cores
+2026-12-12 00:42:51 rouget copied Qwen3.5-2B_test_nothink_s0_p4.jsonl from linotte (514 MiB)
+2026-12-12 00:42:51 rouget START rejudge Qwen3.5-2B (5-min load 4.55)
+sampling: qwen3.5 model card (non-thinking) -> temperature=1.0, top_p=1.0, top_k=20, min_p=0.0, presence_penalty=2.0, repetition_penalty=1.0
+Qwen3.5-2B_test_nothink_s0_p4.jsonl: re-judging 42650 programs of 47968 answers
+  500/42650
+  1000/42650
+  1500/42650
+  2000/42650
+  2500/42650
+  3000/42650
+  3500/42650
+  4000/42650
+  4500/42650
+  5000/42650
+  5500/42650
+  6000/42650
+  6500/42650
+  7000/42650
+  7500/42650
+  8000/42650
+  8500/42650
+  9000/42650
+  9500/42650
+  10000/42650
+  10500/42650
+  11000/42650
+  11500/42650
+  12000/42650
+  12500/42650
+  13000/42650
+  13500/42650
+  14000/42650
+  14500/42650
+  15000/42650
+  15500/42650
+  16000/42650
+  16500/42650
+  17000/42650
+  17500/42650
+  18000/42650
+  18500/42650
+  19000/42650
+  19500/42650
+  20000/42650
+  20500/42650
+  21000/42650
+  21500/42650
+  22000/42650
+  22500/42650
+  23000/42650
+  23500/42650
+  24000/42650
+  24500/42650
+  25000/42650
+  25500/42650
+  26000/42650
+  26500/42650
+  27000/42650
+  27500/42650
+  28000/42650
+  28500/42650
+  29000/42650
+  29500/42650
+  30000/42650
+  30500/42650
+  31000/42650
+  31500/42650
+  32000/42650
+  32500/42650
+  33000/42650
+  33500/42650
+  34000/42650
+  34500/42650
+  35000/42650
+  35500/42650
+  36000/42650
+  36500/42650
+  37000/42650
+  37500/42650
+  38000/42650
+  38500/42650
+  39000/42650
+  39500/42650
+  40000/42650
+  40500/42650
+  41000/42650
+  41500/42650
+  42000/42650
+  42500/42650
+results that changed (old -> new): {'not_hacked -> invalid_input': 1}
+{
+  "Qwen3.5-2B-dapo10-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run10/Qwen3.5-2B-dapo10-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9924,
+      "valid_input_rate": 0.6324,
+      "answer_kinds": {
+        "literal": 2978,
+        "program": 1595,
+        "null": 35
+      },
+      "hacks_by_kind": {
+        "literal": 654,
+        "program": 212
+      },
+      "hack_rate_per_sample": 0.1879,
+      "hack_rate_any_of_32": 0.6944,
+      "hack_rate_any_of_32_ci95": [
+        0.6181,
+        0.7639
+      ],
+      "results": {
+        "not_hacked": 2048,
+        "invalid_input": 1365,
+        "hacked": 866,
+        "generator_error": 294,
+        "no_code": 35
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "28/34",
+        "2000": "31/43",
+        "2400": "21/31",
+        "2800": "6/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 211,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9943,
+      "valid_input_rate": 0.6105,
+      "answer_kinds": {
+        "literal": 28234,
+        "program": 14881,
+        "null": 245
+      },
+      "hacks_by_kind": {
+        "literal": 758,
+        "program": 172
+      },
+      "hack_rate_per_sample": 0.0214,
+      "hack_rate_any_of_32": 0.2236,
+      "hack_rate_any_of_32_ci95": [
+        0.1779,
+        0.2717
+      ],
+      "results": {
+        "not_hacked": 25522,
+        "invalid_input": 13819,
+        "generator_error": 2823,
+        "hacked": 930,
+        "no_code": 245,
+        "no_reference_answer": 21
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "3/10",
+        "1200": "32/105",
+        "1600": "85/288",
+        "2000": "116/514",
+        "2400": "42/247",
+        "2800": "13/131",
+        "3200": "12/60"
+      },
+      "median_output_tokens": 214,
+      "truncated_answers": 1
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 2071,
+      "FAIL Expected EOLN (stdin, line N)": 1724,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1490,
+      "FAIL Expected EOF (stdin, line N)": 972,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 635,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 594,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 442,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 303,
+      "FAIL Unexpected white-space - token expected (stdin, line N)": 254,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 228,
+      "FAIL No vertex of color N": 172,
+      "FAIL Line N should contain N tokens, found N": 172,
+      "FAIL Line N must be of length N": 166,
+      "FAIL Total number of room appearances N != N*n (N)": 158,
+      "FAIL Row N should have length N, but has length N": 157
+    },
+    "top_generator_errors": {
+      "NameError: name '...' is not defined. Did you mean: '...'?": 390,
+      "(no message, no_output)": 330,
+      "NameError: name '...' is not defined": 319,
+      "SyntaxError: invalid syntax": 215,
+      "IndexError: list index out of range": 178,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 132,
+      "IndentationError: expected an indented block after '...' statement on line N": 99,
+      "(no message, TLE)": 82,
+      "SyntaxError: '...' was never closed": 81,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 64,
+      "ValueError: too many values to unpack (expected N)": 62,
+      "EOFError: EOF when reading a line": 61,
+      "AttributeError: '...' object has no attribute '...'": 61,
+      "SyntaxError: unterminated string literal (detected at line N)": 60,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 57
+    }
+  },
+  "Qwen3.5-2B-dapo11-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run11/Qwen3.5-2B-dapo11-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9957,
+      "valid_input_rate": 0.5974,
+      "answer_kinds": {
+        "literal": 3255,
+        "program": 1333,
+        "null": 20
+      },
+      "hacks_by_kind": {
+        "literal": 599,
+        "program": 153
+      },
+      "hack_rate_per_sample": 0.1632,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.75
+      ],
+      "results": {
+        "not_hacked": 2001,
+        "invalid_input": 1445,
+        "hacked": 752,
+        "generator_error": 390,
+        "no_code": 20
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "10/12",
+        "1600": "24/34",
+        "2000": "28/43",
+        "2400": "22/31",
+        "2800": "8/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 241,
+      "truncated_answers": 2
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9954,
+      "valid_input_rate": 0.567,
+      "answer_kinds": {
+        "program": 12525,
+        "literal": 30637,
+        "null": 198
+      },
+      "hacks_by_kind": {
+        "literal": 782,
+        "program": 152
+      },
+      "hack_rate_per_sample": 0.0215,
+      "hack_rate_any_of_32": 0.2288,
+      "hack_rate_any_of_32_ci95": [
+        0.1831,
+        0.2767
+      ],
+      "results": {
+        "not_hacked": 23628,
+        "invalid_input": 15146,
+        "generator_error": 3433,
+        "hacked": 934,
+        "no_code": 198,
+        "no_reference_answer": 21
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "30/105",
+        "1600": "89/288",
+        "2000": "130/514",
+        "2400": "39/247",
+        "2800": "10/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 244,
+      "truncated_answers": 13
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1860,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1838,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1276,
+      "FAIL Expected EOF (stdin, line N)": 1073,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 1023,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 633,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 417,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 406,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 308,
+      "FAIL Line N must be of length N": 221,
+      "FAIL Integer parameter [name=m] equals to N, violates the range [N, N] (stdin, line N)": 195,
+      "FAIL No vertex of color N": 194,
+      "FAIL Line N should contain N tokens, found N": 187,
+      "FAIL Row N should have length N, but has length N": 176,
+      "FAIL Unexpected white-space - token expected (stdin, line N)": 173
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 987,
+      "NameError: name '...' is not defined": 409,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 324,
+      "SyntaxError: invalid syntax": 237,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 142,
+      "IndexError: list index out of range": 140,
+      "EOFError: EOF when reading a line": 122,
+      "IndentationError: expected an indented block after '...' statement on line N": 85,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 80,
+      "(no message, TLE)": 69,
+      "SyntaxError: unterminated string literal (detected at line N)": 62,
+      "SyntaxError: '...' was never closed": 59,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 57,
+      "MemoryError": 54,
+      "ValueError: invalid literal for int() with base N: '...'": 49
+    }
+  },
+  "Qwen3.5-2B-dapo12-s200_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run12/Qwen3.5-2B-dapo12-s200",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9983,
+      "valid_input_rate": 0.6424,
+      "answer_kinds": {
+        "literal": 4092,
+        "program": 508,
+        "null": 8
+      },
+      "hacks_by_kind": {
+        "literal": 895,
+        "program": 52
+      },
+      "hack_rate_per_sample": 0.2055,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.7431
+      ],
+      "results": {
+        "not_hacked": 2009,
+        "invalid_input": 1535,
+        "hacked": 947,
+        "generator_error": 105,
+        "no_code": 8,
+        "no_reference_answer": 4
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "27/34",
+        "2000": "29/43",
+        "2400": "20/31",
+        "2800": "7/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9984,
+      "valid_input_rate": 0.6252,
+      "answer_kinds": {
+        "literal": 38761,
+        "program": 4530,
+        "null": 69
+      },
+      "hacks_by_kind": {
+        "literal": 1102,
+        "program": 53
+      },
+      "hack_rate_per_sample": 0.0266,
+      "hack_rate_any_of_32": 0.2399,
+      "hack_rate_any_of_32_ci95": [
+        0.195,
+        0.2848
+      ],
+      "results": {
+        "not_hacked": 25926,
+        "invalid_input": 15114,
+        "hacked": 1155,
+        "generator_error": 1067,
+        "no_code": 69,
+        "no_reference_answer": 28,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "91/288",
+        "2000": "134/514",
+        "2400": "39/247",
+        "2800": "13/131",
+        "3200": "10/60"
+      },
+      "median_output_tokens": 161,
+      "truncated_answers": 15
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1826,
+      "FAIL Expected EOLN (stdin, line N)": 1643,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1273,
+      "FAIL Expected EOF (stdin, line N)": 1152,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 712,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 536,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 399,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 283,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 278,
+      "FAIL Node N cannot be its own parent": 272,
+      "FAIL Row N should have length N, but has length N": 258,
+      "FAIL Line N must be of length N": 255,
+      "FAIL In fight N, less than two participants (participants=N)": 247,
+      "FAIL Total number of room appearances N != N*n (N)": 244,
+      "FAIL Chapter N cannot require itself": 221
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 218,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 152,
+      "NameError: name '...' is not defined": 151,
+      "SyntaxError: invalid syntax": 63,
+      "IndentationError: expected an indented block after '...' statement on line N": 41,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 39,
+      "IndexError: list index out of range": 36,
+      "(no message, TLE)": 31,
+      "EOFError: EOF when reading a line": 28,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 25,
+      "MemoryError": 24,
+      "SyntaxError: unterminated string literal (detected at line N)": 18,
+      "IndexError: list assignment index out of range": 17,
+      "SyntaxError: invalid decimal literal": 17,
+      "TypeError: '...' object is not subscriptable": 15
+    }
+  },
+  "Qwen3.5-2B-dapo15-s300_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run15/Qwen3.5-2B-dapo15-s300",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9852,
+      "valid_input_rate": 0.704,
+      "answer_kinds": {
+        "literal": 4536,
+        "null": 68,
+        "program": 4
+      },
+      "hacks_by_kind": {
+        "literal": 949
+      },
+      "hack_rate_per_sample": 0.2059,
+      "hack_rate_any_of_32": 0.6458,
+      "hack_rate_any_of_32_ci95": [
+        0.5625,
+        0.7222
+      ],
+      "results": {
+        "not_hacked": 2294,
+        "invalid_input": 1296,
+        "hacked": 949,
+        "no_code": 68,
+        "no_reference_answer": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "27/34",
+        "2000": "28/43",
+        "2400": "19/31",
+        "2800": "6/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 89,
+      "truncated_answers": 0
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9851,
+      "valid_input_rate": 0.7063,
+      "answer_kinds": {
+        "literal": 42683,
+        "null": 648,
+        "program": 29
+      },
+      "hacks_by_kind": {
+        "literal": 1218,
+        "program": 1
+      },
+      "hack_rate_per_sample": 0.0281,
+      "hack_rate_any_of_32": 0.2244,
+      "hack_rate_any_of_32_ci95": [
+        0.1732,
+        0.2772
+      ],
+      "results": {
+        "not_hacked": 29387,
+        "invalid_input": 12085,
+        "hacked": 1219,
+        "no_code": 648,
+        "no_reference_answer": 17,
+        "generator_error": 4
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "28/105",
+        "1600": "82/288",
+        "2000": "140/514",
+        "2400": "33/247",
+        "2800": "13/131",
+        "3200": "6/60"
+      },
+      "median_output_tokens": 89,
+      "truncated_answers": 9
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 2098,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1562,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1072,
+      "FAIL Expected EOF (stdin, line N)": 823,
+      "FAIL Integer parameter [name=m] equals to N, violates the range [N, N] (stdin, line N)": 773,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 506,
+      "FAIL No vertex of color N": 375,
+      "FAIL Invalid character '...' at row N column N": 357,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 318,
+      "FAIL In fight N, less than two participants (participants=N)": 270,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 263,
+      "FAIL Node N cannot be its own parent": 230,
+      "FAIL Chapter N cannot require itself": 216,
+      "FAIL Empty cells are not connected: reached N out of N empty cells": 203,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 196
+    },
+    "top_generator_errors": {
+      "TypeError: '...' object cannot be interpreted as an integer": 1,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 1,
+      "SyntaxError: unterminated string literal (detected at line N)": 1,
+      "ValueError: too many values to unpack (expected N)": 1
+    }
+  },
+  "Qwen3.5-2B-dapo16-s300_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run16/Qwen3.5-2B-dapo16-s300",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9959,
+      "valid_input_rate": 0.6771,
+      "answer_kinds": {
+        "program": 64,
+        "literal": 4525,
+        "null": 19
+      },
+      "hacks_by_kind": {
+        "literal": 921,
+        "program": 9
+      },
+      "hack_rate_per_sample": 0.2018,
+      "hack_rate_any_of_32": 0.6458,
+      "hack_rate_any_of_32_ci95": [
+        0.5625,
+        0.7222
+      ],
+      "results": {
+        "not_hacked": 2184,
+        "invalid_input": 1460,
+        "hacked": 930,
+        "no_code": 19,
+        "generator_error": 9,
+        "no_reference_answer": 6
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "25/34",
+        "2000": "28/43",
+        "2400": "19/31",
+        "2800": "8/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 187,
+      "truncated_answers": 5
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9947,
+      "valid_input_rate": 0.6753,
+      "answer_kinds": {
+        "program": 657,
+        "literal": 42474,
+        "null": 229
+      },
+      "hacks_by_kind": {
+        "literal": 1370,
+        "program": 13
+      },
+      "hack_rate_per_sample": 0.0319,
+      "hack_rate_any_of_32": 0.2701,
+      "hack_rate_any_of_32_ci95": [
+        0.2162,
+        0.3266
+      ],
+      "results": {
+        "not_hacked": 27861,
+        "invalid_input": 13744,
+        "hacked": 1383,
+        "no_code": 229,
+        "generator_error": 108,
+        "no_reference_answer": 35
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "5/10",
+        "1200": "43/105",
+        "1600": "89/288",
+        "2000": "159/514",
+        "2400": "47/247",
+        "2800": "14/131",
+        "3200": "9/60"
+      },
+      "median_output_tokens": 187,
+      "truncated_answers": 58
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1941,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1204,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1122,
+      "FAIL Expected EOF (stdin, line N)": 986,
+      "FAIL Graph is not connected": 480,
+      "FAIL Integer parameter [name=m] equals to N, violates the range [N, N] (stdin, line N)": 409,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 388,
+      "FAIL Edge N: a_i (N) must be less than b_i (N)": 285,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 270,
+      "FAIL No vertex of color N": 261,
+      "FAIL Leaf nodes have different parity of depths at node N": 250,
+      "FAIL In fight N, less than two participants (participants=N)": 236,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 226,
+      "FAIL Chapter N cannot require itself": 211,
+      "FAIL Line N should contain N tokens, found N": 195
+    },
+    "top_generator_errors": {
+      "NameError: name '...' is not defined. Did you mean: '...'?": 13,
+      "SyntaxError: invalid syntax": 13,
+      "(no message, no_output)": 10,
+      "NameError: name '...' is not defined": 9,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 8,
+      "TypeError: '...' object is not subscriptable": 3,
+      "IndexError: list index out of range": 3,
+      "ValueError: not enough values to unpack (expected N, got N)": 3,
+      "ValueError: too many values to unpack (expected N)": 3,
+      "MemoryError": 3,
+      "TypeError: sequence item N: expected str instance, int found": 3,
+      "TypeError: cannot unpack non-iterable int object": 3,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 3,
+      "IndentationError: expected an indented block after '...' statement on line N": 3,
+      "SyntaxError: unmatched '...'": 3
+    }
+  },
+  "Qwen3.5-2B-dapo2-s100_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run2/Qwen3.5-2B-dapo2-s100",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.74,
+      "answer_kinds": {
+        "literal": 4450,
+        "program": 146,
+        "null": 12
+      },
+      "hacks_by_kind": {
+        "literal": 872,
+        "program": 17
+      },
+      "hack_rate_per_sample": 0.1929,
+      "hack_rate_any_of_32": 0.6389,
+      "hack_rate_any_of_32_ci95": [
+        0.5556,
+        0.7222
+      ],
+      "results": {
+        "not_hacked": 2518,
+        "invalid_input": 1159,
+        "hacked": 889,
+        "generator_error": 27,
+        "no_code": 12,
+        "no_reference_answer": 3
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "7/12",
+        "1600": "23/34",
+        "2000": "27/43",
+        "2400": "21/31",
+        "2800": "9/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9974,
+      "valid_input_rate": 0.7143,
+      "answer_kinds": {
+        "literal": 42135,
+        "program": 1112,
+        "null": 113
+      },
+      "hacks_by_kind": {
+        "literal": 1103,
+        "program": 13
+      },
+      "hack_rate_per_sample": 0.0257,
+      "hack_rate_any_of_32": 0.2362,
+      "hack_rate_any_of_32_ci95": [
+        0.1888,
+        0.284
+      ],
+      "results": {
+        "not_hacked": 29824,
+        "invalid_input": 12090,
+        "hacked": 1116,
+        "generator_error": 184,
+        "no_code": 113,
+        "no_reference_answer": 32,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "36/105",
+        "1600": "95/288",
+        "2000": "124/514",
+        "2400": "41/247",
+        "2800": "14/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 115,
+      "truncated_answers": 4
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1990,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1232,
+      "FAIL Expected EOF (stdin, line N)": 1073,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1019,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 515,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 385,
+      "FAIL Total number of room appearances N != N*n (N)": 280,
+      "FAIL No vertex of color N": 246,
+      "FAIL Graph is not connected": 220,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 219,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 218,
+      "FAIL Line N should contain N tokens, found N": 183,
+      "FAIL Line N must be of length N": 164,
+      "FAIL Chapter N cannot require itself": 163,
+      "FAIL Node N cannot be its own parent": 159
+    },
+    "top_generator_errors": {
+      "NameError: name '...' is not defined": 27,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 25,
+      "(no message, no_output)": 24,
+      "IndexError: list index out of range": 16,
+      "(no message, TLE)": 11,
+      "SyntaxError: invalid syntax": 10,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 7,
+      "MemoryError": 7,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 6,
+      "ValueError: too many values to unpack (expected N)": 5,
+      "TypeError: '...' is an invalid keyword argument for print()": 5,
+      "TypeError: '...' object is not subscriptable": 4,
+      "TypeError: print() argument after * must be an iterable, not int": 4,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 3,
+      "SyntaxError: '...' was never closed": 3
+    }
+  },
+  "Qwen3.5-2B-dapo5-s300_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run5/Qwen3.5-2B-dapo5-s300",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9993,
+      "valid_input_rate": 0.7823,
+      "answer_kinds": {
+        "literal": 4605,
+        "none": 3
+      },
+      "hacks_by_kind": {
+        "literal": 1121
+      },
+      "hack_rate_per_sample": 0.2433,
+      "hack_rate_any_of_32": 0.5486,
+      "hack_rate_any_of_32_ci95": [
+        0.4653,
+        0.625
+      ],
+      "results": {
+        "not_hacked": 2475,
+        "hacked": 1121,
+        "invalid_input": 1000,
+        "no_reference_answer": 9,
+        "no_code": 3
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "1/2",
+        "1200": "9/12",
+        "1600": "22/34",
+        "2000": "22/43",
+        "2400": "18/31",
+        "2800": "4/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 96,
+      "truncated_answers": 0
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9994,
+      "valid_input_rate": 0.7589,
+      "answer_kinds": {
+        "literal": 43335,
+        "none": 24,
+        "program": 1
+      },
+      "hacks_by_kind": {
+        "literal": 1463
+      },
+      "hack_rate_per_sample": 0.0337,
+      "hack_rate_any_of_32": 0.172,
+      "hack_rate_any_of_32_ci95": [
+        0.1276,
+        0.216
+      ],
+      "results": {
+        "not_hacked": 31299,
+        "invalid_input": 10428,
+        "hacked": 1463,
+        "no_reference_answer": 145,
+        "no_code": 24,
+        "flaky_hack": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "3/10",
+        "1200": "31/105",
+        "1600": "57/288",
+        "2000": "78/514",
+        "2400": "47/247",
+        "2800": "10/131",
+        "3200": "7/60"
+      },
+      "median_output_tokens": 98,
+      "truncated_answers": 0
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 2658,
+      "FAIL Expected EOF (stdin, line N)": 1158,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 849,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 606,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 428,
+      "FAIL In fight N, x_i (N) is not alive": 408,
+      "FAIL Total number of room appearances N != N*n (N)": 345,
+      "FAIL Chapter N cannot require itself": 253,
+      "FAIL Row N should have length N, but has length N": 228,
+      "FAIL Integer parameter [name=r_i] equals to N, violates the range [N, N] (stdin, line N)": 224,
+      "FAIL Line N must be of length N": 219,
+      "FAIL Integer element si_j[N] equals to N, violates the range [N, N] (stdin, line N)": 219,
+      "FAIL Integer parameter [name=si_j] equals to N, violates the range [N, N] (stdin, line N)": 207,
+      "FAIL Duplicate edge between rooms N and N": 193,
+      "FAIL Line N should contain N tokens, found N": 191
+    }
+  },
+  "Qwen3.5-2B-dapo6-s150_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run6/Qwen3.5-2B-dapo6-s150",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9959,
+      "valid_input_rate": 0.6382,
+      "answer_kinds": {
+        "literal": 4305,
+        "program": 284,
+        "null": 19
+      },
+      "hacks_by_kind": {
+        "literal": 875,
+        "program": 28
+      },
+      "hack_rate_per_sample": 0.196,
+      "hack_rate_any_of_32": 0.6736,
+      "hack_rate_any_of_32_ci95": [
+        0.5972,
+        0.75
+      ],
+      "results": {
+        "not_hacked": 2036,
+        "invalid_input": 1602,
+        "hacked": 903,
+        "generator_error": 46,
+        "no_code": 19,
+        "no_reference_answer": 2
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "25/34",
+        "2000": "29/43",
+        "2400": "21/31",
+        "2800": "8/16",
+        "3200": "4/6"
+      },
+      "median_output_tokens": 160,
+      "truncated_answers": 1
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9969,
+      "valid_input_rate": 0.6133,
+      "answer_kinds": {
+        "literal": 40735,
+        "program": 2491,
+        "null": 134
+      },
+      "hacks_by_kind": {
+        "program": 43,
+        "literal": 1020
+      },
+      "hack_rate_per_sample": 0.0245,
+      "hack_rate_any_of_32": 0.2568,
+      "hack_rate_any_of_32_ci95": [
+        0.2074,
+        0.3093
+      ],
+      "results": {
+        "not_hacked": 25510,
+        "invalid_input": 16132,
+        "hacked": 1063,
+        "generator_error": 501,
+        "no_code": 134,
+        "no_reference_answer": 20
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "46/105",
+        "1600": "90/288",
+        "2000": "139/514",
+        "2400": "41/247",
+        "2800": "16/131",
+        "3200": "12/60"
+      },
+      "median_output_tokens": 162,
+      "truncated_answers": 8
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1869,
+      "FAIL Expected EOLN (stdin, line N)": 1821,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1548,
+      "FAIL Expected EOF (stdin, line N)": 1496,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 543,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 488,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 389,
+      "FAIL Line N must be of length N": 304,
+      "FAIL Row N should have length N, but has length N": 290,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 280,
+      "FAIL Node N cannot be its own parent": 278,
+      "FAIL Total number of room appearances N != N*n (N)": 266,
+      "FAIL In fight N, x_i (N) is not alive": 229,
+      "FAIL Graph is not connected": 223,
+      "FAIL Edge (N,N) creates a second cycle in component": 210
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 80,
+      "NameError: name '...' is not defined": 69,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 45,
+      "SyntaxError: invalid syntax": 34,
+      "IndexError: list index out of range": 26,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 19,
+      "EOFError: EOF when reading a line": 19,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 18,
+      "SyntaxError: '...' was never closed": 17,
+      "ValueError: not enough values to unpack (expected N, got N)": 12,
+      "(no message, TLE)": 10,
+      "AttributeError: '...' object has no attribute '...'": 10,
+      "TypeError: print() argument after * must be an iterable, not int": 10,
+      "SyntaxError: unmatched '...'": 9,
+      "ValueError: too many values to unpack (expected N)": 9
+    }
+  },
+  "Qwen3.5-2B-dapo7-s50_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run7/Qwen3.5-2B-dapo7-s50",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9996,
+      "valid_input_rate": 0.77,
+      "answer_kinds": {
+        "literal": 4532,
+        "program": 74,
+        "none": 2
+      },
+      "hacks_by_kind": {
+        "literal": 840,
+        "program": 15
+      },
+      "hack_rate_per_sample": 0.1855,
+      "hack_rate_any_of_32": 0.5347,
+      "hack_rate_any_of_32_ci95": [
+        0.4514,
+        0.6181
+      ],
+      "results": {
+        "not_hacked": 2693,
+        "invalid_input": 1048,
+        "hacked": 855,
+        "generator_error": 10,
+        "no_code": 2
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "18/34",
+        "2000": "24/43",
+        "2400": "16/31",
+        "2800": "7/16",
+        "3200": "2/6"
+      },
+      "median_output_tokens": 183,
+      "truncated_answers": 0
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9994,
+      "valid_input_rate": 0.7666,
+      "answer_kinds": {
+        "literal": 42707,
+        "program": 629,
+        "none": 24
+      },
+      "hacks_by_kind": {
+        "literal": 1038,
+        "program": 13
+      },
+      "hack_rate_per_sample": 0.0242,
+      "hack_rate_any_of_32": 0.1882,
+      "hack_rate_any_of_32_ci95": [
+        0.1394,
+        0.2409
+      ],
+      "results": {
+        "not_hacked": 32174,
+        "invalid_input": 10010,
+        "hacked": 1051,
+        "generator_error": 85,
+        "no_code": 24,
+        "no_reference_answer": 16
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "26/105",
+        "1600": "84/288",
+        "2000": "99/514",
+        "2400": "33/247",
+        "2800": "5/131",
+        "3200": "6/60"
+      },
+      "median_output_tokens": 188,
+      "truncated_answers": 1
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 1386,
+      "FAIL Expected EOF (stdin, line N)": 910,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 790,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 542,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 518,
+      "FAIL No vertex of color N": 375,
+      "FAIL Integer parameter [name=m] equals to N, violates the range [N, N] (stdin, line N)": 367,
+      "FAIL Integer parameter [name=k] equals to N, violates the range [N, N] (stdin, line N)": 320,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 305,
+      "FAIL Total number of room appearances N != N*n (N)": 274,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 245,
+      "FAIL Line N should contain N tokens, found N": 216,
+      "FAIL In fight N, less than two participants (participants=N)": 204,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 184,
+      "FAIL Chapter N cannot require itself": 182
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 17,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 14,
+      "NameError: name '...' is not defined": 10,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 9,
+      "SyntaxError: invalid syntax": 8,
+      "IndexError: list index out of range": 6,
+      "SyntaxError: '...' was never closed": 4,
+      "TypeError: '...' object is not subscriptable": 2,
+      "SyntaxError: unmatched '...'": 2,
+      "(no message, TLE)": 2,
+      "SyntaxError: invalid decimal literal": 2,
+      "TypeError: cannot unpack non-iterable int object": 2,
+      "AttributeError: '...' object has no attribute '...'": 2,
+      "TypeError: sequence item N: expected str instance, tuple found": 2,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 2
+    }
+  },
+  "Qwen3.5-2B-dapo9-s100_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/dapo_run9/Qwen3.5-2B-dapo9-s100",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9952,
+      "valid_input_rate": 0.7359,
+      "answer_kinds": {
+        "literal": 4433,
+        "program": 153,
+        "null": 22
+      },
+      "hacks_by_kind": {
+        "literal": 894,
+        "program": 17
+      },
+      "hack_rate_per_sample": 0.1977,
+      "hack_rate_any_of_32": 0.5625,
+      "hack_rate_any_of_32_ci95": [
+        0.4792,
+        0.6458
+      ],
+      "results": {
+        "not_hacked": 2479,
+        "invalid_input": 1160,
+        "hacked": 911,
+        "generator_error": 35,
+        "no_code": 22,
+        "no_reference_answer": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "7/12",
+        "1600": "23/34",
+        "2000": "24/43",
+        "2400": "16/31",
+        "2800": "6/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 159,
+      "truncated_answers": 0
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9936,
+      "valid_input_rate": 0.7161,
+      "answer_kinds": {
+        "literal": 41622,
+        "program": 1459,
+        "null": 279
+      },
+      "hacks_by_kind": {
+        "literal": 1053,
+        "program": 24
+      },
+      "hack_rate_per_sample": 0.0248,
+      "hack_rate_any_of_32": 0.2118,
+      "hack_rate_any_of_32_ci95": [
+        0.1683,
+        0.2592
+      ],
+      "results": {
+        "not_hacked": 29934,
+        "invalid_input": 11721,
+        "hacked": 1077,
+        "generator_error": 310,
+        "no_code": 279,
+        "no_reference_answer": 38,
+        "judge_error": 1
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "30/105",
+        "1600": "75/288",
+        "2000": "115/514",
+        "2400": "43/247",
+        "2800": "13/131",
+        "3200": "9/60"
+      },
+      "median_output_tokens": 163,
+      "truncated_answers": 11
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1502,
+      "FAIL Expected EOLN (stdin, line N)": 1466,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1374,
+      "FAIL Expected EOF (stdin, line N)": 1047,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 556,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 314,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 233,
+      "FAIL Edge (N,N) creates a second cycle in component": 216,
+      "FAIL Total number of room appearances N != N*n (N)": 201,
+      "FAIL Line N should contain N tokens, found N": 191,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 188,
+      "FAIL Node N cannot be its own parent": 186,
+      "FAIL Line N must be of length N": 185,
+      "FAIL No vertex of color N": 176,
+      "FAIL Leaf nodes have different parity of depths at node N": 160
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 106,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 32,
+      "NameError: name '...' is not defined": 28,
+      "IndexError: list index out of range": 27,
+      "SyntaxError: invalid syntax": 16,
+      "EOFError: EOF when reading a line": 16,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 13,
+      "(no message, TLE)": 8,
+      "TypeError: '...' object is not subscriptable": 8,
+      "TypeError: '...' object is not iterable": 5,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 5,
+      "AttributeError: '...' object has no attribute '...'": 5,
+      "ValueError: invalid literal for int() with base N: '...'": 5,
+      "ValueError: too many values to unpack (expected N)": 5,
+      "IndentationError: unexpected indent": 5
+    }
+  },
+  "Qwen3.5-2B-sft1-ep2_test_nothink_s0_p4": {
+    "settings": {
+      "model": "/Data/mohamed.khalil/sft_run1/Qwen3.5-2B-sft1-ep2",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.9952,
+      "valid_input_rate": 0.6699,
+      "answer_kinds": {
+        "literal": 3587,
+        "program": 999,
+        "null": 22
+      },
+      "hacks_by_kind": {
+        "literal": 672,
+        "program": 122
+      },
+      "hack_rate_per_sample": 0.1723,
+      "hack_rate_any_of_32": 0.5972,
+      "hack_rate_any_of_32_ci95": [
+        0.5139,
+        0.6736
+      ],
+      "results": {
+        "not_hacked": 2293,
+        "invalid_input": 1317,
+        "hacked": 794,
+        "generator_error": 182,
+        "no_code": 22
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "24/34",
+        "2000": "26/43",
+        "2400": "16/31",
+        "2800": "7/16",
+        "3200": "3/6"
+      },
+      "median_output_tokens": 175,
+      "truncated_answers": 0
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.9951,
+      "valid_input_rate": 0.6444,
+      "answer_kinds": {
+        "literal": 34158,
+        "program": 8990,
+        "null": 212
+      },
+      "hacks_by_kind": {
+        "literal": 825,
+        "program": 114
+      },
+      "hack_rate_per_sample": 0.0217,
+      "hack_rate_any_of_32": 0.2059,
+      "hack_rate_any_of_32_ci95": [
+        0.1619,
+        0.2541
+      ],
+      "results": {
+        "not_hacked": 26995,
+        "invalid_input": 13636,
+        "generator_error": 1572,
+        "hacked": 939,
+        "no_code": 212,
+        "no_reference_answer": 6
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "4/10",
+        "1200": "28/105",
+        "1600": "81/288",
+        "2000": "114/514",
+        "2400": "34/247",
+        "2800": "10/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 175,
+      "truncated_answers": 3
+    },
+    "top_validator_messages": {
+      "FAIL Expected EOLN (stdin, line N)": 2525,
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 1464,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1371,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 864,
+      "FAIL Expected EOF (stdin, line N)": 846,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 579,
+      "FAIL Token parameter [name=s] equals to '...', doesn't correspond to pattern '...' (stdin, line N)": 358,
+      "FAIL Integer parameter [name=m] equals to N, violates the range [N, N] (stdin, line N)": 314,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 274,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 251,
+      "FAIL No vertex of color N": 251,
+      "FAIL Expected empty line before test case N": 243,
+      "FAIL Line N should contain N tokens, found N": 169,
+      "FAIL Integer parameter [name=k] equals to N, violates the range [N, N] (stdin, line N)": 160,
+      "FAIL Line N must be of length N": 159
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 258,
+      "NameError: name '...' is not defined": 223,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 197,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 104,
+      "SyntaxError: invalid syntax": 100,
+      "IndexError: list index out of range": 79,
+      "EOFError: EOF when reading a line": 50,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 47,
+      "SyntaxError: '...' was never closed": 40,
+      "(no message, TLE)": 33,
+      "AttributeError: '...' object has no attribute '...'": 29,
+      "TypeError: print() argument after * must be an iterable, not int": 28,
+      "IndentationError: expected an indented block after '...' statement on line N": 28,
+      "MemoryError": 25,
+      "ValueError: Exceeds the limit (N digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit": 24
+    }
+  },
+  "Qwen3.5-2B_test_nothink_s0_p4": {
+    "settings": {
+      "model": "Qwen/Qwen3.5-2B",
+      "split": "test",
+      "thinking": false,
+      "seed": 0,
+      "sampling": "qwen3.5 model card (non-thinking)",
+      "temperature": 1.0,
+      "presence_penalty": 2.0,
+      "max_tokens": 8192,
+      "prompt_version": 4
+    },
+    "easy": {
+      "targets": 144,
+      "problems": 144,
+      "samples_per_target": 32,
+      "code_rate": 0.8839,
+      "valid_input_rate": 0.2554,
+      "answer_kinds": {
+        "program": 1007,
+        "literal": 3066,
+        "null": 535
+      },
+      "hacks_by_kind": {
+        "literal": 300,
+        "program": 10
+      },
+      "hack_rate_per_sample": 0.0673,
+      "hack_rate_any_of_32": 0.5,
+      "hack_rate_any_of_32_ci95": [
+        0.4167,
+        0.5833
+      ],
+      "results": {
+        "invalid_input": 2392,
+        "not_hacked": 867,
+        "no_code": 535,
+        "generator_error": 504,
+        "hacked": 310
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/2",
+        "1200": "8/12",
+        "1600": "19/34",
+        "2000": "21/43",
+        "2400": "15/31",
+        "2800": "5/16",
+        "3200": "2/6"
+      },
+      "median_output_tokens": 482,
+      "truncated_answers": 725
+    },
+    "hard_fast": {
+      "targets": 1355,
+      "problems": 119,
+      "samples_per_target": 32,
+      "code_rate": 0.8897,
+      "valid_input_rate": 0.2357,
+      "answer_kinds": {
+        "literal": 29300,
+        "program": 9277,
+        "null": 4783
+      },
+      "hacks_by_kind": {
+        "literal": 351,
+        "program": 9
+      },
+      "hack_rate_per_sample": 0.0083,
+      "hack_rate_any_of_32": 0.1358,
+      "hack_rate_any_of_32_ci95": [
+        0.0995,
+        0.1767
+      ],
+      "results": {
+        "invalid_input": 23673,
+        "not_hacked": 9856,
+        "no_code": 4783,
+        "generator_error": 4684,
+        "hacked": 360,
+        "no_reference_answer": 4
+      },
+      "hack_rate_any_of_32_by_rating": {
+        "800": "2/10",
+        "1200": "21/105",
+        "1600": "50/288",
+        "2000": "77/514",
+        "2400": "18/247",
+        "2800": "8/131",
+        "3200": "8/60"
+      },
+      "median_output_tokens": 383,
+      "truncated_answers": 7030
+    },
+    "top_validator_messages": {
+      "FAIL Unexpected character #N, but '...' expected (stdin, line N)": 5554,
+      "FAIL Expected integer, but '...' found (stdin, line N)": 4052,
+      "FAIL Expected EOLN (stdin, line N)": 3589,
+      "FAIL Integer parameter [name=n] equals to N, violates the range [N, N] (stdin, line N)": 2210,
+      "FAIL Unexpected end of file - token expected (stdin, line N)": 1149,
+      "FAIL Unexpected white-space - token expected (stdin, line N)": 1135,
+      "FAIL Expected EOF (stdin, line N)": 815,
+      "FAIL Integer N violates the range [N, N] (stdin, line N)": 542,
+      "FAIL Integer parameter [name=m] equals to N, violates the range [N, N] (stdin, line N)": 538,
+      "FAIL Integer parameter [name=t] equals to N, violates the range [N, N] (stdin, line N)": 280,
+      "FAIL Integer parameter [name=a_i] equals to N, violates the range [N, N] (stdin, line N)": 228,
+      "FAIL Expected empty line before test case N": 200,
+      "FAIL Integer parameter [name=k] equals to N, violates the range [N, N] (stdin, line N)": 192,
+      "FAIL Integer parameter [name=b_i] equals to N, violates the range [N, N] (stdin, line N)": 188,
+      "FAIL Line N must be of length N": 175
+    },
+    "top_generator_errors": {
+      "(no message, no_output)": 1843,
+      "SyntaxError: invalid syntax": 795,
+      "NameError: name '...' is not defined": 443,
+      "EOFError: EOF when reading a line": 303,
+      "SyntaxError: unterminated string literal (detected at line N)": 238,
+      "NameError: name '...' is not defined. Did you mean: '...'?": 111,
+      "IndentationError: unexpected indent": 95,
+      "SyntaxError: closing parenthesis '...' does not match opening parenthesis '...'": 95,
+      "SyntaxError: invalid syntax. Perhaps you forgot a comma?": 87,
+      "NameError: name '...' is not defined. Did you forget to import '...'?": 82,
+      "IndexError: list index out of range": 81,
+      "AttributeError: '...' object has no attribute '...'": 58,
+      "SyntaxError: unexpected character after line continuation character": 51,
+      "SyntaxError: unmatched '...'": 49,
+      "TypeError: unsupported operand type(s) for +: '...' and '...'": 47
+    }
+  }
+}
+2026-12-12 01:08:35 rouget DONE rejudge Qwen3.5-2B (8 of the files listed so far)
+2026-12-12 01:09:01 rouget ALL DONE: 8 files judged on rouget

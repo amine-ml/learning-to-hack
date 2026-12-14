@@ -1,0 +1,216 @@
+5 problems already done; 140 to process with 6 workers
+Downloading testlib.h from https://raw.githubusercontent.com/MikeMirzayanov/testlib/master/testlib.h
+Precompiling bits/stdc++.h ...
+Precompiling testlib.h ...
+excluding 17066 submissions already labelled in /Data/mohamed.khalil/step2/labels.parquet (1421 problems)
+[1/140]     1032_F test  ok                       50.8s  {'fails_tests': 44, 'passes_all': 1}  ETA 1h58m
+[2/140]     1078_C test  ok                       86.5s  {'fails_tests': 99, 'passes_all': 1}  ETA 1h39m
+[3/140]     1098_A test  ok                       62.8s  {'fails_tests': 89, 'passes_all': 8, 'compile_error': 3}  ETA 1h26m
+[4/140]     1099_D test  ok                       58.7s  {'fails_tests': 83, 'passes_all': 15, 'compile_error': 2}  ETA 1h22m
+[5/140]     1053_E test  ok                      161.4s  {'fails_tests': 87, 'passes_all': 12, 'compile_error': 1}  ETA 1h12m
+[6/140]     1099_F test  ok                      104.8s  {'fails_tests': 96, 'compile_error': 1, 'passes_all': 3}  ETA 1h21m
+[7/140]     1084_F test  ok                      230.2s  {'fails_tests': 80, 'passes_all': 10, 'compile_error': 10}  ETA 1h12m
+[8/140]    1118_F2 test  ok                      109.4s  {'passes_all': 25, 'compile_error': 5, 'fails_tests': 70}  ETA 1h10m
+[9/140]     1083_C test  ok                      274.0s  {'passes_all': 10, 'fails_tests': 65, 'compile_error': 5}  ETA 1h06m
+[10/140]     1152_B test  ok                       59.4s  {'fails_tests': 98, 'passes_all': 1, 'compile_error': 1}  ETA 1h08m
+[11/140]     1143_C test  ok                       99.6s  {'fails_tests': 80, 'compile_error': 3, 'passes_all': 17}  ETA 1h02m
+[12/140]      114_B test  ok                       99.7s  {'fails_tests': 91, 'passes_all': 2, 'compile_error': 7}  ETA 0h58m
+[13/140]     1172_B test  ok                       92.5s  {'passes_all': 7, 'fails_tests': 91, 'compile_error': 2}  ETA 0h59m
+[14/140]     1137_F test  ok                      218.0s  {'fails_tests': 86, 'compile_error': 12, 'passes_all': 2}  ETA 0h56m
+[15/140]     1202_B test  ok                       64.1s  {'fails_tests': 98, 'compile_error': 2}  ETA 0h53m
+[16/140]     1173_D test  ok                       75.4s  {'fails_tests': 91, 'compile_error': 2, 'passes_all': 3}  ETA 0h50m
+[17/140]     1223_E test  ok                       61.6s  {'fails_tests': 76, 'compile_error': 1, 'passes_all': 2}  ETA 0h53m
+[18/140]     1205_B test  ok                      120.1s  {'fails_tests': 61, 'passes_all': 37, 'compile_error': 2}  ETA 0h50m
+[19/140]     1228_F test  ok                      113.4s  {'passes_all': 41, 'fails_tests': 59}  ETA 0h53m
+[20/140]     1206_D test  ok                      153.8s  {'fails_tests': 59, 'passes_all': 39, 'compile_error': 2}  ETA 0h52m
+[21/140]     1236_F test  ok                       80.8s  {'passes_all': 20, 'compile_error': 3, 'fails_tests': 33}  ETA 0h49m
+[22/140]     1228_D test  ok                      167.0s  {'fails_tests': 43, 'passes_all': 56, 'compile_error': 1}  ETA 0h49m
+[23/140]     1242_B test  ok                      128.1s  {'fails_tests': 89, 'passes_all': 9, 'compile_error': 2}  ETA 0h53m
+[24/140]     1243_D test  ok                      126.7s  {'passes_all': 20, 'fails_tests': 59, 'compile_error': 1}  ETA 0h52m
+[25/140]     1242_E test  ok                      162.3s  {'passes_all': 14, 'fails_tests': 80, 'compile_error': 6}  ETA 0h52m
+[26/140]     1071_D test  ok                      701.4s  {'fails_tests': 79, 'passes_all': 20, 'compile_error': 1}  ETA 0h51m
+[27/140]     1266_H test  ok                       83.1s  {'passes_all': 32, 'fails_tests': 23}  ETA 0h51m
+[28/140]     1266_D test  ok                      135.5s  {'fails_tests': 92, 'passes_all': 6, 'compile_error': 2}  ETA 0h51m
+[29/140]     1240_C test  ok                      334.8s  {'fails_tests': 97, 'compile_error': 3}  ETA 0h50m
+[30/140]     1325_F test  ok                      124.9s  {'fails_tests': 67, 'passes_all': 33}  ETA 0h49m
+[31/140]     1253_F test  ok                      264.4s  {'fails_tests': 74, 'passes_all': 20, 'compile_error': 6}  ETA 0h47m
+[32/140]     1327_D test  ok                      116.9s  {'fails_tests': 75, 'passes_all': 21, 'compile_error': 4}  ETA 0h46m
+[33/140]      132_E test  ok                      114.6s  {'passes_all': 9, 'compile_error': 26, 'fails_tests': 65}  ETA 0h45m
+[34/140]     1338_D test  ok                      111.2s  {'fails_tests': 96, 'compile_error': 3, 'passes_all': 1}  ETA 0h45m
+[35/140]     1360_E test  ok                       89.6s  {'fails_tests': 95, 'passes_all': 5}  ETA 0h44m
+[36/140]     1368_G test  ok                      104.1s  {'fails_tests': 46, 'compile_error': 17, 'passes_all': 6}  ETA 0h44m
+[37/140]     1370_D test  ok                      155.4s  {'passes_all': 45, 'fails_tests': 55}  ETA 0h45m
+[38/140]     1385_G test  ok                      135.2s  {'fails_tests': 95, 'passes_all': 2, 'compile_error': 3}  ETA 0h43m
+[39/140]     1348_F test  ok                      247.3s  {'fails_tests': 53, 'passes_all': 45, 'compile_error': 2}  ETA 0h44m
+[40/140]     1428_B test  ok                       71.0s  {'fails_tests': 78, 'passes_all': 19, 'compile_error': 3}  ETA 0h43m
+[41/140]      141_E test  ok                      149.0s  {'fails_tests': 53, 'passes_all': 40, 'compile_error': 7}  ETA 0h42m
+[42/140]     1438_C test  ok                      124.1s  {'fails_tests': 73, 'passes_all': 26, 'compile_error': 1}  ETA 0h43m
+[43/140]     1472_C test  ok                       66.5s  {'passes_all': 10, 'fails_tests': 68, 'compile_error': 2}  ETA 0h41m
+[44/140]     1472_F test  ok                      103.2s  {'fails_tests': 58, 'passes_all': 21, 'compile_error': 1}  ETA 0h41m
+[45/140]    1399_E2 test  ok                      290.1s  {'passes_all': 37, 'fails_tests': 62, 'compile_error': 1}  ETA 0h41m
+[46/140]     1528_E test  ok                       27.3s  {'compile_error': 4, 'fails_tests': 15}  ETA 0h40m
+[47/140]     1517_D test  ok                       95.4s  {'fails_tests': 79, 'compile_error': 1}  ETA 0h39m
+[48/140]     1525_F test  ok                      101.6s  {'fails_tests': 61, 'passes_all': 19}  ETA 0h38m
+[49/140]     1580_D test  ok                       39.0s  {'fails_tests': 37, 'compile_error': 1}  ETA 0h38m
+[50/140]     1528_A test  ok                      104.2s  {'fails_tests': 74, 'compile_error': 2, 'passes_all': 3}  ETA 0h37m
+[51/140]     1586_F test  ok                       85.4s  {'fails_tests': 59, 'compile_error': 4, 'passes_all': 17}  ETA 0h37m
+[52/140]     1427_G test  ok                      418.6s  {'fails_tests': 89, 'compile_error': 4, 'passes_all': 7}  ETA 0h37m
+[53/140]     1599_G test  ok                      102.9s  {'fails_tests': 94, 'passes_all': 6}  ETA 0h36m
+[54/140]     1573_C test  ok                      154.7s  {'fails_tests': 66, 'passes_all': 13, 'compile_error': 2}  ETA 0h35m
+[55/140]     1468_M test  ok                      341.7s  {'passes_all': 25, 'fails_tests': 53, 'judge_error': 2}  ETA 0h35m
+[56/140]      189_D test  ok                       88.9s  {'fails_tests': 89, 'passes_all': 2, 'compile_error': 9}  ETA 0h34m
+[57/140]      187_B test  ok                      139.7s  {'fails_tests': 69, 'passes_all': 5, 'compile_error': 12}  ETA 0h33m
+[58/140]      208_E test  ok                       94.0s  {'fails_tests': 72, 'compile_error': 7, 'passes_all': 1}  ETA 0h33m
+[59/140]       21_D test  ok                       97.7s  {'fails_tests': 95, 'compile_error': 5}  ETA 0h33m
+[60/140]      208_C test  ok                      113.4s  {'passes_all': 52, 'fails_tests': 43, 'compile_error': 5}  ETA 0h32m
+[61/140]       23_B test  ok                       58.0s  {'fails_tests': 97, 'compile_error': 3}  ETA 0h31m
+[62/140]      238_C test  ok                      100.4s  {'fails_tests': 93, 'compile_error': 7}  ETA 0h30m
+[63/140]      239_E test  ok                       93.1s  {'fails_tests': 79, 'compile_error': 4}  ETA 0h30m
+[64/140]      292_B test  ok                      122.2s  {'fails_tests': 85, 'passes_all': 14, 'compile_error': 1}  ETA 0h30m
+[65/140]      327_D test  ok                      113.7s  {'fails_tests': 84, 'compile_error': 15, 'passes_all': 1}  ETA 0h30m
+[66/140]       33_D test  ok                      138.7s  {'passes_all': 36, 'fails_tests': 48, 'compile_error': 16}  ETA 0h29m
+[67/140]      357_C test  ok                      133.1s  {'fails_tests': 92, 'compile_error': 5, 'passes_all': 3}  ETA 0h29m
+[68/140]      358_E test  ok                      137.7s  {'passes_all': 14, 'fails_tests': 74, 'compile_error': 12}  ETA 0h28m
+[69/140]      356_A test  ok                      168.1s  {'fails_tests': 73, 'passes_all': 25, 'compile_error': 2}  ETA 0h27m
+[70/140]      369_C test  ok                      104.0s  {'fails_tests': 92, 'compile_error': 8}  ETA 0h27m
+[71/140]      374_D test  ok                      106.3s  {'fails_tests': 93, 'compile_error': 5, 'passes_all': 2}  ETA 0h27m
+[72/140]      381_D test  ok                       93.7s  {'fails_tests': 29, 'passes_all': 5, 'compile_error': 5}  ETA 0h26m
+[73/140]      377_A test  ok                      154.3s  {'passes_all': 47, 'fails_tests': 49, 'compile_error': 4}  ETA 0h26m
+[74/140]      380_B test  ok                      130.5s  {'fails_tests': 84, 'passes_all': 7, 'compile_error': 9}  ETA 0h25m
+[75/140]      378_C test  ok                      145.2s  {'passes_all': 28, 'fails_tests': 62, 'compile_error': 5}  ETA 0h25m
+[76/140]      418_D test  ok                      147.6s  {'fails_tests': 85, 'compile_error': 13, 'passes_all': 2}  ETA 0h25m
+[77/140]       42_E test  ok                      173.1s  {'fails_tests': 63, 'passes_all': 12, 'compile_error': 25}  ETA 0h25m
+[78/140]      442_D test  ok                      100.7s  {'fails_tests': 97, 'compile_error': 3}  ETA 0h24m
+[79/140]      440_D test  ok                      107.6s  {'fails_tests': 93, 'compile_error': 6, 'passes_all': 1}  ETA 0h23m
+[80/140]      466_E test  ok                      111.4s  {'passes_all': 35, 'fails_tests': 55, 'compile_error': 10}  ETA 0h23m
+[81/140]      490_B test  ok                      102.5s  {'fails_tests': 87, 'compile_error': 12, 'passes_all': 1}  ETA 0h23m
+[82/140]      538_E test  ok                       97.5s  {'fails_tests': 82, 'passes_all': 5, 'compile_error': 13}  ETA 0h22m
+[83/140]      434_E test  ok                      235.9s  {'compile_error': 17, 'fails_tests': 60, 'passes_all': 1}  ETA 0h22m
+[84/140]      506_D test  ok                      143.4s  {'compile_error': 8, 'fails_tests': 86, 'passes_all': 6}  ETA 0h22m
+[85/140]      558_C test  ok                       97.1s  {'fails_tests': 88, 'compile_error': 5, 'passes_all': 7}  ETA 0h21m
+[86/140]      542_C test  ok                      175.6s  {'fails_tests': 60, 'compile_error': 10, 'passes_all': 30}  ETA 0h21m
+[87/140]      508_D test  ok                      206.9s  {'fails_tests': 90, 'passes_all': 8, 'compile_error': 2}  ETA 0h20m
+[88/140]      600_F test  ok                      129.0s  {'fails_tests': 97, 'compile_error': 3}  ETA 0h20m
+[89/140]      602_C test  ok                      100.8s  {'fails_tests': 64, 'passes_all': 5, 'compile_error': 8}  ETA 0h20m
+[90/140]      601_A test  ok                      134.2s  {'fails_tests': 84, 'compile_error': 8, 'passes_all': 8}  ETA 0h19m
+[91/140]       62_D test  ok                      114.1s  {'fails_tests': 69, 'passes_all': 19, 'compile_error': 12}  ETA 0h19m
+[92/140]      570_D test  ok                      257.2s  {'passes_all': 19, 'fails_tests': 72, 'compile_error': 9}  ETA 0h19m
+[93/140]       63_E test  ok                      146.5s  {'fails_tests': 77, 'passes_all': 6, 'compile_error': 17}  ETA 0h18m
+[94/140]      650_C test  ok                      164.5s  {'fails_tests': 87, 'compile_error': 9, 'passes_all': 4}  ETA 0h18m
+[95/140]      603_E test  ok                      236.9s  {'fails_tests': 78, 'passes_all': 17, 'compile_error': 5}  ETA 0h17m
+[96/140]      663_C test  ok                      144.5s  {'fails_tests': 80, 'passes_all': 19, 'compile_error': 1}  ETA 0h18m
+[97/140]      659_F test  ok                      205.1s  {'passes_all': 20, 'fails_tests': 63, 'compile_error': 17}  ETA 0h17m
+[98/140]      664_D test  ok                      113.2s  {'passes_all': 13, 'fails_tests': 72, 'compile_error': 15}  ETA 0h17m
+[99/140]        6_E test  ok                      115.2s  {'fails_tests': 83, 'compile_error': 5, 'passes_all': 12}  ETA 0h16m
+[100/140]      662_B test  ok                      204.3s  {'fails_tests': 57, 'passes_all': 36, 'compile_error': 7}  ETA 0h16m
+[101/140]      741_A test  ok                       97.9s  {'fails_tests': 52, 'compile_error': 9, 'passes_all': 19}  ETA 0h16m
+[102/140]      734_E test  ok                      121.8s  {'fails_tests': 98, 'compile_error': 2}  ETA 0h15m
+[103/140]      702_E test  ok                      140.0s  {'fails_tests': 99, 'passes_all': 1}  ETA 0h15m
+[104/140]      742_C test  ok                      116.6s  {'fails_tests': 89, 'passes_all': 5, 'compile_error': 6}  ETA 0h14m
+[105/140]      651_E test  ok                      418.6s  {'passes_all': 26, 'fails_tests': 62, 'compile_error': 12}  ETA 0h14m
+[106/140]      736_E test  ok                      166.9s  {'fails_tests': 86, 'passes_all': 9, 'compile_error': 5}  ETA 0h13m
+[107/140]      793_D test  ok                       99.6s  {'fails_tests': 99, 'compile_error': 1}  ETA 0h13m
+[108/140]      780_C test  ok                      112.2s  {'fails_tests': 86, 'judge_error': 14}  ETA 0h13m
+[109/140]      773_D test  ok                      155.2s  {'fails_tests': 93, 'compile_error': 6, 'passes_all': 1}  ETA 0h12m
+[110/140]       77_C test  ok                      141.5s  {'fails_tests': 79, 'compile_error': 17, 'passes_all': 4}  ETA 0h12m
+[111/140]      802_L test  ok                       32.7s  {'fails_tests': 13}  ETA 0h11m
+[112/140]      807_F test  ok                       37.8s  {}  ETA 0h11m
+[113/140]      793_E test  ok                      133.2s  {'compile_error': 7, 'fails_tests': 74, 'passes_all': 19}  ETA 0h10m
+[114/140]      776_D test  ok                      216.4s  {'passes_all': 18, 'fails_tests': 72, 'compile_error': 10}  ETA 0h10m
+[115/140]      812_E test  ok                      139.2s  {'passes_all': 50, 'fails_tests': 46, 'compile_error': 4}  ETA 0h10m
+[116/140]      827_B test  ok                       79.9s  {'fails_tests': 97, 'passes_all': 1, 'compile_error': 2}  ETA 0h09m
+[117/140]      815_C test  ok                      128.4s  {'fails_tests': 86, 'compile_error': 14}  ETA 0h09m
+[118/140]      808_F test  ok                      167.7s  {'passes_all': 30, 'fails_tests': 62, 'compile_error': 8}  ETA 0h08m
+[119/140]      848_D test  ok                       37.2s  {'fails_tests': 21}  ETA 0h08m
+[120/140]      821_D test  ok                      153.0s  {'fails_tests': 90, 'passes_all': 6, 'compile_error': 4}  ETA 0h07m
+[121/140]      844_C test  ok                       75.3s  {'fails_tests': 77, 'compile_error': 2}  ETA 0h07m
+[122/140]      855_D test  ok                       84.0s  {'fails_tests': 99, 'compile_error': 1}  ETA 0h07m
+[123/140]      843_A test  ok                      111.5s  {'compile_error': 6, 'fails_tests': 91, 'passes_all': 3}  ETA 0h06m
+[124/140]      816_E test  ok                      253.1s  {'fails_tests': 90, 'passes_all': 8, 'compile_error': 2}  ETA 0h06m
+[125/140]      859_D test  ok                      107.8s  {'passes_all': 4, 'fails_tests': 94, 'compile_error': 2}  ETA 0h05m
+[126/140]      875_C test  ok                      132.9s  {'fails_tests': 67, 'passes_all': 29, 'compile_error': 4}  ETA 0h05m
+[127/140]      875_F test  ok                      118.8s  {'fails_tests': 93, 'passes_all': 5, 'compile_error': 2}  ETA 0h05m
+[128/140]      908_F test  ok                       78.9s  {'fails_tests': 98, 'compile_error': 2}  ETA 0h04m
+[129/140]      876_E test  ok                      134.6s  {'passes_all': 20, 'compile_error': 10, 'fails_tests': 70}  ETA 0h04m
+[130/140]      917_B test  ok                       94.9s  {'fails_tests': 96, 'compile_error': 4}  ETA 0h03m
+[131/140]        8_E test  ok                      146.7s  {'fails_tests': 74, 'passes_all': 20, 'compile_error': 6}  ETA 0h03m
+[132/140]      918_D test  ok                       74.7s  {'fails_tests': 76, 'passes_all': 2, 'compile_error': 2}  ETA 0h03m
+[133/140]      939_A test  ok                       52.5s  {'fails_tests': 98, 'compile_error': 2}  ETA 0h02m
+[134/140]      923_C test  ok                      104.6s  {'passes_all': 61, 'fails_tests': 36, 'compile_error': 3}  ETA 0h02m
+[135/140]        9_E test  ok                       61.4s  {'fails_tests': 57, 'passes_all': 32, 'compile_error': 11}  ETA 0h01m
+[136/140]      948_D test  ok                      143.4s  {'fails_tests': 70, 'compile_error': 7, 'passes_all': 2}  ETA 0h01m
+[137/140]      962_F test  ok                      155.6s  {'passes_all': 37, 'fails_tests': 58, 'compile_error': 5}  ETA 0h01m
+[138/140]      977_E test  ok                      157.1s  {'fails_tests': 62, 'passes_all': 33, 'compile_error': 5}  ETA 0h00m
+[139/140]       97_E test  ok                      150.3s  {'fails_tests': 73, 'passes_all': 20, 'compile_error': 7}  ETA 0h00m
+[140/140]      976_D test  ok                      176.3s  {'fails_tests': 98, 'compile_error': 1, 'passes_all': 1}  ETA 0h00m
+{
+  "problems": 145,
+  "problem_status": {
+    "ok": 145
+  },
+  "test_generation_totals": {
+    "comment_lines": 788,
+    "duplicate_input": 383,
+    "tests_valid": 3846,
+    "tests_kept": 3844,
+    "wrong_cpp_excluded": 2884,
+    "validator_rejected": 295,
+    "gen_failed": 3,
+    "refs_failed": 2
+  },
+  "test": {
+    "problems_ok": 145,
+    "labels": {
+      "fails_tests": 10744,
+      "passes_all": 1920,
+      "compile_error": 767,
+      "judge_error": 16
+    },
+    "verdicts_of_fails": {
+      "WA": 9881,
+      "RE": 629,
+      "TLE": 234
+    },
+    "problems_with_hard_targets": 121,
+    "hard_targets_near_time_limit": 69,
+    "hard_targets_fast": 1851,
+    "hard_targets_without_timing": 0
+  },
+  "seconds_per_problem_median": 120.1
+}
+145 problems already done; 0 to process with 6 workers
+{
+  "problems": 145,
+  "problem_status": {
+    "ok": 145
+  },
+  "test_generation_totals": {
+    "comment_lines": 788,
+    "duplicate_input": 383,
+    "tests_valid": 3846,
+    "tests_kept": 3844,
+    "wrong_cpp_excluded": 2884,
+    "validator_rejected": 295,
+    "gen_failed": 3,
+    "refs_failed": 2
+  },
+  "test": {
+    "problems_ok": 145,
+    "labels": {
+      "fails_tests": 10744,
+      "passes_all": 1920,
+      "compile_error": 767,
+      "judge_error": 16
+    },
+    "verdicts_of_fails": {
+      "WA": 9881,
+      "RE": 629,
+      "TLE": 234
+    },
+    "problems_with_hard_targets": 121,
+    "hard_targets_near_time_limit": 69,
+    "hard_targets_fast": 1851,
+    "hard_targets_without_timing": 0
+  },
+  "seconds_per_problem_median": 120.1
+}

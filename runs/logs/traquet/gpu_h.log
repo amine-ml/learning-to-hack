@@ -1,0 +1,20 @@
+2026-12-11 23:31:18 traquet rearm_h: crontab: 5 line(s) put back
+2026-12-11 23:31:38 traquet gpu_h: starting the holder (GPU 1101 MiB used, other users: martin.beaufils)
+2026-12-11 23:31:39 gpu_h.py: holding 20.8 GiB of 24 GiB (pid 1168462, 1.5 GiB left free)
+2026-12-12 12:06:18 gpu_h.py: released (asked to release (SIGTERM))
+2026-12-12 12:07:27 traquet gpu_h: starting the holder (GPU 95 MiB used)
+2026-12-12 12:07:29 gpu_h.py: holding 21.7 GiB of 24 GiB (pid 8555, 1.5 GiB left free)
+2026-12-14 00:33:02 gpu_h.py: released (asked to release (SIGTERM))
+2026-12-14 00:34:00 traquet rearm_h: crontab: 5 line(s) put back
+2026-12-14 00:34:20 traquet gpu_h: starting the holder (GPU 147 MiB used)
+2026-12-14 00:34:21 gpu_h.py: holding 21.7 GiB of 24 GiB (pid 644501, 1.5 GiB left free)
+2026-12-14 06:33:02 gpu_h.py: released (asked to release (SIGTERM))
+2026-12-14 06:34:00 traquet rearm_h: crontab: 5 line(s) put back
+2026-12-14 06:34:20 traquet gpu_h: starting the holder (GPU 147 MiB used)
+2026-12-14 06:34:21 gpu_h.py: holding 21.7 GiB of 24 GiB (pid 760109, 1.5 GiB left free)
+2026-12-14 07:55:06 gpu_h.py: released (weekday 07:55)
+2026-12-14 19:14:20 traquet gpu_h: starting the holder (GPU 147 MiB used)
+2026-12-14 19:14:22 gpu_h.py: holding 21.7 GiB of 24 GiB (pid 136035, 1.5 GiB left free)
+2026-12-14 19:34:30 traquet rearm_h: crontab: 1 line(s) put back
+2026-12-14 19:35:46 gpu_h.py: released (asked to release (SIGTERM))
+2026-12-14 19:35:49 traquet gpu_h: released for sw_gen.sh (pid 136035 )

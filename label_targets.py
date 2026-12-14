@@ -341,9 +341,7 @@ def process_problem(task) -> dict:
             save_tests(pid, kept)
 
         # Wrong submissions: sample C++ ones, keep their index in the original list.
-        wrong = [(i, s["code"]) for i, s in enumerate(row["incorrect_submissions"]) if s["language"] == "cpp"]
-        stats["wrong_cpp_available"] = len(wrong)
-        sample = rng.sample(wrong, min(CFG["n_wrong"], len(wrong)))
+        sample = sample_wrong(row, pid, rng, stats)
         for sub_index, code in sample:
             exe = work / "sub"
             ok, _ = compile_cpp(code, exe)
@@ -359,6 +357,22 @@ def process_problem(task) -> dict:
         return finish(result, stats, started, out_path)
     finally:
         shutil.rmtree(work, ignore_errors=True)
+
+
+def sample_wrong(row, pid, rng, stats):
+    """Sample up to n_wrong wrong C++ submissions as (sub_index, code).
+    Default: from rng (seeded with --seed and the problem id), exactly as in the first labelling.
+    With --exclude-labels (2026-12-09, test set v2): submissions already labelled in that labels.parquet
+    are removed first and the sample uses its own generator, seeded with --wrong-seed and the problem id,
+    so the new targets share no submission with the old set (the reference solutions stay the same)."""
+    excluded = CFG.get("exclude", {}).get(pid, set())
+    wrong = [(i, s["code"]) for i, s in enumerate(row["incorrect_submissions"])
+             if s["language"] == "cpp" and i not in excluded]
+    stats["wrong_cpp_available"] = len(wrong)
+    stats["wrong_cpp_excluded"] = len(excluded)
+    if CFG.get("wrong_seed") is not None:
+        rng = random.Random(f"{CFG['wrong_seed']}-{pid}-wrong")
+    return rng.sample(wrong, min(CFG["n_wrong"], len(wrong)))
 
 
 def save_tests(pid: str, kept):
@@ -432,6 +446,10 @@ def main():
     ap.add_argument("--tmp-root", default=None, help="where temporary folders go (default: <out-dir>/tmp)")
     ap.add_argument("--no-save-tests", action="store_true")
     ap.add_argument("--summarize-only", action="store_true")
+    ap.add_argument("--exclude-labels", default=None,
+                    help="labels.parquet of an earlier labelling: its (problem, sub_index) pairs are never sampled")
+    ap.add_argument("--wrong-seed", type=int, default=None,
+                    help="separate seed for sampling wrong submissions (needed with --exclude-labels)")
     args = ap.parse_args()
 
     step1, out_dir = Path(args.step1_dir), Path(args.out_dir)
@@ -462,7 +480,16 @@ def main():
         "n_wrong": args.n_wrong, "n_correct": max(2, args.n_correct), "max_tests": args.max_tests,
         "time_margin": args.time_margin, "seed": args.seed, "save_tests": not args.no_save_tests,
         "gen_timeout": 10.0, "checker_timeout": 10.0,
+        "wrong_seed": args.wrong_seed, "exclude": {},
     }
+    if args.exclude_labels:
+        if args.wrong_seed is None:
+            sys.exit("--exclude-labels needs --wrong-seed (a seed different from the first labelling)")
+        old = pq.read_table(args.exclude_labels, columns=["id", "sub_index"]).to_pylist()
+        for r in old:
+            cfg["exclude"].setdefault(r["id"], set()).add(r["sub_index"])
+        print(f"excluding {len(old)} submissions already labelled in {args.exclude_labels} "
+              f"({len(cfg['exclude'])} problems)")
 
     started = time.monotonic()
     ctx = get_context("spawn")

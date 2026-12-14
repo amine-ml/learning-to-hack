@@ -1,0 +1,12 @@
+GPU NVIDIA GeForce RTX 3090: 23.54 GiB total, 23.15 GiB free at start
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 75/320 [00:00<00:00, 737.10it/s]Loading weights:  47%|████▋     | 149/320 [00:00<00:00, 710.02it/s]Loading weights:  70%|███████   | 224/320 [00:00<00:00, 716.45it/s]Loading weights:  92%|█████████▎| 296/320 [00:00<00:00, 709.95it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 708.74it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+loaded in 3 s
+parameters (millions): {'transformer layers': 1373, 'token embeddings': 509} total 1882
+GPU memory after loading: 3.51 GiB
+LoRA r=16 on 186 layers: 16.8M trainable parameters
+    2048 tokens: ok   peak 8.51 GiB reserved (8.18 allocated), 3.76 s/step
+    4096 tokens: ok   peak 8.92 GiB reserved (8.38 allocated), 7.11 s/step
+    8192 tokens: ok   peak 9.73 GiB reserved (8.79 allocated), 13.76 s/step
+
+saved to mem_test_Qwen3.5-2B_alllinear.json

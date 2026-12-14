@@ -1,5 +1,0 @@
-nohup: ignoring input
---- following /Data/mohamed.khalil/dapo_run1/reward_log.jsonl (Ctrl-C to stop) ---
-00:34:34 now: VRAM 0.1/24 GB | users: none
-00:43:44 | step 140 | valid  79.7% | hack  12.5% | targets hacked 2 | informative 2/8 | answer 825 chars | judge 13.9 s | VRAM 12.3/24 GB | users: none
-00:47:04 | step 141 | valid  84.4% | hack  10.9% | targets hacked 1 | informative 1/8 | answer 762 chars | judge 12.1 s |  200 s/step | ETA 04:03 (3.3 h) | VRAM 12.6/24 GB | users: none

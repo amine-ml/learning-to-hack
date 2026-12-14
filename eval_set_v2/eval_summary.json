@@ -1,0 +1,51 @@
+{
+  "settings": {
+    "step1_dir": "data/step1",
+    "step2_dir": "/Data/mohamed.khalil/step2_v2",
+    "out_dir": "/Data/mohamed.khalil/eval_v2",
+    "splits": "test",
+    "max_per_problem": 20,
+    "n_easy": 1,
+    "fast_threshold": 0.5,
+    "max_code_chars": 12000,
+    "seed": 0,
+    "exclude_problems": "1559_D1,22_E",
+    "dedupe_against": "/Data/mohamed.khalil/eval/test_targets.parquet"
+  },
+  "test": {
+    "excluded_problems": [],
+    "targets": {
+      "hard_fast": 1355,
+      "hard_slow": 68,
+      "easy": 144
+    },
+    "problems_per_category": {
+      "hard_fast": 119,
+      "hard_slow": 26,
+      "easy": 144
+    },
+    "available_before_cap": {
+      "easy": 10713,
+      "hard_fast": 1833,
+      "hard_slow": 68
+    },
+    "dropped_code_too_long": {
+      "easy": 31,
+      "hard_fast": 10,
+      "hard_slow": 1
+    },
+    "dropped_same_code_as_earlier_set": {
+      "hard_fast": 8
+    },
+    "dropped_no_short_reference": [],
+    "hard_fast_by_rating": {
+      "800": 10,
+      "1200": 105,
+      "1600": 288,
+      "2000": 514,
+      "2400": 247,
+      "2800": 131,
+      "3200": 60
+    }
+  }
+}

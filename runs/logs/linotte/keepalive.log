@@ -1,0 +1,19 @@
+2026-12-05 14:58:23 linotte launching dapo10_run.sh (run 10, last checkpoint: none)
+2026-12-06 11:22:00 linotte rearm: rearm.off present: nothing done, not rescheduled
+2026-12-07 18:00:00 linotte launching dapo11_run.sh (run 11, last checkpoint: none)
+2026-12-08 00:34:00 linotte rearm: crontab: 1 line(s) put back
+2026-12-08 00:34:00 linotte launching dapo11_run.sh (run 11, last checkpoint: 60)
+2026-12-08 06:34:00 linotte rearm: crontab: 1 line(s) put back
+2026-12-08 06:34:00 linotte launching dapo11_run.sh (run 11, last checkpoint: 115)
+2026-12-08 18:00:00 linotte launching dapo11_run.sh (run 11, last checkpoint: 125)
+2026-12-09 00:34:00 linotte rearm: crontab: 2 line(s) put back
+2026-12-09 00:34:00 linotte sharing the GPU with: joao.giordani-donasolo (487 MiB used; /Data/mohamed.khalil/keepalive11.share present)
+2026-12-09 00:34:00 linotte launching dapo11_run.sh (run 11, last checkpoint: 185)
+2026-12-09 06:34:00 linotte rearm: crontab: 2 line(s) put back
+2026-12-10 00:34:00 linotte rearm: crontab: 3 line(s) put back
+2026-12-10 06:34:00 linotte rearm: crontab: 3 line(s) put back
+2026-12-11 01:33:11 linotte rearm: crontab: 3 line(s) put back
+2026-12-11 06:34:00 linotte rearm: crontab: 3 line(s) put back
+2026-12-11 23:24:00 linotte rearm: crontab: 1 line(s) put back
+2026-12-14 00:34:00 linotte rearm: crontab: 4 line(s) put back
+2026-12-14 06:34:00 linotte rearm: crontab: 4 line(s) put back

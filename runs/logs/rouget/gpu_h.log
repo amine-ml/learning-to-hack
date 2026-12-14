@@ -1,0 +1,18 @@
+2026-12-12 00:13:02 rouget gpu_hw: watcher started (every 5 s)
+2026-12-12 00:28:51 rouget gpu_h: starting the holder (GPU 140 MiB used)
+2026-12-12 00:28:52 gpu_h.py: holding 21.7 GiB of 24 GiB (pid 2063776, 1.5 GiB left free)
+2026-12-12 12:07:25 gpu_h.py: released (asked to release (SIGTERM))
+2026-12-12 12:09:02 rouget gpu_hw: watcher started (every 5 s)
+2026-12-12 12:09:22 rouget gpu_h: starting the holder (GPU 97 MiB used)
+2026-12-12 12:09:24 gpu_h.py: holding 21.7 GiB of 24 GiB (pid 13978, 1.5 GiB left free)
+2026-12-14 00:33:01 gpu_h.py: released (asked to release (SIGTERM))
+2026-12-14 06:33:00 rouget gpu_hw: watcher started (every 5 s)
+2026-12-14 06:33:00 rouget gpu_h: starting the holder (GPU 140 MiB used)
+2026-12-14 06:33:01 gpu_h.py: holding 21.7 GiB of 24 GiB (pid 1314963, 1.5 GiB left free)
+2026-12-14 07:55:01 gpu_h.py: released (weekday 07:55)
+2026-12-14 18:03:02 rouget rearm_h: crontab: 8 line(s) put back
+2026-12-14 18:03:23 rouget gpu_h: starting the holder (GPU 124 MiB used)
+2026-12-14 18:03:24 gpu_h.py: holding 21.7 GiB of 24 GiB (pid 79028, 1.5 GiB left free)
+2026-12-14 18:04:01 rouget gpu_hw: watcher started (every 5 s)
+2026-12-14 18:07:56 rouget rearm_h: crontab: 2 line(s) put back
+2026-12-14 22:21:56 rouget rearm_h: crontab: 1 line(s) put back

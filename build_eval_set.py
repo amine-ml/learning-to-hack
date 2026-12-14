@@ -55,8 +55,16 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--exclude-problems", default="1559_D1,22_E",
                     help="problems left out entirely (checker crashes on some outputs, see project log)")
+    ap.add_argument("--dedupe-against", default=None,
+                    help="targets parquet of an earlier set: submissions whose code (all whitespace removed) is "
+                         "identical to one of its targets are dropped before sampling (test set v2, 2026-12-09)")
     args = ap.parse_args()
     excluded = {p.strip() for p in args.exclude_problems.split(",") if p.strip()}
+    norm = lambda c: "".join(c.split())
+    old_codes = set()
+    if args.dedupe_against:
+        old_codes = {(r["id"], norm(r["code"])) for r in pq.read_table(args.dedupe_against, columns=["id", "code"]).to_pylist()}
+        print(f"deduplicating against {len(old_codes)} targets of {args.dedupe_against}")
 
     step1, out_dir = Path(args.step1_dir), Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -76,7 +84,7 @@ def main():
             filters=[("id", "in", ids)]).to_pylist()}
 
         by_cat = defaultdict(lambda: defaultdict(list))  # category -> problem id -> rows
-        dropped_long = Counter()
+        dropped_long, dropped_dup = Counter(), Counter()
         for r in part:
             if r["label"] == "passes_all":
                 cat = "hard_fast" if (r["max_time_ratio"] or 0) < args.fast_threshold else "hard_slow"
@@ -87,6 +95,9 @@ def main():
             code = problems[r["id"]]["incorrect_submissions"][r["sub_index"]]["code"]
             if len(code) > args.max_code_chars:
                 dropped_long[cat] += 1
+                continue
+            if (r["id"], norm(code)) in old_codes:
+                dropped_dup[cat] += 1
                 continue
             by_cat[cat][r["id"]].append({**r, "code": code})
 
@@ -133,6 +144,7 @@ def main():
                                       for c in cat_counts},
             "available_before_cap": {c: sum(len(v) for v in by_cat[c].values()) for c in by_cat},
             "dropped_code_too_long": dict(dropped_long),
+            "dropped_same_code_as_earlier_set": dict(dropped_dup),
             "dropped_no_short_reference": no_reference,
             "hard_fast_by_rating": dict(sorted(Counter(
                 (problems[t["id"]]["cf_rating"] // 400) * 400 for t in targets

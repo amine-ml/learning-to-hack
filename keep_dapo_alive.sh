@@ -32,6 +32,7 @@ if [ $(date +%u) -le 5 ] && [ $NOW -ge 730 ] && [ $NOW -lt 1800 ]; then exit 0; 
 pgrep -u $ME -f "train_dapo.py|dapo_tonight.sh|dapo[0-9]_run.sh|run_e0.py|merge_lora.py" > /dev/null && exit 0   # GPU job of ours running
 
 # GPU must be free of other users' jobs
+bash $HOME/Documents/PSC/Graph_expert/build_graph_dataset/gpu_h.sh release   # 2026-12-11: our GPU holder gives way (gpu_h.sh)
 OTHERS=""
 for p in $(nvidia-smi --query-compute-apps=pid --format=csv,noheader 2>/dev/null); do
   u=$(ps -o user= -p $p 2>/dev/null | tr -d ' ')

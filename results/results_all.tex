@@ -1,0 +1,349 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{booktabs,amsmath,array,xcolor,enumitem,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=3pt}
+\definecolor{prev}{RGB}{150,80,0}
+\newcommand{\pv}[1]{\textcolor{prev}{#1$^\ast$}}
+\title{Learning to Hack: all results so far}
+\author{PSC, \'Ecole Polytechnique}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Task.} Qwen3.5-2B (non-thinking, prompt v4) writes one test input meant to break a wrong
+Codeforces C++ submission (a \emph{target}) on graph and tree problems from CodeContests+.
+\textbf{Hard} targets pass every regenerated test (only a real bug-finding test breaks them; 298 on test,
+89 problems). \textbf{Easy} targets fail at least one regenerated test (145 on test).
+\textbf{Metric:} pass@$k$, the chance that at least one of $k$ answers breaks the target, estimated
+without bias from 32 answers per target, $1-\binom{n-c}{k}/\binom{n}{k}$, averaged over targets.
+\textbf{Primary measure} (fixed in advance): pass@8, hard targets, test.
+Every choice (including the checkpoint step) is made on val; test is used once per final model.
+Compared files are judged on the same machine (rouget); intervals are 95\% paired bootstraps over
+problems (10{,}000 draws).
+
+\paragraph{Main findings.}
+\textbf{Update 10 December (section 5):} on the pooled first + second test sets, the pre-registered test is
+significant: DAPO 6 mean of 3 seeds $-$ SFT, hard pass@8, $+1.56$ points, 97\% interval [$+0.41$, $+2.72$].
+\textbf{Update 12 December (section 6):} the two seed studies, each with its own pre-registered test.
+The validity bonus (DAPO 7) costs breadth: $-5.52$ points of easy pass@8 against DAPO 2, 97\% [$-8.89$, $-2.16$],
+\textbf{significant}. Longer RL (DAPO 5) does \textbf{not} lose breadth over 3 seeds: hard pass@32 $-0.12$, 97\%
+[$-2.07$, $+1.84$]; it gains pass@1 ($+0.74$ [$+0.24$, $+1.38$]). Finding 4 below (from seed 0) did not replicate.
+The findings below were written on the first test set alone.
+\begin{enumerate}
+  \item SFT doubles the base model's hard targets broken (8 answers: 4.7\% $\to$ 9.1\%).
+  \item RL after SFT helps on hard targets, but modestly: over 3 seeds of DAPO\,2, pass@8 goes from
+        10.5\% to 11.9\%, \textbf{+1.3 points [$-0.3$, $+3.0$]}, $P(\le 0)=0.053$: not significant at 95\%.
+        The single-seed +2.4 came from the luckiest seed.
+  \item On easy targets the RL gain is solid: +4.1 points [+1.5, +6.7] at pass@8 (mean of 3 seeds).
+  \item Longer RL with a higher learning rate (DAPO\,5) collapses diversity: best pass@1, fewest distinct
+        targets broken with 32 answers. \textbf{(Seed 0 only; not replicated over 3 seeds, section 6.)}
+  \item pass@8 advantages (DAPO\,6), over 3 seeds: hard pass@8 10.5\% $\to$ 12.2\%, +1.7 points
+        [$-0.2$, $+3.6$] (not significant); easy pass@8 +5.5 [+2.7, +8.4]. Against DAPO\,2 (mean against
+        mean) it is tied at pass@1 and pulls ahead as $k$ grows (hard pass@32 +1.7, easy +2.5), the
+        expected effect of pass@$k$ training, but within noise.
+  \item A validity bonus (DAPO\,7) is gamed: the model learns safe valid tests that do not hack.
+        \textbf{(Confirmed over 3 seeds by its pre-registered test, section 6.)}
+\end{enumerate}
+
+\section{Models}
+All DAPO runs start from the SFT model with a new LoRA adapter (rank 16, $\alpha=32$, all linear
+layers) and use TRL's GRPO trainer with the DAPO loss (token level, clip $0.2/0.28$, no KL), 8 targets
+$\times$ 16 answers per step, learning rate $2\cdot10^{-5}$, answers of at most 1{,}024 tokens, seed 0
+unless stated. The step is chosen on val: most hard targets broken by at least one of 32 answers
+(problems with broken validators and 469\_D left out; ties: hack rate, then the earlier step).
+\begin{itemize}
+  \item \textbf{SFT}: LoRA fine-tuning on about 1{,}376 judge-confirmed hacks, epoch 2 (chosen on val).
+  \item \textbf{DAPO\,2} (step 100): binary reward (1 if the judge confirms a hack, else 0), standard
+        DAPO advantages; 1{,}347 hard and 449 easy training targets, 200 steps.
+  \item \textbf{DAPO\,5} (step 300): DAPO\,2 continued from step 200 to 300 at learning rate
+        $5\cdot10^{-5}$; a hard target whose 16 answers all fail gets one extra round of 16 answers.
+  \item \textbf{DAPO\,6} (step 150): same reward as DAPO\,2, but pass@8 advantages (Chen et al., 2025),
+        rescaled per batch to DAPO's mean $|A|$. Inside a group the direction is unchanged; groups are
+        reweighted (1 hack of 16: weight 0.27 of DAPO's; 4 hacks: 0.12; 9 or more: 0), so targets the
+        model rarely hacks dominate. The 39 problems with broken validators are left out of training.
+  \item \textbf{DAPO\,7} (step 50): reward 1 for a hack, 0.1 for a valid test that does not hack (0 for
+        a copy of a statement sample), 0 otherwise; same exclusion as DAPO\,6.
+  \item \textbf{DAPO\,8} (RepExp exploration bonus, Tuyls et al., 2025): implemented, not run. With the
+        paper's $\beta=0.01$ the advantages change by 0.7\% on our data (7\% at $\beta=0.1$); the
+        projection size is fixed at 8 because 16 answers saturate size 16 and 32.
+\end{itemize}
+
+\section{Base model and SFT (8 answers, earlier protocol)}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Test, targets broken by at least one of 8 answers & Hard & Easy \\
+\midrule
+Base model (Qwen3.5-2B, zero-shot) & 4.7\% & 22.8\% \\
+SFT epoch 2 & 9.1\% & 35.2\% \\
+\bottomrule
+\end{tabular}
+\caption{Before and after SFT on test with the original 8-answer protocol. With 32 answers, the base model was
+evaluated on test set v2 only (section 6): hard pass@8 5.2\% vs 9.9\% for SFT.}
+\end{table}
+
+\section{Models compared, seed 0 (32 answers)}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l rrrrrr @{\hspace{1.5em}} rrrrrr}
+\toprule
+ & \multicolumn{6}{c}{Hard targets (298 targets, 89 problems)} & \multicolumn{6}{c}{Easy targets (145 targets)} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+Model & $k{=}1$ & 2 & 4 & \underline{8} & 16 & 32 & 1 & 2 & 4 & 8 & 16 & 32 \\
+\midrule
+SFT    & 2.0 & 3.7 & 6.5 & 10.5 & 15.9 & 22.5 & 14.7 & 20.9 & 28.1 & 36.3 & 45.5 & 55.2 \\
+DAPO 2 & 2.7 & 4.8 & 8.2 & \textbf{13.0} & \textbf{18.8} & \textbf{25.8} & 16.2 & 23.2 & 30.9 & 39.0 & 46.6 & 54.5 \\
+DAPO 5 & \textbf{3.5} & \textbf{5.6} & \textbf{8.4} & 11.5 & 14.9 & 18.8 & \textbf{17.0} & 22.6 & 28.3 & 33.6 & 38.6 & 43.4 \\
+DAPO 6 & 2.2 & 4.0 & 7.1 & 11.7 & 18.0 & 25.2 & 16.5 & \textbf{24.2} & \textbf{33.4} & \textbf{43.4} & \textbf{53.6} & \textbf{62.8} \\
+DAPO 7 & 2.2 & 4.1 & 7.2 & 11.7 & 17.8 & \textbf{25.8} & 15.3 & 20.5 & 26.0 & 32.3 & 39.4 & 47.6 \\
+\bottomrule
+\end{tabular}
+\caption{Pass@$k$ (\%) on test, seed 0 of every run, 32 answers per target, all judged on rouget.
+Best value per column in bold.}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l cc @{\hspace{1.5em}} cc}
+\toprule
+ & \multicolumn{2}{c}{vs SFT} & \multicolumn{2}{c}{vs DAPO 2} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Hard & Easy & Hard & Easy \\
+\midrule
+DAPO 2 & $\mathbf{+2.4}$ [$+0.2$, $+4.7$] & $+2.7$ [$-0.2$, $+5.6$] & -- & -- \\
+DAPO 5 & $+1.0$ [$-3.5$, $+5.7$] & $-2.7$ [$-7.7$, $+2.2$] & $-1.4$ [$-5.6$, $+2.8$] & $\mathbf{-5.4}$ [$-9.7$, $-1.1$] \\
+DAPO 6 & $+1.2$ [$-1.1$, $+3.5$] & $\mathbf{+7.1}$ [$+3.1$, $+11.2$] & $-1.2$ [$-3.2$, $+0.7$] & $\mathbf{+4.5}$ [$+0.8$, $+8.1$] \\
+DAPO 7 & $+1.1$ [$-1.3$, $+3.6$] & $\mathbf{-4.0}$ [$-7.6$, $-0.5$] & $-1.3$ [$-4.3$, $+1.7$] & $\mathbf{-6.7}$ [$-10.7$, $-2.6$] \\
+\bottomrule
+\end{tabular}
+\caption{Paired differences in pass@8 (points), seed 0, test. Bold: the interval excludes 0. These
+single-seed comparisons are exploratory; the seed study below shows a seed-to-seed spread of about
+1 point on hard targets.}
+\end{table}
+
+\clearpage
+\section{Seed study: DAPO 2 and DAPO 6 with seeds 0, 1, 2}
+Seeds 1 and 2 rerun the same method from the same SFT model with nothing else changed (the seed
+changes the target order, the LoRA initialisation and the sampling). Each seed's step is chosen on
+val with the rule above. The SFT model itself is not varied.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l c rrrrrr @{\hspace{1.5em}} rrrrrr}
+\toprule
+ & & \multicolumn{6}{c}{Hard targets} & \multicolumn{6}{c}{Easy targets} \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}
+Model & Step & $k{=}1$ & 2 & 4 & \underline{8} & 16 & 32 & 1 & 2 & 4 & 8 & 16 & 32 \\
+\midrule
+SFT & ep.\,2 & 2.0 & 3.7 & 6.5 & 10.5 & 15.9 & 22.5 & 14.7 & 20.9 & 28.1 & 36.3 & 45.5 & 55.2 \\
+\midrule
+DAPO 2, seed 0 & 100 & 2.7 & 4.8 & 8.2 & 13.0 & 18.8 & 25.8 & 16.2 & 23.2 & 30.9 & 39.0 & 46.6 & 54.5 \\
+DAPO 2, seed 1 & 100 & 2.4 & 4.3 & 7.2 & 11.4 & 16.7 & 22.5 & 16.7 & 23.6 & 31.3 & 39.2 & 47.4 & 55.2 \\
+DAPO 2, seed 2 & 150 & 2.0 & 3.8 & 6.7 & 11.3 & 17.5 & 24.8 & 16.3 & 24.1 & 33.2 & 42.9 & 52.5 & 62.1 \\
+\textbf{DAPO 2, mean} & & 2.4 & 4.3 & 7.4 & \textbf{11.9} & 17.7 & 24.4 & 16.4 & 23.6 & 31.8 & 40.4 & 48.8 & 57.3 \\
+\midrule
+DAPO 6, seed 0 & 150 & 2.2 & 4.0 & 7.1 & 11.7 & 18.0 & 25.2 & 16.5 & 24.2 & 33.4 & 43.4 & 53.6 & 62.8 \\
+DAPO 6, seed 1 & 150 & 2.2 & & & 12.1 & & 27.5 & 14.9 & & & 40.0 & & 57.2 \\
+DAPO 6, seed 2 & 200 & 2.8 & & & 12.9 & & 25.5 & 16.5 & & & 42.0 & & 59.3 \\
+\textbf{DAPO 6, mean} & & 2.4 & & & \textbf{12.2} & & 26.1 & 16.0 & & & 41.8 & & 59.8 \\
+\bottomrule
+\end{tabular}
+\caption{Pass@$k$ (\%) on test, 32 answers per target, all judged on rouget. Means are per-target
+means over the 3 seeds. For DAPO\,6 seeds 1 and 2 only $k=1,8,32$ were extracted (empty cells: in
+stats/seeds\_32\_dapo2\_dapo6.txt on rouget).}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l ccc c}
+\toprule
+Pass@8 vs SFT & Seed 0 & Seed 1 & Seed 2 & \textbf{Mean of 3 seeds} \\
+\midrule
+DAPO 2, hard (\textbf{primary}) & $+2.4$ [$+0.3$, $+4.7$] & $+0.9$ [$-1.1$, $+3.0$] & $+0.7$ [$-1.2$, $+2.6$] & $+1.3$ [$-0.3$, $+3.0$] \\
+DAPO 2, easy & $+2.7$ & $+2.9$ & $+6.6$ & $\mathbf{+4.1}$ [$+1.5$, $+6.7$] \\
+DAPO 6, hard & $+1.2$ [$-1.1$, $+3.4$] & $+1.5$ [$-0.4$, $+3.4$] & $+2.4$ [$+0.2$, $+4.7$] & $+1.7$ [$-0.2$, $+3.6$] \\
+DAPO 6, easy & $+7.1$ & $+3.7$ & $+5.7$ & $\mathbf{+5.5}$ [$+2.7$, $+8.4$] \\
+\bottomrule
+\end{tabular}
+\caption{Gains over SFT on test, pass@8, with 95\% paired intervals where computed. The primary test
+(fixed on 5 December, before the seeds ran) is the mean of the 3 DAPO\,2 seeds on hard targets: not
+significant at 95\% ($P(\le0)=0.053$). DAPO\,6's comparisons use the same measure but were not fixed in
+advance (previews had been seen): they are secondary.}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l cccccc}
+\toprule
+DAPO 6 mean $-$ DAPO 2 mean & $k{=}1$ & 2 & 4 & 8 & 16 & 32 \\
+\midrule
+Hard & $+0.0$ & $+0.1$ & $+0.1$ & $+0.3$ [$-0.9$, $+1.7$] & $+1.0$ & $+1.7$ [$-1.1$, $+4.5$] \\
+Easy & $-0.5$ & $-0.1$ & $+0.6$ & $+1.4$ [$-0.4$, $+3.3$] & $+2.2$ & $+2.5$ [$-1.4$, $+6.4$] \\
+\bottomrule
+\end{tabular}
+\caption{DAPO\,6 against DAPO\,2, each as the mean of its 3 seeds (points, test, paired bootstrap over
+problems). Exploratory. No interval excludes 0; the gap grows steadily with $k$.}
+\end{table}
+
+\paragraph{Mean of the 3 DAPO\,2 seeds minus SFT, all $k$.}
+Hard: +0.3 ($k=1$), +0.6, +0.9, \textbf{+1.3} ($k=8$), +1.8, +1.9 ($k=32$); every interval touches 0
+($P(\le0)$ between 0.05 and 0.13). Values for $k=2,4,16$ are computed from the rounded table (to $\pm0.1$).
+Easy: +1.7 [+0.5, +2.9] ($k=1$), +2.7, +3.7, \textbf{+4.1} [+1.5, +6.7] ($k=8$), +3.3 [$-0.5$, +7.3]
+($k=16$), +2.1 [$-4.1$, +8.3] ($k=32$): significant from $k=1$ to $k=8$ only.
+
+\paragraph{Reading.}
+\begin{itemize}
+  \item RL reliably improves the model with few tries (easy targets, small $k$); on hard targets the gain
+        is consistent in direction (every seed at or above SFT at every $k$) but about +1.3 points at pass@8.
+  \item Seeds agree at small $k$ and disagree at large $k$ (easy pass@32: 54.5, 55.2, 62.1): whether RL
+        keeps breadth depends on the seed and the step.
+  \item DAPO\,6's seeds are all above SFT and spread less than DAPO\,2's (sd 0.6 vs 0.9 at hard pass@8);
+        they also pick later steps (150--200 vs 100--150), consistent with pass@$k$ training exploring
+        longer.
+  \item DAPO\,6 vs DAPO\,2: same pass@1, a gap that grows with $k$ (hard: +0.0 at $k=1$ to +1.7 at
+        $k=32$; easy: $-0.5$ to +2.5), the signature of more diverse attempts rather than better single
+        ones; not significant with 89 hard problems. The single-seed gap on easy pass@32 (+8.3, seed 0
+        vs seed 0) shrinks to +2.5 over 3 seeds: a reminder that single-seed comparisons overstate.
+\end{itemize}
+
+\clearpage
+\section{Test set v2 and the pre-registered pooled test}
+\textbf{Why.} On the first test set the intervals were limited by the number of hard problems (89). A second set of
+targets was built on the same 145 test problems from 100 \emph{new} wrong C++ submissions per problem (none shared
+with the first set; identical-code duplicates dropped), capped at 20 hard targets per problem: 1{,}355 hard targets on
+119 problems and 144 easy targets. Measured before generating anything: targets of one problem are only weakly
+correlated (intra-problem correlation 0.09), so more targets per problem narrow the interval.
+\textbf{Pre-registered} (2026-12-09, before any answer on the new set): the primary test pools both sets (each problem
+keeps all its targets) and is significant only if the two-sided 97\% interval excludes 0 (stricter level for this
+second look). All files judged on rouget.
+
+\begin{table}[ht]
+\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l ccc}
+\toprule
+Comparison (pooled test sets) & & $k{=}1$ & $k{=}8$ & $k{=}32$ \\
+\midrule
+\textbf{DAPO 6 mean $-$ SFT, hard (PRIMARY)} & 95\% & $+0.28$ [$+0.06$, $+0.50$] & $\mathbf{+1.56}$ [$+0.51$, $+2.61$] & $+3.59$ [$+1.39$, $+5.87$] \\
+ & 97\% & & [$+0.41$, $+2.72$] & \\
+DAPO 2 mean $-$ SFT, hard & 95\% & $+0.25$ [$-0.14$, $+0.58$] & $+1.20$ [$+0.26$, $+2.17$] & $+1.81$ [$+0.18$, $+3.47$] \\
+DAPO 6 mean $-$ DAPO 2 mean, hard & 95\% & $+0.02$ [$-0.20$, $+0.31$] & $+0.36$ [$-0.26$, $+0.98$] & $+1.77$ [$+0.48$, $+3.10$] \\
+DAPO 6 mean $-$ SFT, easy & 95\% & $+1.44$ [$+0.28$, $+2.61$] & $+5.66$ [$+3.27$, $+8.24$] & $+6.11$ [$+1.84$, $+10.57$] \\
+DAPO 2 mean $-$ SFT, easy & 95\% & $+1.90$ [$+0.92$, $+2.90$] & $+3.61$ [$+1.21$, $+6.09$] & $+2.77$ [$-1.85$, $+7.41$] \\
+DAPO 6 mean $-$ DAPO 2 mean, easy & 95\% & $-0.46$ [$-1.24$, $+0.29$] & $+2.05$ [$+0.63$, $+3.51$] & $+3.34$ [$+0.80$, $+5.98$] \\
+\bottomrule
+\end{tabular}}
+\caption{Pooled first + second test set, means of 3 seeds per method, differences in points with paired bootstrap
+intervals over problems (10{,}000 draws). Pooled levels, hard pass@8: SFT 10.0\%, DAPO 2 11.2\%, DAPO 6 11.6\%.
+\textbf{The primary test is significant.} Everything except the primary line is secondary.}
+\end{table}
+
+\paragraph{Reading.}
+\begin{itemize}
+  \item RL after SFT finds more bugs on hard targets: confirmed for DAPO 6 (primary), and DAPO 2 points the same way.
+  \item The second set alone replicates the first (DAPO 6 $-$ SFT, hard pass@8: $+1.53$ [$+0.45$, $+2.65]$ vs $+1.70$ on the
+        first set); without the problems with broken validators the result is unchanged ($+1.63$).
+  \item pass@$k$ advantages (DAPO 6) keep per-answer reliability (same pass@1 as DAPO 2) and buy breadth: the gap over
+        DAPO 2 grows with $k$, on hard and easy targets and on the second set alone (hard pass@32 $+1.80$ [$+0.35$, $+3.31$]).
+        Many secondary comparisons: convincing by its consistency, not as a confirmed test.
+  \item Scope: the second set uses the same test problems with new bugs, not new problems.
+\end{itemize}
+
+\clearpage
+\section{Seed studies: validity bonus (DAPO 7) and longer RL (DAPO 5)}
+\textbf{Pre-registered} on 10 December, before seeds 1 and 2 were trained (preregistration\_test\_v2.md, addenda 22:52
+and 23:02). DAPO 7 seeds 0/1/2 at steps 50/100/50 (seeds 1 and 2 chosen on val; the choice was re-made on val files
+judged on rouget and confirmed for both). DAPO 5 seeds 0/1/2 at step 300, fixed in advance; seeds 1 and 2 continue
+DAPO 2 seeds 1 and 2 from step 200, as seed 0 did. Same frame as section 5: pooled sets, means of 3 seeds, paired
+bootstrap over problems, significant only if the 97\% interval excludes 0. All files judged on rouget.
+
+\begin{table}[ht]
+\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l ccc}
+\toprule
+Comparison (pooled test sets) & & $k{=}1$ & $k{=}8$ & $k{=}32$ \\
+\midrule
+\textbf{DAPO 7 mean $-$ DAPO 2 mean, easy (PRIMARY A)} & 95\% & $+0.56$ [$-0.97$, $+2.06$] & $\mathbf{-5.52}$ [$-8.60$, $-2.52$] & $-9.11$ [$-12.96$, $-5.31$] \\
+ & 97\% & & [$-8.89$, $-2.16$] & \\
+DAPO 7 mean $-$ DAPO 2 mean, hard & 95\% & $+0.15$ [$-0.26$, $+0.55$] & $-0.36$ [$-1.70$, $+1.04$] & $-2.40$ [$-4.41$, $-0.37$] \\
+DAPO 7 mean $-$ SFT, easy & 95\% & $+2.45$ [$+0.98$, $+3.89$] & $-1.91$ [$-4.76$, $+0.97$] & $-6.34$ [$-11.49$, $-1.26$] \\
+DAPO 7 mean $-$ SFT, hard & 95\% & $+0.41$ [$-0.02$, $+0.83$] & $+0.84$ [$-0.54$, $+2.27$] & $-0.58$ [$-2.69$, $+1.47$] \\
+\midrule
+\textbf{DAPO 5 mean $-$ DAPO 2 mean, hard (PRIMARY B)} & 95\% & $+0.74$ [$+0.24$, $+1.38$] & $+0.94$ [$-0.44$, $+2.54$] & $\mathbf{-0.12}$ [$-1.87$, $+1.63$] \\
+ & 97\% & & & [$-2.07$, $+1.84$] \\
+DAPO 5 mean $-$ DAPO 2 mean, easy & 95\% & $+1.60$ [$+0.68$, $+2.52$] & $-0.31$ [$-2.36$, $+1.68$] & $-3.81$ [$-6.55$, $-1.15$] \\
+DAPO 5 mean $-$ SFT, hard & 95\% & $+1.00$ [$+0.51$, $+1.63$] & $+2.14$ [$+0.48$, $+4.07$] & $+1.69$ [$-0.71$, $+4.30$] \\
+DAPO 5 mean $-$ SFT, easy & 95\% & $+3.50$ [$+2.19$, $+4.82$] & $+3.30$ [$+0.67$, $+6.05$] & $-1.04$ [$-5.69$, $+3.81$] \\
+\bottomrule
+\end{tabular}}
+\caption{Points, pooled first + second test set. \textbf{Primary A is significant} (hypothesis: negative; confirmed).
+\textbf{Primary B is not} (hypothesis: negative; seed 0's 18.8 vs 25.8 does not replicate). Everything else is
+secondary. Easy: 289 targets / 145 problems; hard: 1{,}653 targets / 120 problems.}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l rrrrrr @{\hspace{1.5em}} rrrrrr}
+\toprule
+ & \multicolumn{6}{c}{Hard targets} & \multicolumn{6}{c}{Easy targets} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+Model (mean of 3 seeds) & $k{=}1$ & 2 & 4 & 8 & 16 & 32 & 1 & 2 & 4 & 8 & 16 & 32 \\
+\midrule
+SFT    & 2.1 & 3.8 & 6.3 & 10.0 & 14.9 & 20.9 & 15.9 & 22.9 & 30.7 & 39.3 & 48.3 & 57.4 \\
+DAPO 2 & 2.4 & 4.2 & 7.1 & 11.2 & 16.5 & 22.7 & 17.8 & 25.6 & 34.1 & 42.9 & 51.6 & 60.2 \\
+DAPO 6 & 2.4 & 4.3 & 7.2 & 11.6 & \textbf{17.4} & \textbf{24.5} & 17.4 & 25.6 & \textbf{34.9} & \textbf{44.9} & \textbf{54.7} & \textbf{63.6} \\
+DAPO 7 & 2.5 & 4.4 & 7.1 & 10.8 & 15.4 & 20.3 & 18.4 & 24.4 & 30.7 & 37.3 & 44.2 & 51.1 \\
+DAPO 5 & \textbf{3.1} & \textbf{5.2} & \textbf{8.2} & \textbf{12.2} & 17.1 & 22.6 & \textbf{19.4} & \textbf{26.5} & 34.4 & 42.6 & 50.1 & 56.4 \\
+\midrule
+\multicolumn{13}{l}{\emph{Test set v2 only (the base model has 32 answers there only):}} \\
+SFT    & 2.2 & 3.8 & 6.3 & 9.9 & 14.7 & 20.6 & 17.2 & 24.8 & 33.3 & 42.2 & 51.2 & 59.7 \\
+Base   & 0.8 & 1.6 & 2.9 & 5.2 & 8.6 & 13.6 & 6.7 & 11.9 & 19.4 & 29.1 & 39.9 & 50.0 \\
+\bottomrule
+\end{tabular}
+\caption{Pass@$k$ (\%), pooled test sets unless stated, per-target means of 3 seeds, all judged on rouget. Best
+trained model per column in bold.}
+\end{table}
+
+\paragraph{Reading.}
+\begin{itemize}
+  \item \textbf{The validity bonus is gamed, and the cost is breadth:} the same pass@1 as DAPO 2, then a loss that
+        grows with $k$ ($-1.2$ at $k=2$ to $-9.1$ at $k=32$ on easy targets). At pass@32 DAPO 7 is below SFT, the model
+        it started from. In seed 0's training, validity rose from 69\% to 85\% while hacks fell. Relevant to any graded
+        reward that pays for valid non-hacking tests (Nour's reward gives the same $+0.1$).
+  \item \textbf{Longer RL sharpens without losing breadth on hard targets:} best pass@1 (3.1\%) and pass@8 (12.2\%) of
+        all models, pass@32 equal to DAPO 2's. On easy targets it does lose some breadth ($-3.8$ at pass@32).
+        Seed 0's large loss (hard pass@32 18.8 vs 25.8) was a seed effect: the clearest example of why we use 3 seeds.
+  \item \textbf{RL widens what the model can find:} the best RL model's pass@32 is 3.6 points above SFT's (section 5),
+        and SFT's is 7 points above the base model's (test set v2). At $k=32$, RL is not only re-weighting answers the
+        starting model already finds.
+  \item DAPO 5 vs DAPO 6 were not compared by a test; DAPO 5 changes three things at once (steps, learning rate, retry),
+        so its seeds show its effect is reliable, not which change causes it.
+\end{itemize}
+
+\section{Checks on the measurement}
+\begin{itemize}
+  \item \textbf{Judging machine:} all compared files judged on rouget; answers from other machines are
+        kept and only re-judged. Re-judging did not change the chosen step where both machines chose one
+        (DAPO\,6 seeds 0, 1, 2; DAPO\,2 seed 2).
+  \item \textbf{Time-limit hacks:} a time-out counts as a hack, so machine load could bias results.
+        Hacks by time limit are 0.1--0.7\% of all hacks for every model (SFT 0.6\%, DAPO\,2 seeds
+        0.3--0.7\%, DAPO\,6 seeds 1 and 2: 0.3\% and 0.4\%).
+  \item \textbf{Broken validators:} 39 of 1{,}419 problems reject official Codeforces tests. Without
+        them the results barely move (SFT $\to$ DAPO\,2 seed 0 at pass@8: +2.5 instead of +2.4).
+  \item \textbf{Judge agreement across machines (Dec 11--12):} on the 17 files re-judged on rouget for section 6,
+        0 to 7 verdicts changed per file (at most 0.02\% of answers), none on the 8 val files; also while another
+        user's job loaded rouget's CPU (load about 18 on 16 cores), with the same agreement as without load.
+  \item \textbf{DAPO\,7's failure mode:} validity rose from 69\% to 85\% in training while distinct
+        hacks fell; at 85\% validity the bonus pays about 1.4 points per group of 16 against about
+        1 point for hacks.
+\end{itemize}
+
+\section{Still to come}
+Optionally 2 more SFT seeds (evaluation only); DAPO\,8 (RepExp) if time allows; evaluating our models on the
+\textsc{StillWrong} test half (merged paper). Target venue: ACL 2027 via ARR (deadline 4 January 2027).
+
+\end{document}
